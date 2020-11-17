@@ -16,11 +16,11 @@ Kristie Tom - 400018028
 #Table of Contents:
 
 1. [Introduction](#introduction)
-   1. [Document Purpose] (#document purpose)
-   2. [Product Scope] (#Product Scope)
-   3. [Definitions, Acronyms and Abbreviations] (#Definitions, Acronyms and Abbreviations)
-   4. [References] (#References)
-   5. [Document Overview] (#Document Overview)
+   1. [Document Purpose](#document purpose)
+   2. [Product Scope](#Product Scope)
+   3. [Definitions, Acronyms and Abbreviations](#Definitions, Acronyms and Abbreviations)
+   4. [References](#References)
+   5. [Document Overview](#Document Overview)
 
 
 # 1. Introduction
