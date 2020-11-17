@@ -1,7 +1,5 @@
 # Software Requirement Specification
 
- 
-
 Version 1.0
 
 October 18, 2020
@@ -9,20 +7,20 @@ October 18, 2020
 Triage Capacity Planning System
 
 Sam Cymbaluk - 400138646
-
 Shawn Esseltine - 400145888
-
 Daniel Rubinstein - 400111892
-
 Nikhail Singh - 400069771
-
 Kristie Tom - 400018028
 
-**Table of Contents:**
 
+#Table of Contents:
 
-[TOC]
-
+1. [Introduction](#introduction)
+   1. [Document Purpose] (#document purpose)
+   2. [Product Scope] (#Product Scope)
+   3. [Definitions, Acronyms and Abbreviations] (#Definitions, Acronyms and Abbreviations)
+   4. [References] (#References)
+   5. [Document Overview] (#Document Overview)
 
 
 # 1. Introduction
