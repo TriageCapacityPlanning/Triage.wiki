@@ -1051,7 +1051,7 @@ Store hospital clinic information. Further details on what precisely we will be 
 <strong>Fit Criterion:</strong></p>
 
    </td>
-   <td>Takes at least following parameters: X<sub>1</sub>,...,X<sub>n</sub>; Y<sub>1</sub>,...,Y<sub>n</sub>; the number of appointment slots available at the clinic; and the prediction length. The prediction length is passed to the simulation model which returns the expected influx of patients according to their triage class. On error, throw and log error message. Otherwise, maximize the number of patients seen while meeting the constraints given by the floor constraint X<sub>i</sub> and the exact constraint Y<sub>j</sub>, else implement a greedy algorithm favouring urgent patient criteria satisfaction.
+   <td>Takes at least following parameters: X<sub>1</sub>,...,X<sub>n</sub>; Y<sub>1</sub>,...,Y<sub>n</sub>; the number of appointment slots available at the clinic; and the prediction length. The prediction length is passed to the simulation model which returns the expected influx of patients according to their triage class. On error, throw and log error message. Otherwise, maximize the number of patients seen while meeting the constraints given by the floor constraint X<sub>i</sub> and the exact constraints Y<sub>j</sub> and the number of slots available, else implement a greedy algorithm favouring urgent patient criteria satisfaction.
    </td>
   </tr>
   <tr>
