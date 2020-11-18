@@ -1622,7 +1622,7 @@ Construct a new Simulation
 | **UC-DATA-2: Machine Learning Data Storage** |
 | :--- |
 | **Current Design:** Machine learning models and results stored in the PostgreSQL database. See [ID: DAT-5](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#3223-data-storing) from the data storing requirements. |
-| **Rationale:** These results may be helpful for users in the future and should remain accessible. Even in the event that the model&#39;s predictions were to change, there should be no need to change the results storage method. |
+| **Rationale:** These results may be helpful for users in the future and should remain accessible. Even in the event that the model's predictions were to change, there should be no need to change the results storage method. |
 
 ## Behaviour
 
@@ -1662,21 +1662,21 @@ Construct a new Simulation
 
 | **UC-TCSM-1: Simulation Technology (Python)** |
 | :--- |
-| **Current Design:** The triage controller and simulation module are currently implemented in Python. |
+| **Current Design:** The triage controller and simulation module are currently implemented in Python. See [Simulation Module](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#324-simulation-module) |
 | **Rationale:** It would require large sums of work to change this implementation choice and would likely offer little overall benefit. |
 
 ### ML Module
 
 | **UC-ML-1: Machine Learning Model Technology (Keras/TensorFlow/Python)** |
 | :--- |
-| **Current Design:** The machine learning module is currently implemented in Python using Keras for TensorFlow. |
-| **Rationale:** Kera&#39;s is easy to work with and boasts easy to modify code to interact with the library. It is also an ideal choice when working with time series analysis. |
+| **Current Design:** The machine learning module is currently implemented in Python using Keras for TensorFlow. See [Predictive Model Training](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#3132-predictive-model-training) |
+| **Rationale:** Keras is easy to work with and boasts easy to modify code to interact with the library. It is also an ideal choice when working with time series analysis.  |
 
 ## Hardware Specifics
 
 | **UC-HS-1: Customer Provided Hardware** |
 | :--- |
-| **Current Design:** The application is expected to run on the customer&#39;s provided hardware and with no requirement of external resources such as cloud hosting. |
+| **Current Design:** The application is expected to run on the customer's provided hardware and with no requirement of external resources such as cloud hosting. See [IT Infrastructure and Service Costs](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#3562-it-infrastructure-and-services-costs) |
 | **Rationale:** This aids in security, decreases project costs, and limits host tailoring requirements. |
 
 ## Security Requirements
@@ -1685,31 +1685,31 @@ Construct a new Simulation
 
 | **UC-SRUI-1: Protected Pages** |
 | :--- |
-| **Current Design:** Sensitive pages that contain user's information or user data will be authentication protected. |
-| **Rationale:** User&#39;s need their personal and uploaded data to remain confidential and protected. |
+| **Current Design:** Sensitive pages that contain user's information or user data will be authentication protected. See [ID: SEC-3](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#332-security) |
+| **Rationale:** User's need their personal and uploaded data to remain confidential and protected. |
 
 ### API Authentication
 
 | **UC-SRAPI-1: Protected Endpoints** |
 | :--- |
-| **Current Design:** Sensitive endpoints that contain user information, user data or some data based off of user input will be authentication protected. |
-| **Rationale:** User&#39;s need their personal, uploaded, and prediction data to remain confidential and protected. |
+| **Current Design:** Sensitive endpoints that contain user information, user data or some data based off of user input will be authentication protected. See [ID: SEC-4](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#332-security) |
+| **Rationale:** User's need their personal, uploaded, and prediction data to remain confidential and protected. |
 
 ### Data Usage Security
 
 | **UC-DUS-1: Authenticated Access Only** |
 | :--- |
-| **Current Design:** The application will restrict data usage to designated authenticated users. |
+| **Current Design:** The application will restrict data usage to designated authenticated users.  See [Security](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#332-security) |
 | **Rationale:** Data is user-specific and should be protected from other users using the data for their own purposes. |
 
 ### Data Storage Security
 
 | **UC-DSS-1: Anonymized Patient Data** |
 | :--- |
-| **Current Design:** The data provided to the application is anonymized. |
+| **Current Design:** The data provided to the application is anonymized. See [Assumptions](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#251-assumptions), [Data Storage](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#3223-data-storing) |
 | **Rationale:** This significantly reduces the burden of authentication as a breach is significantly less compromising. This will also aid with our ability to adhere to government guidelines and standards. |
 
 | **UC-DSS-2: Authenticated Access Only** |
 | :--- |
-| **Current Design:** The application will restrict data access to designated authenticated users. |
+| **Current Design:** The application will restrict data access to designated authenticated users. See [Security](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#332-security) |
 | **Rationale:** Data is user-specific and should be protected while it is stored. No user that does not have the authorization of the uploading user or is an administrator should be able to access this data. |
