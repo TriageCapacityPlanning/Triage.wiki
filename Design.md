@@ -1327,11 +1327,8 @@ Construct a new Simulation
 
 | **LC-DATA-1: Additional Patient Referral Data** |
 | :--- |
-| **Current Design:** Currently the data used for training / validation of the model contains the following values for each individual patient referral (See [Prediction Module](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#323-prediction-module)): 
-- Referral Date 
-- Triage Classification
-- Date Seen (if available) |
-| **Possible Change:** It is possible that the schema of this data may change in order to add values that can be used to ensure the prediction of accurate schedules.<strong> </strong>
+| **Current Design:** Currently the data used for training / validation of the model contains the following values for each individual patient referral (See [Prediction Module](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#323-prediction-module)): Referral Date, Triage Classification, Date Seen (if available) |
+| **Possible Change:** It is possible that the schema of this data may change in order to add values that can be used to ensure the prediction of accurate schedules. |
 | **Rationale:**  This data largely focuses on a singular patients referral without taking into account the state of the clinic at the given time. For example it may be helpful to understand the wait queue at the time the patient was triaged in order to compare how the predicted schedules perform under varying circumstances compared to the hospital’s current solution. (Also see [Data Constraints](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#231-data-constraints)) |
 
 
@@ -1351,9 +1348,6 @@ Construct a new Simulation
 | **LC-DATA-4: Hospital / Region Wide Data** |
 | :--- |
 | **Current Design:** </strong>Currently the patient referral data used for training / validation is solely provided by the nephrology clinic at the McMaster Children’s Hospital. (See [Datastore Module](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#322-datastore-module) and [Data Constraints](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#231-data-constraints))) |
-
-
-
 | **Possible Change:** It is possible that utilizing hospital and region data may aid in the overall goal of providing shorter wait times to patients. |
 | **Rationale:**  The McMaster Children’s Hospital conducted an audit, the results of which suggest a series of data points that may have an effect on patient waiting times. Some of these proposed data points can only be found in hospital or region wide datasets. For example, it may be beneficial to understand for any given patient referral to a clinic whether there exists a number of alternative clinics that may be able to provide a shorter wait time. (See information about the [Hospital Audit](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#411-hospital-audit), as well as the need for more data in [Data Constraints](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#231-data-constraints)) |
 
