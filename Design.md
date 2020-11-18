@@ -1629,12 +1629,12 @@ Construct a new Simulation
 
 | **UC-DATA-1: Patient Data Dependencies** |
 | :--- |
-| **Current Design:** Clinic data is required to train and verify the model as well as to predict future requirements. |
-| **Rationale:** This data is required to make accurate and dynamic predictions. |
+| **Current Design:** Clinic data is required to train and verify the model as well as to predict future requirements. See [Project Scope](https://github.com/TriageCapacityPlanning/Triage.wiki.git) |
+| **Rationale:** This data is required to make accurate and dynamic predictions and is the foundation of the project. |
 
 | **UC-DATA-2: Machine Learning Data Storage** |
 | :--- |
-| **Current Design:** Machine learning models and results stored in the PostgreSQL database. |
+| **Current Design:** Machine learning models and results stored in the PostgreSQL database. See [ID: DAT-5](https://github.com/TriageCapacityPlanning/Triage.wiki.git) from the data storing requirements. |
 | **Rationale:** These results may be helpful for users in the future and should remain accessible. Even in the event that the model&#39;s predictions were to change, there should be no need to change the results storage method. |
 
 ## Behaviour
@@ -1643,12 +1643,12 @@ Construct a new Simulation
 
 | **UC-UI-1: Application Type (Web Application)** |
 | :--- |
-| **Current Design:** The application is currently designed as a web application. |
+| **Current Design:** The application is currently designed as a web application. See: [Web Application Module](https://github.com/TriageCapacityPlanning/Triage.wiki.git), [Design and Implementation](https://github.com/TriageCapacityPlanning/Triage.wiki.git), [Installation](https://github.com/TriageCapacityPlanning/Triage.wiki.git), [Distribution](https://github.com/TriageCapacityPlanning/Triage.wiki.git), [Portability](https://github.com/TriageCapacityPlanning/Triage.wiki.git) |
 | **Rationale:** This ensures the application is highly portable and can be deployed to various customers (clinics) as necessary. |
 
 | **UC-UI-2: Frontend Technology (Angular)** |
 | :--- |
-| **Current Design:** The frontend of the application is currently implemented using Angular. |
+| **Current Design:** The frontend of the application is currently implemented using Angular. See [Web Client Host](https://github.com/TriageCapacityPlanning/Triage.wiki.git) |
 | **Rationale:** It would require large sums of work to change this implementation choice and would likely offer little overall benefit. |
 
 ###
@@ -1658,7 +1658,7 @@ Construct a new Simulation
 
 | **UC-API-1: API Technology (Flask/Python)** |
 | :--- |
-| **Current Design:** The API of the application is currently implemented using Flask, a Python library. |
+| **Current Design:** The API of the application is currently implemented using Flask, a Python library. See [HTTP Server Host](https://github.com/TriageCapacityPlanning/Triage.wiki.git) |
 | **Rationale:** It would require large sums of work to change this implementation choice and would likely offer little overall benefit. Flask has direct libraries that allow for an extension to any foreseeable use case including authentication and routing. |
 
 | **UC-API-2: Data Input** |
