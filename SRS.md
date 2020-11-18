@@ -342,8 +342,15 @@ Figure 1: Context Diagram
 *   Delete outdated/improper data
 *   Store hundreds/thousands of rows of data
 
-## 2.3 Product Constraints
+### 2.2.7 ML Training Module
 
+**Brief description:** the ML Training Module is initialized with a clinic ID and training hyperparameters to produce a trained weights file that is written to the Data Module.
+
+**List of functions:**
+
+*   Perform training session and write resulting weights file to the data module
+
+## 2.3 Product Constraints
 
 This subsection should provide a general description of any other items that will limit the developer’s options. These may include:
 
