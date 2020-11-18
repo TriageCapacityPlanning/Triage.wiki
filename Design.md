@@ -1754,7 +1754,7 @@ Construct a new Simulation
 
 <table>
   <tr>
-   <td><strong>Change: </strong>Fleshed out utility service into Triage Controller (See <a href=https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#224-triage-controller>Triage Controller</a>
+   <td><strong>Change: </strong>Fleshed out utility service into Triage Controller (See <a href=https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#224-triage-controller>Triage Controller</a>)
    </td>
   </tr>
   <tr>
