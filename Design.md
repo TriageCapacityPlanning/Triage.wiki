@@ -1663,12 +1663,12 @@ Construct a new Simulation
 
 | **UC-API-2: Data Input** |
 | :--- |
-| **Current Design:** The API currently receives application input using both URL parameters and body parameters. |
+| **Current Design:** The API currently receives application input using both URL parameters and body parameters. See [Backend API Module](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#3211-http-backend-api-module) |
 | **Rationale:** The dual input types allow for complex data-rich requests such as file transfers to be handled by the body of the request and less data-rich requests to be handled by URL input parameters. |
 
 | **UC-API-3: Data Serving** |
 | :--- |
-| **Current Design:** The API currently serves data to the application frontend using JSON web objects. |
+| **Current Design:** The API currently serves data to the application frontend using JSON web objects. See [Backend API Module](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#3211-http-backend-api-module) |
 | **Rationale:** JSON objects offer a data-rich, standardized format that can easily be extended based on use case. |
 
 ### Triage Controller / Simulation Module
