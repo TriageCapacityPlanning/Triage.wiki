@@ -19,81 +19,17 @@ Kristie Tom - 400018028
 
 
 # Table of Contents
-- [Design Document](#design-document)
-    - [Project:  Triage Capacity Planning System](#project--triage-capacity-planning-system)
-    - [Version 1.0](#version-10)
-    - [Team Members](#team-members)
-- [Table of Contents](#table-of-contents)
 - [**TODO**:](#todo)
 - [Modules and Module Interfaces:](#modules-and-module-interfaces)
   - [UI Modules](#ui-modules)
     - [Prediction Module](#prediction-module)
-      - [Depends on](#depends-on)
-      - [Interface](#interface)
-        - [function getPrediction(): void](#function-getprediction-void)
-        - [function getPredictionService(url: string): Object](#function-getpredictionserviceurl-string-object)
-      - [Secrets (Implementation Details)](#secrets-implementation-details)
     - [Admin Module](#admin-module)
-      - [Depends on](#depends-on-1)
-      - [Interface](#interface-1)
-        - [function updateCurrentWaitlist(): void](#function-updatecurrentwaitlist-void)
-      - [Secrets (Implementation Details)](#secrets-implementation-details-1)
   - [Backend Modules](#backend-modules)
     - [Rest API Spec Version v1](#rest-api-spec-version-v1)
-      - [Depends on](#depends-on-2)
-      - [Interface](#interface-2)
-        - [GET v1/predict](#get-v1predict)
-          - [Query Parameters](#query-parameters)
-          - [Response](#response)
-          - [Secrets (Implementation Details)](#secrets-implementation-details-2)
-        - [PUT v1/upload/waitlist](#put-v1uploadwaitlist)
-          - [Query Parameters](#query-parameters-1)
-          - [Body Parameters](#body-parameters)
-          - [Headers](#headers)
-          - [Response](#response-1)
-          - [Secrets (Implementation Details)](#secrets-implementation-details-3)
-        - [PUT v1/upload/past-appointments](#put-v1uploadpast-appointments)
-          - [Query Parameters](#query-parameters-2)
-          - [Body Parameters](#body-parameters-1)
-          - [Headers](#headers-1)
-          - [Response](#response-2)
-          - [Secrets (Implementation Details)](#secrets-implementation-details-4)
-        - [GET v1/models](#get-v1models)
-          - [Query Parameters](#query-parameters-3)
-          - [Headers](#headers-2)
-          - [Response](#response-3)
-        - [PATCH v1/models/use](#patch-v1modelsuse)
-          - [Query Parameters](#query-parameters-4)
-          - [Headers](#headers-3)
-          - [Response](#response-4)
-      - [Secrets (Implementation Details)](#secrets-implementation-details-5)
     - [Database Module](#database-module)
-      - [Depends on](#depends-on-3)
-      - [Interface](#interface-3)
-        - [Clinic](#clinic)
-        - [Users](#users)
-        - [TriageClasses](#triageclasses)
-        - [Models](#models)
-        - [Schedules](#schedules)
-      - [Secrets (Implementation Details)](#secrets-implementation-details-6)
     - [Triage Controller](#triage-controller)
-      - [Depends on](#depends-on-4)
-      - [Interface](#interface-4)
-        - [TriageController(): TriageController](#triagecontroller-triagecontroller)
-        - [function predict(clinic_id, parameters): Schedule](#function-predictclinic_id-parameters-schedule)
-        - [function getDataManager(clinic_id): DataManager](#function-getdatamanagerclinic_id-datamanager)
-        - [function getModelManager(clinic_id): ModelManager](#function-getmodelmanagerclinic_id-modelmanager)
-      - [Secrets (Implementation Details)](#secrets-implementation-details-7)
     - [ML Training Module](#ml-training-module)
-      - [Depends on](#depends-on-5)
-      - [Interface](#interface-5)
-      - [Secrets (Implementation Details)](#secrets-implementation-details-8)
     - [Simulation Module](#simulation-module)
-      - [Depends on](#depends-on-6)
-      - [Interface](#interface-6)
-        - [Simulation(clinic_id, parameters, wait_list): Simulation](#simulationclinic_id-parameters-wait_list-simulation)
-        - [function simulate(duration): Schedule](#function-simulateduration-schedule)
-      - [Secrets (Implementation Details)](#secrets-implementation-details-9)
 - [Likely Changes](#likely-changes)
   - [Data](#data)
   - [Behaviour](#behaviour)
@@ -1542,7 +1478,7 @@ Construct a new Simulation
    </td>
   </tr>
   <tr>
-   <td><strong>Design/Run Time Concept: </strong>Design time. Current data collection is done manually where one of the doctors pulls data from the hospital systems and preprocesses and anonymizes it before sending the massaged data to us. So data collection does not appear in any module. However, this may change.See [LC-DATA-2](LC-DATA-2)
+   <td><strong>Design/Run Time Concept: </strong>Design time. Current data collection is done manually where one of the doctors pulls data from the hospital systems and preprocesses and anonymizes it before sending the massaged data to us. So data collection does not appear in any module. However, this may change. See [LC-DATA-2](LC-DATA-2)
    </td>
   </tr>
 </table>
@@ -1698,7 +1634,7 @@ Construct a new Simulation
 
 <table>
   <tr>
-   <td><strong>Change: </strong>Adding Dr. Carette and 4ZP6 TAs as stakeholders in the stakeholders section(link to stakeholders in SRS)
+   <td><strong>Change: </strong>Adding Dr. Carette and 4ZP6 TAs as stakeholders in the stakeholders section (See <a href=https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#244-dr-jacques-carette>Dr. Jacques Carette</a> and <a href=https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#245-4zp6-teaching-assistants>4ZP6-Teaching-Assistants</a>)
    </td>
   </tr>
   <tr>
@@ -1715,7 +1651,7 @@ Construct a new Simulation
 
 <table>
   <tr>
-   <td><strong>Change: </strong>Adding patients as stakeholders in the stakeholders section (link to stakeholders in SRS)
+   <td><strong>Change: </strong>Adding patients as stakeholders in the stakeholders section (See <a href=https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#243-hospital-patients>Hospital Patients</a>)
    </td>
   </tr>
   <tr>
@@ -1732,7 +1668,7 @@ Construct a new Simulation
 
 <table>
   <tr>
-   <td><strong>Change: </strong>Expanded explanation of why triage is important. (link to project scope)
+   <td><strong>Change: </strong>Expanded explanation of why triage is important. (See <a href=https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#12-product-scope>Product Scope</a>)
    </td>
   </tr>
   <tr>
@@ -1749,7 +1685,7 @@ Construct a new Simulation
 
 <table>
   <tr>
-   <td><strong>Change: </strong>Clarified and expanded on Product Constraints (link to product constraints)
+   <td><strong>Change: </strong>Clarified and expanded on Product Constraints (See <a href=https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#23-product-constraints>Product Constraints</a>)
    </td>
   </tr>
   <tr>
@@ -1766,7 +1702,7 @@ Construct a new Simulation
 
 <table>
   <tr>
-   <td><strong>Change: </strong>Added new assumptions and dependencies (link to assumptions)
+   <td><strong>Change: </strong>Added new assumptions and dependencies (See <a href=https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#25-assumptions-and-dependencies>Assumptions and Dependencies </a>)
    </td>
   </tr>
   <tr>
@@ -1783,7 +1719,7 @@ Construct a new Simulation
 
 <table>
   <tr>
-   <td><strong>Change: </strong>Added course compliance to the Compliance section (link to compliance in section 3)
+   <td><strong>Change: </strong>Added course compliance to the Compliance section (See <a href=https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#232-standards-compliance-constraints>Standards Compliance </a>)
    </td>
   </tr>
   <tr>
@@ -1799,7 +1735,7 @@ Construct a new Simulation
 
 <table>
   <tr>
-   <td><strong>Change: </strong>Combined the simulation and prediction modules
+   <td><strong>Change: </strong>Combined the simulation and prediction modules (See <a href=https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#225-simulation-module>Simulation Module</a> 
    </td>
   </tr>
   <tr>
@@ -1814,7 +1750,7 @@ Construct a new Simulation
 
 <table>
   <tr>
-   <td><strong>Change: </strong>Fleshed out utility service into Triage Controller
+   <td><strong>Change: </strong>Fleshed out utility service into Triage Controller (See <a href=https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#224-triage-controller>Triage Controller</a>
    </td>
   </tr>
   <tr>
@@ -1829,7 +1765,7 @@ Construct a new Simulation
 
 <table>
   <tr>
-   <td><strong>Change: </strong>Added a transient ML Training module
+   <td><strong>Change: </strong>Added a transient ML Training module (See <a href=https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#227-ml-training-module>ML Training Module</a>)
    </td>
   </tr>
   <tr>
@@ -1844,7 +1780,7 @@ Construct a new Simulation
 
 <table>
   <tr>
-   <td><strong>Change: </strong>Added an admin panel
+   <td><strong>Change: </strong>Added an admin panel (See <a href=https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#admin-page>Admin-page</a>)
    </td>
   </tr>
   <tr>
@@ -1860,7 +1796,7 @@ Construct a new Simulation
 
 <table>
   <tr>
-   <td><strong>Change: </strong>Specified optimization algorithm for the backend
+   <td><strong>Change: </strong>Specified optimization algorithm for the backend (See <a href=https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#3211-http-backend-api-module>Backend API Module</a>)
    </td>
   </tr>
   <tr>
