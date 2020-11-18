@@ -2,7 +2,7 @@
 
 ### Project:  Triage Capacity Planning System
 
-### Version 1.1
+### Version 2.0
 
 
 **Last revised:** November 18th, 2020
@@ -21,7 +21,6 @@ Kristie Tom - 400018028
 
 
 # Table of Contents:
-- [Table of Contents:](#table-of-contents)
 - [1. Introduction](#1-introduction)
   - [1.1 Document Purpose](#11-document-purpose)
   - [1.2 Product Scope](#12-product-scope)
@@ -34,7 +33,7 @@ Kristie Tom - 400018028
     - [2.2.1 Context Diagram](#221-context-diagram)
     - [2.2.2 UI](#222-ui)
     - [2.2.3 Interface API](#223-interface-api)
-    - [2.2.4 Triage Controller ](#224-triage-controller)
+    - [2.2.4 Triage Controller](#224-triage-controller)
     - [2.2.5 Simulation Module](#225-simulation-module)
     - [2.2.6 Data Module](#226-data-module)
     - [2.2.7 ML Training Module](#227-ml-training-module)
