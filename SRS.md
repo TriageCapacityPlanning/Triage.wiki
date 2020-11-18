@@ -5,7 +5,7 @@
 ### Version 1.1
 
 
-**Last revised:** October 18, 2020
+**Last revised:** November 18th, 2020
 
 ### Team Members
 
@@ -112,10 +112,12 @@ The purpose of this document is to provide a detailed description of the **Triag
 
 
 ## 1.2 Product Scope
-
+Triage refers to the sorting of patients (as in an emergency room) according to the urgency of their need for care.[5] The idea is to treat the most urgent patients first because that maximizes health outcomes for everyone. For example, if you had a patient with a heart attack and a patient with the flu, triaging these two patients would tell you to treat the heart attack first. McMaster Children's Hospital currently triages its patients into one of six classes: 1. Immediate, 2. Urgent, 3. Semi-urgent 4. Standard. 5. Forwarded. 6. Declined. A lower number indicates a higher urgency with which a patient needs to be seen. However, it is also important to consider that if left untreated, the ailments of patients with a lower triage class can get worse so it is still important to see these patients in a good time frame. Patients are scheduled based on their triage class however a problem that the Hospital has run into is that the number of urgent patients exceeds the number of slots they reserve for urgent patients. This forces them to push other patients out of the schedule.
+ 
 The “Triage Capacity Planning System” (“Triage”) will be a data-driven application for the McMaster Children’s Hospital. The system is designed to eliminate the guesswork involved in scheduling patients by estimating the need for urgent time slots based on past trends which will decrease the backlog of urgent patients. Currently wait times for urgent patients are longer than target wait times, potentially causing increased health risks in patients. Long-term, the system will also help track the hospital’s progress in satisfying the new guidelines set by the CPSO[1] which outline the amount of time specialists have to accept referrals and provide a waiting time estimate, and decrease the overall backlog of patients.
 
-The system will use historical data on the triage class and wait times of patients in order to predict the number of time slots that need to be reserved each week for urgent and semi-urgent patients. The system is designed to be able to dynamically adjust the number of required slots based on new data while still remaining flexible and easy to use. The system will facilitate the input of data  by users, the setting of parameters for the output, and the visualization of the recommended number of slots. It also contains a relational database for storing the data. These system functionalities are discussed wholly in the subsequent sections.
+
+The system will use historical data on the triage class and wait times of patients in order to predict the number of time slots that need to be reserved each week for urgent and semi-urgent patients. The system is designed to be able to dynamically adjust the number of required slots based on new data while still remaining flexible and easy to use. The system will facilitate the input of data by users, the setting of parameters for the output, and the visualization of the recommended number of slots. It also contains a relational database for storing the data. These system functionalities are discussed wholly in the subsequent sections.
 
 
 ## 1.3 Definitions, Acronyms and Abbreviations
@@ -224,6 +226,8 @@ The system will use historical data on the triage class and wait times of patien
 [3][https://medical-dictionary.thefreedictionary.com/clinic](https://medical-dictionary.thefreedictionary.com/clinic)
 
 [4][https://machinelearningmastery.com/k-fold-cross-validation/](https://machinelearningmastery.com/k-fold-cross-validation/)
+
+[5][https://www.merriam-webster.com/dictionary/triage](https://www.merriam-webster.com/dictionary/triage) 
 
 
 ## 1.5 Document Overview
