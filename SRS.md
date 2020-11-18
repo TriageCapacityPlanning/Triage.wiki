@@ -319,9 +319,9 @@ Figure 1: Context Diagram
 *   Send the transformed data to the data module.
 
 
-### 2.2.5 Prediction Model
+### 2.2.5 Simulation Module
 
-**Brief description:** the Model receives data and uses it to perform calculations and analyses to get a final prediction that satisfies the parameters set by the user.
+**Brief description:** the module receives data and uses it to perform calculations and analyses to produce a final schedule that satisfies the parameters set by the user.
 
 **List of functions:**
 
@@ -329,23 +329,10 @@ Figure 1: Context Diagram
 *   Analyze the data 
 *   Perform calculations 
 *   Generate aggregate scores for data. For example, % of urgent patients out of total patients
-*   Send prediction to simulation module
-
-
-### 2.2.6 Simulation Module
-
-**Brief description:** This module runs a simulation based on the data from the prediction model in order to generate a final result which it then sends to the API
-
-**List of functions: **
-
-
-
-*   Receive prediction from model
-*   Run a simulation based on result provided by the prediction module in order to get a final result
+*   Run a simulation based on result provided by the ML model in order to get a final result
 *   Send the final prediction to the API
 
-
-### 2.2.7 Data Module
+### 2.2.6 Data Module
 
 **Brief description:** the Data Module stores all of the data both inputted by the user and historical data for use by the prediction model.
 
