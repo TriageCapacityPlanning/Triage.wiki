@@ -1604,24 +1604,11 @@ Construct a new Simulation
   </tr>
 </table>
 
-<table>
-  <tr>
-   <td><strong>LC-SR-2: Data Usage / Storage Security</strong>
-   </td>
-  </tr>
-  <tr>
-   <td><strong>Current Design: Currently the project must conform to the patient data usage guidelines set forth by the government of Canada as well as the McMaster Children’s Hospital. (See [Data Constraints](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#231-data-constraints) and [Product Constraints - Standards Compliance Constraints](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#232-standards-compliance-constraints))</strong>
-   </td>
-  </tr>
-  <tr>
-   <td><strong>Possible Change: </strong>It is possible that this project may expand to servicing customers from other hospitals (See: LC-DATA-3) and will therefore need to conform to the data usage / storage specifications of these establishments. Further, the government of Canada may revise the guidelines it currently has in place over time.
-   </td>
-  </tr>
-  <tr>
-   <td><strong>Rationale:</strong> Given the complexity of legal challenges related to utilizing patient data, it is likely that different hospitals with varying types of patient data may have different rules that the project must follow in order to receive the necessary data to predict schedules. Further, it is not uncommon for the government of Canada to reevaluate and revise their legislation with regards to utilizing medical records in software projects. (See [Security Requirements](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#332-security))
-   </td>
-  </tr>
-</table>
+| **LC-SR-2: Data Usage / Storage Security** |
+| :--- |
+| **Current Design:** Currently the project must conform to the patient data usage guidelines set forth by the government of Canada as well as the McMaster Children’s Hospital. (See [Data Constraints](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#231-data-constraints) and [Product Constraints - Standards Compliance Constraints](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#232-standards-compliance-constraints)) |
+| **Possible Change:** It is possible that this project may expand to servicing customers from other hospitals (See: LC-DATA-3) and will therefore need to conform to the data usage / storage specifications of these establishments. Further, the government of Canada may revise the guidelines it currently has in place over time. |
+| **Rationale:** Given the complexity of legal challenges related to utilizing patient data, it is likely that different hospitals with varying types of patient data may have different rules that the project must follow in order to receive the necessary data to predict schedules. Further, it is not uncommon for the government of Canada to reevaluate and revise their legislation with regards to utilizing medical records in software projects. (See [Security Requirements](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#332-security)) |
 
 # Unlikely Changes
 
