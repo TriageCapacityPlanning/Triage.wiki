@@ -967,7 +967,7 @@ Store hospital clinic information. Further details on what precisely we will be 
 
 
 
-<table>
+<table> <a name="INT-6"></a>
   <tr>
    <td><strong>ID: INT-6</strong>
    </td>
