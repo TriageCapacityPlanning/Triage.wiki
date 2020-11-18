@@ -1233,7 +1233,6 @@ Construct a new Simulation
 *   Loads historical data from the database
 
 # Dependency Diagram
-Inline-style: 
 ![alt text](https://github.com/TriageCapacityPlanning/Triage/blob/main/docs/images/Module%20Dependancy%20Diagram.png "Dependency Diagram")
 
 
