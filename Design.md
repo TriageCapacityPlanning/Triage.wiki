@@ -1251,7 +1251,7 @@ Inline-style:
 
 
 
-| **LC-DATA-2: Clinic Data Collection / Format / Delivery Changes** |<a name="LC-DATA-2"></a>
+| **LC-DATA-2: Clinic Data Collection / Format / Delivery Changes** |
 | :--- |
 | **Current Design:** Currently the patient referral data used for training/validation of the model is manually collected, anonymized, and stored in a CSV format. This data is then manually sent to the team to be used for improving the model’s accuracy. (See [Datastore Module](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#322-datastore-module) and [Data Constraints](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#231-data-constraints)) |
 | **Possible Change:** It is possible that the schema of this data may change in order to add values that can be used to ensure the prediction of accurate schedules. It is also possible that the collection/delivery method may be altered to remove manual work done by hospital staff.|
