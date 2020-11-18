@@ -2424,6 +2424,52 @@ Store hospital clinic information. Further details on what precisely we will be 
    </td>
   </tr>
 </table>
+<table>
+  <tr>
+   <td><strong>ID: CMP-1</strong>
+   </td>
+   <td><strong>Type: Non-Functional Requirements (Compliance)</strong>
+   </td>
+  </tr>
+  <tr>
+   <td><strong>Related PUC:</strong> N/A
+   </td>
+   <td><strong>Originator:</strong> Nikhail
+   </td>
+  </tr>
+  <tr>
+   <td><p style="text-align: right">
+<strong>Description:</strong></p>
+
+   </td>
+   <td>All development, documentation, and course deliverables must comply with the guidelines set by the 4ZP6 course.
+   </td>
+  </tr>
+  <tr>
+   <td><p style="text-align: right">
+<strong>Rationale:</strong></p>
+
+   </td>
+   <td>This is a requirement for the 4ZP6 course for which this project is being developed.
+   </td>
+  </tr>
+  <tr>
+   <td><p style="text-align: right">
+<strong>Fit Criterion:</strong></p>
+
+   </td>
+   <td> All course deliverables, documentation, and development is compliant with the standards and requirements set by the 4ZP6 course.
+   </td>
+  </tr>
+  <tr>
+   <td><p style="text-align: right">
+<strong>Priority:</strong></p>
+
+   </td>
+   <td>Very High
+   </td>
+  </tr>
+</table>
 
 
 
