@@ -30,6 +30,7 @@ Kristie Tom - 400018028
     - [Triage Controller](#triage-controller)
     - [ML Training Module](#ml-training-module)
     - [Simulation Module](#simulation-module)
+- [Dependency Diagram](#dependency-diagram)
 - [Likely Changes](#likely-changes)
   - [Data](#data)
   - [Behaviour](#behaviour)
@@ -1230,6 +1231,10 @@ Construct a new Simulation
 
 *   Uses a ML model loaded from the database to predict future patient volumes
 *   Loads historical data from the database
+
+# Dependency Diagram
+Inline-style: 
+![alt text](https://github.com/TriageCapacityPlanning/Triage/blob/main/docs/images/Module%20Dependancy%20Diagram.png "Dependency Diagram")
 
 
 # Likely Changes
