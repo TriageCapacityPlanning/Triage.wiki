@@ -17,6 +17,1225 @@ Nikhail Singh - 400069771
 
 Kristie Tom - 400018028
 
+# **TODO**:
+remove errors
+add links 
+figure out layout 
+clean up
+add Table of contents 
+
+# Errors
+
+there are links to errors as in this section
+ERROR:
+undefined internal link to this URL: "#heading=h.nwune7wtv6us".link text: above
+?Did you generate a TOC?
+
+
+ERROR:
+undefined internal link to this URL: "#heading=h.vsz4k78nyvib".link text: Secrets (Implementation Details) section
+?Did you generate a TOC?
+
+* Tables are currently converted to HTML tables.
+
+ERROR:
+undefined internal link to this URL: "#heading=h.3cn6cu69jfpf".link text: Prediction models
+?Did you generate a TOC?
+
+----->
+
+
+<p style="color: red; font-weight: bold">>>>>>  gd2md-html alert:  ERRORs: 3; WARNINGs: 0; ALERTS: 3.</p>
+<ul style="color: red; font-weight: bold"><li>See top comment block for details on ERRORs and WARNINGs. <li>In the converted Markdown or HTML, search for inline alerts that start with >>>>>  gd2md-html alert:  for specific instances that need correction.</ul>
+
+<p style="color: red; font-weight: bold">Links to alert messages:</p><a href="#gdcalert1">alert1</a>
+<a href="#gdcalert2">alert2</a>
+<a href="#gdcalert3">alert3</a>
+
+<p style="color: red; font-weight: bold">>>>>> PLEASE check and correct alert issues and delete this message and the inline alerts.<hr></p>
+
+# Modules and Module Interfaces: 
+
+
+## UI Modules
+
+
+### Prediction Module
+
+_A page that creates predictions for the optimal safe schedule given the clinic constraints._
+
+
+#### Depends on
+
+
+
+*   REST API
+*   Angular
+
+
+#### Interface
+
+The UI interface for the prediction module is defined graphically as a form that when inputted the following constraint parameters:
+
+
+
+*   _Prediction duration: int_
+*   _Daily slots available: int_
+*   _Target service % for patient **α<sub>i</sub>**_: _int, for each triage category denoted as **α<sub>i</sub>**_
+
+It returns the number of expected patients for each triage category (i.e. urgent patient, semi-urgent patient, etc.); the number of slots needed for each respective patient category; and the percentage of patients that are able to be seen within the respective prediction duration.
+
+Below are the major UI methods used to get the predictions:
+
+
+##### function getPrediction(): void
+
+Gets the user input which are stored as private state variables and generates a URL and invokes the _getPredictionService_ method.
+
+**Returns**
+
+
+
+*   void
+
+
+##### function getPredictionService(url: string): Object
+
+Makes an http request to the REST API to get the prediction given the url.
+
+**Parameters**
+
+
+
+*   url &lt;string> - the request url
+
+**Returns**
+
+
+
+*   Object - the http request response body
+
+
+#### Secrets (Implementation Details)
+
+
+
+*   The user input updates the state of the angular component (which is used to create the prediction module). Once all the fields are validated, for their correct type
+*   The user inputs must be type validated using REGEX matching
+*   Dynamic reloading is done via angular observables
+
+
+### Admin Module
+
+_Allows any technical or administrative staff to upload new data, and change any default behaviours._
+
+
+#### Depends on
+
+
+
+*   REST API
+*   Angular
+*   angular-file-uploader
+
+
+#### Interface
+
+The UI interface for the admin module is defined graphically in 2 parts:
+
+**i) Data uploading**
+
+More up-to-date data can be uploaded to keep the predictions relevant. Therefore the following can be uploaded in a dropbox:
+
+
+
+*   Most recent patient waitlist
+*   Past patient visitation patterns
+
+**ii) Configuration settings**
+
+Changing any default values can be done via a form that intake the following parameters:
+
+
+
+*   The default prediction constraint values (mentioned 
+
+<p id="gdcalert1" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: undefined internal link (link text: "above"). Did you generate a TOC? </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert2">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
+
+[above](#heading=h.nwune7wtv6us))
+
+
+##### function updateCurrentWaitlist(): void
+
+The file stored in the module state as a private variable is sent in the post body to the REST API
+
+**Returns**
+
+
+
+*   void
+
+
+#### Secrets (Implementation Details)
+
+
+
+*   Dynamic reloading is done via angular observables
+
+
+## Backend Modules
+
+
+### Rest API Spec Version v1
+
+_Some description_
+
+
+#### Depends on
+
+
+
+*   Triage Controller
+*   Flask
+*   api.resources.predict
+*   json
+*   math
+*   model.load_and_predict
+*   scipy
+
+
+#### Interface
+
+The flask API interface can be defined via a REST schema
+
+
+##### GET v1/predict
+
+Given the following prediction constraint parameters, fetch the current wait list, get the patient arrival distribution, and then calculate the number of slots to allocate per triage class that maximizes the number of patients seen while satisfying the prediction/query parameters constraints. See the 
+
+<p id="gdcalert2" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: undefined internal link (link text: "Secrets (Implementation Details) section"). Did you generate a TOC? </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert3">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
+
+[Secrets (Implementation Details) section](#heading=h.vsz4k78nyvib) for details.
+
+
+###### Query Parameters
+
+
+<table>
+  <tr>
+   <td>Parameter
+   </td>
+   <td>Type
+   </td>
+   <td>Description
+   </td>
+  </tr>
+  <tr>
+   <td><strong>prediction-length-days</strong>
+   </td>
+   <td><em>int</em>
+   </td>
+   <td>The time period of the prediction. The prediction window is <em>the current date</em> + <em>predictionLengthDays</em>. <strong>Required.</strong>
+   </td>
+  </tr>
+  <tr>
+   <td><strong>daily-slots-available</strong>
+   </td>
+   <td><em>int</em>
+   </td>
+   <td>The clinic’s daily clinic slots. <strong>Required.</strong>
+   </td>
+  </tr>
+  <tr>
+   <td><strong>min-rate-by-patients-class</strong>
+   </td>
+   <td><em>str</em>
+   </td>
+   <td>A stringified JSON of the minimum rate (percentage as an float or positive int) of patients seen within a deadline per triage class (provided in <em>deadlineInWeeksByPatientClass</em>). <strong>Required.</strong>
+<p>
+For example consider the following triage classes:
+<ul>
+
+<li>high - at least 95.1% of patients must be seen within x<sub>1</sub> weeks
+
+<li>medium - at least 90% of patients must be seen within x<sub>2</sub> weeks
+
+<li>low-priority - at least 0% of patients must be seen within x<sub>3</sub> weeks
+
+<p>
+Some corresponding valid query values are:
+<ul>
+
+<li>"{\n  \"high\": 95.1,\n  \"medium\": 90,\n  \"low-priority\": 0\n}"
+
+<li>"{\"urgent\": 95,\"semi-urgent\": 90,\"standard\": 0}"
+</li>
+</ul>
+</li>
+</ul>
+   </td>
+  </tr>
+  <tr>
+   <td><strong>deadline-in-weeks-by-triage-class</strong>
+   </td>
+   <td><em>str</em>
+   </td>
+   <td>A stringified JSON of seen-patient deadlines for each triage class (in weeks) as strictly positive numbers. <strong>Required.</strong>
+<p>
+For example consider the following triage classes:
+<ul>
+
+<li>high - at least y<sub>1</sub>% patients must be seen within 2 weeks
+
+<li>medium - at least y<sub>2</sub>% patients must be seen within 4 weeks
+
+<li>low-priority - at least y<sub>3</sub>% patients must be seen within 3.5 weeks
+
+<p>
+A corresponding valid query value is: "{\"high\": 2,\"medium\": 4,\"low-priority\": 3.5}"
+</li>
+</ul>
+   </td>
+  </tr>
+  <tr>
+   <td><strong>clinic-id</strong>
+   </td>
+   <td><em>int</em>
+   </td>
+   <td>The ID of a clinic. <strong>Required.</strong>
+   </td>
+  </tr>
+</table>
+
+
+
+###### Response
+
+
+<table>
+  <tr>
+   <td>Code
+   </td>
+   <td>Description
+   </td>
+  </tr>
+  <tr>
+   <td><strong>200</strong>
+   </td>
+   <td>Request is successful. Returns a JSON object in the form of  <code>Prediction</code>
+   </td>
+  </tr>
+  <tr>
+   <td><strong>400</strong>
+   </td>
+   <td>Bad request. Parameter types are invalid
+   </td>
+  </tr>
+</table>
+
+
+Below is some JS pseudocode for type defining
+
+
+```
+type Number_By_Triage_Class = {
+	urgent: number
+	'semi-urgent': number
+	standard: number
+}
+
+type Prediction: = {
+	totalPatients: number;
+	totalSlots: number;
+	expectedPatients: Number_By_Triage_Class;
+	slots: Number_By_Triage_Class;
+	patientsSeenRate: Number_By_Triage_Class;
+}
+```
+
+
+
+###### Secrets (Implementation Details)
+
+
+
+*   When the endpoint is invoked, `load_and_predict_patient_total `is invoked as a subroutine and returns the total number of patients predicted. From this, scipy linear optimization is used to find the maximum number of patients that can be seen within the rate of each patient seen given as a lower bound (>=) or exact bound (=) and within the appointment deadlines. If no solution is found, a greedy algorithm for the number of slots is implemented, favouring patients by triage class priority. The slot distribution result is returned.
+
+
+##### PUT v1/upload/waitlist
+
+Send the most current clinic waitlist to base predictions off of. Restricted to privileged users.
+
+
+###### Query Parameters
+
+
+<table>
+  <tr>
+   <td>Parameter
+   </td>
+   <td>Type
+   </td>
+   <td>Description
+   </td>
+  </tr>
+  <tr>
+   <td><strong>clinic-id</strong>
+   </td>
+   <td><em>int</em>
+   </td>
+   <td>The ID of the clinic. <strong>Required.</strong>
+   </td>
+  </tr>
+</table>
+
+
+
+###### Body Parameters
+
+
+<table>
+  <tr>
+   <td>Parameter
+   </td>
+   <td>Description
+   </td>
+  </tr>
+  <tr>
+   <td><strong>files</strong>
+   </td>
+   <td>File containing the current waitlist. .txt, .docx, and .csv are accepted. <strong>Required.</strong>
+   </td>
+  </tr>
+</table>
+
+
+
+###### Headers
+
+
+<table>
+  <tr>
+   <td>Parameter
+   </td>
+   <td>Description
+   </td>
+  </tr>
+  <tr>
+   <td><strong>user-pass</strong>
+   </td>
+   <td>The hashed user’s password. <strong>Required</strong>
+   </td>
+  </tr>
+</table>
+
+
+
+###### Response
+
+
+<table>
+  <tr>
+   <td>Code
+   </td>
+   <td>Description
+   </td>
+  </tr>
+  <tr>
+   <td><strong>200</strong>
+   </td>
+   <td>Request succeeded
+   </td>
+  </tr>
+  <tr>
+   <td><strong>400</strong>
+   </td>
+   <td>Bad request. Invalid file type, or no file was given.
+   </td>
+  </tr>
+  <tr>
+   <td><strong>401</strong>
+   </td>
+   <td>Unauthorized
+   </td>
+  </tr>
+</table>
+
+
+
+###### Secrets (Implementation Details)
+
+
+
+*   Contents of the file are validated
+
+
+##### PUT v1/upload/past-appointments
+
+Send the past appointment history by triage class data to base predictions off the most recent data history. Restricted to privileged users.
+
+
+###### Query Parameters
+
+
+<table>
+  <tr>
+   <td>Parameter
+   </td>
+   <td>Type
+   </td>
+   <td>Description
+   </td>
+  </tr>
+  <tr>
+   <td><strong>clinic-id</strong>
+   </td>
+   <td><em>int</em>
+   </td>
+   <td>The ID of the clinic. <strong>Required.</strong>
+   </td>
+  </tr>
+</table>
+
+
+
+###### Body Parameters
+
+
+<table>
+  <tr>
+   <td>Parameter
+   </td>
+   <td>Description
+   </td>
+  </tr>
+  <tr>
+   <td><strong>files</strong>
+   </td>
+   <td>File containing the current waitlist. .txt, .docx, and .csv are accepted. <strong>Required.</strong>
+   </td>
+  </tr>
+</table>
+
+
+
+###### Headers
+
+
+<table>
+  <tr>
+   <td>Parameter
+   </td>
+   <td>Description
+   </td>
+  </tr>
+  <tr>
+   <td><strong>user-pass</strong>
+   </td>
+   <td>The hashed user’s password. <strong>Required</strong>
+   </td>
+  </tr>
+</table>
+
+
+
+###### Response
+
+
+<table>
+  <tr>
+   <td>Code
+   </td>
+   <td>Description
+   </td>
+  </tr>
+  <tr>
+   <td><strong>200</strong>
+   </td>
+   <td>Request succeeded
+   </td>
+  </tr>
+  <tr>
+   <td><strong>400</strong>
+   </td>
+   <td>Bad request. Invalid file type, or no file was given.
+   </td>
+  </tr>
+  <tr>
+   <td><strong>401</strong>
+   </td>
+   <td>Unauthorized
+   </td>
+  </tr>
+</table>
+
+
+
+###### Secrets (Implementation Details)
+
+
+
+*   Contents of the file are validated
+
+
+##### GET v1/models
+
+Get a list of all the prediction models for a particular clinic. Restricted to privileged users.
+
+
+###### Query Parameters
+
+
+<table>
+  <tr>
+   <td>Parameter
+   </td>
+   <td>Type
+   </td>
+   <td>Description
+   </td>
+  </tr>
+  <tr>
+   <td><strong>clinic-id</strong>
+   </td>
+   <td><em>int</em>
+   </td>
+   <td>The ID of the clinic. <strong>Required.</strong>
+   </td>
+  </tr>
+</table>
+
+
+
+###### Headers
+
+
+<table>
+  <tr>
+   <td>Parameter
+   </td>
+   <td>Description
+   </td>
+  </tr>
+  <tr>
+   <td><strong>user-pass</strong>
+   </td>
+   <td>The hashed user’s password. <strong>Required</strong>
+   </td>
+  </tr>
+</table>
+
+
+
+###### Response
+
+
+<table>
+  <tr>
+   <td>Code
+   </td>
+   <td>Description
+   </td>
+  </tr>
+  <tr>
+   <td><strong>200</strong>
+   </td>
+   <td>Request succeeded
+   </td>
+  </tr>
+  <tr>
+   <td><strong>400</strong>
+   </td>
+   <td>Bad request. Invalid file type, or no file was given.
+   </td>
+  </tr>
+  <tr>
+   <td><strong>401</strong>
+   </td>
+   <td>Unauthorized
+   </td>
+  </tr>
+</table>
+
+
+
+##### PATCH v1/models/use
+
+Update a clinic’s prediction simulator to use a particular model. Restricted to privileged users.
+
+
+###### Query Parameters
+
+
+<table>
+  <tr>
+   <td>Parameter
+   </td>
+   <td>Type
+   </td>
+   <td>Description
+   </td>
+  </tr>
+  <tr>
+   <td><strong>clinic-id</strong>
+   </td>
+   <td><em>int</em>
+   </td>
+   <td>The ID of the clinic. <strong>Required.</strong>
+   </td>
+  </tr>
+  <tr>
+   <td><strong>model-id</strong>
+   </td>
+   <td><em>int</em>
+   </td>
+   <td>The ID of the pre-existing prediction model to currently use. <strong>Required.</strong>
+   </td>
+  </tr>
+</table>
+
+
+
+###### Headers
+
+
+<table>
+  <tr>
+   <td>Parameter
+   </td>
+   <td>Description
+   </td>
+  </tr>
+  <tr>
+   <td><strong>user-pass</strong>
+   </td>
+   <td>The hashed user’s password. <strong>Required</strong>
+   </td>
+  </tr>
+</table>
+
+
+
+###### Response
+
+
+<table>
+  <tr>
+   <td>Code
+   </td>
+   <td>Description
+   </td>
+  </tr>
+  <tr>
+   <td><strong>200</strong>
+   </td>
+   <td>Request succeeded
+   </td>
+  </tr>
+  <tr>
+   <td><strong>400</strong>
+   </td>
+   <td>Bad request.
+   </td>
+  </tr>
+  <tr>
+   <td><strong>401</strong>
+   </td>
+   <td>Unauthorized
+   </td>
+  </tr>
+</table>
+
+
+
+#### Secrets (Implementation Details)
+
+
+
+*   
+
+<p id="gdcalert3" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: undefined internal link (link text: "Prediction models"). Did you generate a TOC? </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert4">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
+
+[Prediction models](#heading=h.3cn6cu69jfpf) have a creation date. Using this date, a cron job removes models that exceed a configurable retention time. This way, the list of models does not grow infinitely.
+
+
+### Database Module
+
+_A Postgres database that stored all the persistent data for Triage_
+
+
+#### Depends on
+
+
+
+*   Postgres
+
+
+#### Interface
+
+The database interface consists of the tables and views.
+
+
+##### Clinic
+
+
+<table>
+  <tr>
+   <td><strong>Name</strong>
+   </td>
+   <td><strong>Type</strong>
+   </td>
+   <td><strong>Description</strong>
+   </td>
+  </tr>
+  <tr>
+   <td><span style="text-decoration:underline;">id</span>
+   </td>
+   <td>int
+   </td>
+   <td>Unique clinic identifier 
+   </td>
+  </tr>
+  <tr>
+   <td>name
+   </td>
+   <td>string
+   </td>
+   <td>Human friendly name for the clinic
+   </td>
+  </tr>
+</table>
+
+
+
+##### Users
+
+
+<table>
+  <tr>
+   <td><strong>Name</strong>
+   </td>
+   <td><strong>Type</strong>
+   </td>
+   <td><strong>Description</strong>
+   </td>
+  </tr>
+  <tr>
+   <td><span style="text-decoration:underline;">id</span>
+   </td>
+   <td>int
+   </td>
+   <td>Unique user identifier 
+   </td>
+  </tr>
+  <tr>
+   <td>clinic_id
+   </td>
+   <td>int
+   </td>
+   <td>Clinic the user is associated with
+   </td>
+  </tr>
+  <tr>
+   <td>username
+   </td>
+   <td>string
+   </td>
+   <td>Unique username
+   </td>
+  </tr>
+  <tr>
+   <td>password
+   </td>
+   <td>string
+   </td>
+   <td>Password hash
+   </td>
+  </tr>
+  <tr>
+   <td>salt
+   </td>
+   <td>string
+   </td>
+   <td>Salt for protection against rainbow tables
+   </td>
+  </tr>
+  <tr>
+   <td>admin
+   </td>
+   <td>boolean
+   </td>
+   <td>Whether the user is an admin
+   </td>
+  </tr>
+</table>
+
+
+
+##### TriageClasses
+
+
+<table>
+  <tr>
+   <td><strong>Name</strong>
+   </td>
+   <td><strong>Type</strong>
+   </td>
+   <td><strong>Description</strong>
+   </td>
+  </tr>
+  <tr>
+   <td><span style="text-decoration:underline;">id</span>
+   </td>
+   <td>int
+   </td>
+   <td>Unique triage class identifier 
+   </td>
+  </tr>
+  <tr>
+   <td>clinic_id
+   </td>
+   <td>int
+   </td>
+   <td>Clinic the triage class is associated with
+   </td>
+  </tr>
+  <tr>
+   <td>severity
+   </td>
+   <td>int
+   </td>
+   <td>Used to order clinic triage classes. Lower is more severe
+   </td>
+  </tr>
+  <tr>
+   <td>name
+   </td>
+   <td>string
+   </td>
+   <td>Human friendly name for the triage class
+   </td>
+  </tr>
+  <tr>
+   <td>duration
+   </td>
+   <td>TimeInterval
+   </td>
+   <td>The target wait time duration
+   </td>
+  </tr>
+  <tr>
+   <td>proportion
+   </td>
+   <td>float
+   </td>
+   <td>The target proportion of patients to see within the above duration
+   </td>
+  </tr>
+</table>
+
+
+
+##### Models
+
+
+<table>
+  <tr>
+   <td><strong>Name</strong>
+   </td>
+   <td><strong>Type</strong>
+   </td>
+   <td><strong>Description</strong>
+   </td>
+  </tr>
+  <tr>
+   <td><span style="text-decoration:underline;">id</span>
+   </td>
+   <td>int
+   </td>
+   <td>Unique model identifier 
+   </td>
+  </tr>
+  <tr>
+   <td>data
+   </td>
+   <td>blob
+   </td>
+   <td>The trained model weights
+   </td>
+  </tr>
+  <tr>
+   <td>clinic_id
+   </td>
+   <td>int
+   </td>
+   <td>Clinic the model is associated with
+   </td>
+  </tr>
+  <tr>
+   <td>accuracy
+   </td>
+   <td>float
+   </td>
+   <td>Measure of the successfulness of training. May be broken into more metrics in the future.
+   </td>
+  </tr>
+  <tr>
+   <td>created
+   </td>
+   <td>Timestamp
+   </td>
+   <td>The time the model training finished
+   </td>
+  </tr>
+  <tr>
+   <td>in_use
+   </td>
+   <td>boolean
+   </td>
+   <td>Whether the model is the active prediction model for the associated clinic
+   </td>
+  </tr>
+</table>
+
+
+
+##### Schedules
+
+
+<table>
+  <tr>
+   <td><strong>Name</strong>
+   </td>
+   <td><strong>Type</strong>
+   </td>
+   <td><strong>Description</strong>
+   </td>
+  </tr>
+  <tr>
+   <td><span style="text-decoration:underline;">id</span>
+   </td>
+   <td>int
+   </td>
+   <td>Unique schedule identifier 
+   </td>
+  </tr>
+  <tr>
+   <td>data
+   </td>
+   <td>json
+   </td>
+   <td>The schedule information
+   </td>
+  </tr>
+  <tr>
+   <td>clinic_id
+   </td>
+   <td>int
+   </td>
+   <td>Clinic the schedule is associated with
+   </td>
+  </tr>
+</table>
+
+
+
+#### Secrets (Implementation Details)
+
+
+
+*   There is an index on User.username for faster user lookups
+*   There is an index on Schedules.clinic_id to more efficiently find cached schedules
+*   There is an index on Models.clinic_id to more efficiently get the model for a clinic
+*   There is an index on TriageClasses.clinic_id to more efficiently get clinic triage classes
+
+
+### Triage Controller
+
+_The controller that provides the functionality exposed by the REST API_
+
+
+#### Depends on
+
+
+
+*   Simulation Module
+*   ML Training
+*   Database
+
+
+#### Interface
+
+
+##### TriageController(): TriageController
+
+Construct a new Triage Controller
+
+**Returns**
+
+
+
+*   A TriageController object
+
+
+##### function predict(clinic_id, parameters): Schedule
+
+Construct a new Simulation
+
+**Parameters**
+
+
+
+*   clinic_id &lt;int> - The clinic to run the prediction on 
+*   parameters &lt;Dict> - The prediction parameters (all the triage class durations and proportions)
+
+**Returns**
+
+
+
+*   A Schedule object that contains the recommended number of slots for each triage class
+
+
+##### function getDataManager(clinic_id): DataManager
+
+Get a clinic’s DataManager
+
+**Parameters**
+
+
+
+*   clinic_id &lt;int> - The clinic to get the DataManager of
+
+**Returns**
+
+
+
+*   A DataManager object with the following functions
+    *   getWaitlist
+    *   updateWaitlist
+    *   getPastAppointments(start, end)
+    *   addAppointments(appointments)
+
+
+##### function getModelManager(clinic_id): ModelManager
+
+Get a clinic’s ModelManager
+
+**Parameters**
+
+
+
+*   clinic_id &lt;int> - The clinic to get the ModelManager of
+
+**Returns**
+
+
+
+*   A ModelManager object with the following functions
+    *   listModels
+    *   getModel
+    *   getModel(id)
+    *   trainNewModel(hyperparams)
+
+
+#### Secrets (Implementation Details)
+
+
+
+*   The controller schedules recurring training sessions on the updated data for each clinic
+*   The predict function uses the database to cache prediction results
+
+
+### ML Training Module
+
+_A transient module that performs a training session_
+
+
+#### Depends on
+
+
+
+*   Database
+
+
+#### Interface
+
+This module initialized with the following details
+
+
+
+*   Clinic ID
+*   Training hyperparameters
+
+It then performs the training session and writes the model to the database module.
+
+
+#### Secrets (Implementation Details)
+
+
+
+*   Uses a GPU for training
+*   Preprocesses the training data
+*   Calls database to get training data
+
+
+### Simulation Module
+
+_Performs simulation using predicted data to produce a schedule_
+
+
+#### Depends on
+
+
+
+*   Database
+
+
+#### Interface
+
+
+##### Simulation(clinic_id, parameters, wait_list): Simulation
+
+Construct a new Simulation
+
+**Parameters**
+
+
+
+*   clinic_id &lt;int> - The clinic the simulation is for
+*   parameters &lt;dict> - The simulation parameters: triage class durations and proportions.
+*   wait_list &lt;tuple> - The number of patients waiting in each triage class
+
+**Returns**
+
+
+
+*   A Simulation object
+
+
+##### function simulate(duration): Schedule
+
+Construct a new Simulation
+
+**Parameters**
+
+
+
+*   duration &lt;TimeInterval> - How long (in simulated time) to simulate for
+
+**Returns**
+
+
+
+*   A Schedule object that contains the recommended number of slots for each triage class
+
+
+#### Secrets (Implementation Details)
+
+
+
+*   Uses a ML model loaded from the database to predict future patient volumes
+*   Loads historical data from the database
 # Likely Changes
 
 
