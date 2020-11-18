@@ -44,7 +44,12 @@ Kristie Tom - 400018028
   - [2.4 User Characteristics/Stakeholders](#24-user-characteristicsstakeholders)
     - [2.4.1 Doctors and Hospital Administrators](#241-doctors-and-hospital-administrators)
     - [2.4.2 Hospital IT Staff and Developers](#242-hospital-it-staff-and-developers)
+    - [2.4.3 Hospital Patients](#243-hospital-patients)
+    - [2.4.4 Dr. Jacques Carette](#244-dr-jacques-carette)
+    - [2.4.5 4ZP6 Teaching Assistants](#245-4zp6-teaching-assistants)
   - [2.5 Assumptions and Dependencies](#25-assumptions-and-dependencies)
+    - [2.5.1 Assumptions](#251-assumptions)
+    - [2.5.2 Dependencies](#252-dependencies)
   - [2.6 User Documentation](#26-user-documentation)
   - [2.7 Apportioning of Requirements](#27-apportioning-of-requirements)
 - [3. Requirements](#3-requirements)
@@ -69,7 +74,7 @@ Kristie Tom - 400018028
     - [3.2.2 Datastore Module](#322-datastore-module)
       - [3.2.2.1 Data Acquisition](#3221-data-acquisition)
       - [3.2.2.2 Data Injection](#3222-data-injection)
-      - [](#)
+      - [3.2.2.3 Data Storing](#3223-data-storing)
     - [3.2.3 Prediction Module](#323-prediction-module)
       - [3.2.3.1 Model Training](#3231-model-training)
       - [3.2.3.2 Model Validation](#3232-model-validation)
@@ -1263,8 +1268,7 @@ Store hospital clinic information. Further details on what precisely we will be 
 
 
 
-#### 
-3.2.2.3 Data Storing
+#### 3.2.2.3 Data Storing
 
 
 <table>
