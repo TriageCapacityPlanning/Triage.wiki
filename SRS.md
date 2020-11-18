@@ -308,16 +308,16 @@ Figure 1: Context Diagram
 *   Send the transformed result to the UI
 
 
-### 2.2.4 Utility Service
+### 2.2.4 Triage Controller
 
-**Brief description:** allows various parts of the system to communicate with each other.
+**Brief description:** enables API functionality, interfaces with simulation module and data module, and scheduling ML model training sessions.
 
 **List of functions:**
 
-*   Verify the data sent by the API is correct
-*   Transform the user input into a form that can be stored by the data module
-*   Send the transformed data to the data module.
-
+*   Automatically schedule ML Training sessions
+*   Call the simulation module to produce schedules given user parameters
+*   Provide access to managers for clinic patient data
+*   Provide access to managers for clinic ML models
 
 ### 2.2.5 Simulation Module
 
