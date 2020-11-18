@@ -1284,7 +1284,7 @@ Construct a new Simulation
 | :--- |
 | **Current Design:** Currently the UI offers pages for predicting a schedule, altering settings/user profiles, and reading help documentation. (See all pages in [External Interfaces - Software Components](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#3111-software-components)) |
 | **Possible Change:** It is likely that with the addition of new customers (See [LC-DATA-3](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#data)), data formats/content / visualization formats (See [LC-UI-1](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#ui)), that users will require new pages to interact with the various features of the project. |
-| **Rationale:** Rationale: It’s not unlikely to believe that different customers may desire slightly different interface functionalities. Given that different clinics/hospitals may find importance in varying pieces of information, it's not unlikely that the project will need to provide various interfaces with flexibility that will evolve over time in order to fit the needs of the user. (Note that these changes may also come up due to Standards Compliance Constraints) |
+| **Rationale:** Rationale: It’s not unlikely to believe that different customers may desire slightly different interface functionalities. Given that different clinics/hospitals may find importance in varying pieces of information, it's not unlikely that the project will need to provide various interfaces with flexibility that will evolve over time in order to fit the needs of the user. (Note that these changes may also come up due to [Standards Compliance Constraints](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#232-standards-compliance-constraints)) |
 
 ### API
 
@@ -1482,7 +1482,7 @@ Construct a new Simulation
    </td>
   </tr>
   <tr>
-   <td><strong>Design/Run Time Concept: </strong>Design time. Current data collection is done manually where one of the doctors pulls data from the hospital systems and preprocesses and anonymizes it before sending the massaged data to us. So data collection does not appear in any module. However, this may change. See [LC-DATA-2](LC-DATA-2)
+   <td><strong>Design/Run Time Concept: </strong>Design time. Current data collection is done manually where one of the doctors pulls data from the hospital systems and preprocesses and anonymizes it before sending the massaged data to us. So data collection does not appear in any module. However, this may change. See <a href="https://github.com/TriageCapacityPlanning/Triage/wiki/Design#data"> LC-DATA-2 </a>
    </td>
   </tr>
 </table>
@@ -1620,15 +1620,15 @@ Construct a new Simulation
 
 <table>
   <tr>
-   <td><strong>Definition:  </strong>data privacy
+   <td><strong>Definition:  </strong>Data privacy
    </td>
   </tr>
   <tr>
-   <td><strong>Rationale:  </strong>Because our application is working with patient data which is highly sensitive and heavily regulated by PIPEDA (link to SRS) it is very important that all data we use and store is anonymized and that patient privacy is protected.
+   <td><strong>Rationale:  </strong>Because our application is working with patient data which is highly sensitive and heavily regulated by <a href=https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#231-data-constraints>PIPEDA</a> it is very important that all data we use and store is anonymized and that patient privacy is protected.
    </td>
   </tr>
   <tr>
-   <td><strong>Design/Run Time Concept: </strong>Design time. Exactly what data we need and if we could get that data in an anonymized form is a very important to design considerations for us. The data we do request has all been anonymized and we ensured in our design not to request any non-anonymized data. Because currently our data collection is done manually, and all the data we receive is already anonymized there is no reference to anonymization in our modules. However, this may change. See [LC-DATA-2](LC-DATA-2)
+   <td><strong>Design/Run Time Concept: </strong>Design time. Exactly what data we need and if we could get that data in an anonymized form is a very important to design considerations for us. The data we do request has all been anonymized and we ensured in our design not to request any non-anonymized data. Because currently our data collection is done manually, and all the data we receive is already anonymized there is no reference to anonymization in our modules. However, this may change. See <a href="https://github.com/TriageCapacityPlanning/Triage/wiki/Design#data">LC-DATA-2</a>
    </td>
   </tr>
 </table>
