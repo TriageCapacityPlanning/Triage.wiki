@@ -1628,12 +1628,12 @@ Construct a new Simulation
 ## Data
 
 | **UC-DATA-1: Patient Data Dependencies** |
-| --- |
+| :--- |
 | **Current Design:** Clinic data is required to train and verify the model as well as to predict future requirements. |
 | **Rationale:** This data is required to make accurate and dynamic predictions. |
 
 | **UC-DATA-2: Machine Learning Data Storage** |
-| --- |
+| :--- |
 | **Current Design:** Machine learning models and results stored in the PostgreSQL database. |
 | **Rationale:** These results may be helpful for users in the future and should remain accessible. Even in the event that the model&#39;s predictions were to change, there should be no need to change the results storage method. |
 
@@ -1718,7 +1718,7 @@ Construct a new Simulation
 ### Data Storage Security
 
 | **UC-DSS-1: Anonymized Patient Data** |
-| --- |
+| :--- |
 | **Current Design:** The data provided to the application is anonymized. |
 | **Rationale:** This significantly reduces the burden of authentication as a breach is significantly less compromising. This will also aid with our ability to adhere to government guidelines and standards. |
 
