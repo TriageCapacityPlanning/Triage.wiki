@@ -1284,7 +1284,7 @@ Construct a new Simulation
 | :--- |
 | **Current Design:** Currently the UI offers pages for predicting a schedule, altering settings/user profiles, and reading help documentation. (See all pages in [External Interfaces - Software Components](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#3111-software-components)) |
 | **Possible Change:** It is likely that with the addition of new customers (See [LC-DATA-3](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#data)), data formats/content / visualization formats (See [LC-UI-1](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#ui)), that users will require new pages to interact with the various features of the project. |
-| **Rationale:** Rationale: It’s not unlikely to believe that different customers may desire slightly different interface functionalities. Given that different clinics/hospitals may find importance in varying pieces of information, it's not unlikely that the project will need to provide various interfaces with flexibility that will evolve over time in order to fit the needs of the user. |
+| **Rationale:** Rationale: It’s not unlikely to believe that different customers may desire slightly different interface functionalities. Given that different clinics/hospitals may find importance in varying pieces of information, it's not unlikely that the project will need to provide various interfaces with flexibility that will evolve over time in order to fit the needs of the user. (Note that these changes may also come up due to Standards Compliance Constraints) |
 
 ### API
 
