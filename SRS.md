@@ -61,6 +61,7 @@ Kristie Tom - 400018028
         - [Settings page](#settings-page)
         - [User page](#user-page)
         - [Help Page](#help-page)
+        - [Admin page](#admin-page)
     - [3.1.2 Hardware interfaces](#312-hardware-interfaces)
     - [3.1.3 Software interfaces](#313-software-interfaces)
       - [3.1.3.1 HTTP Server Host (Flask, latest version)](#3131-http-server-host-flask-latest-version)
@@ -518,6 +519,14 @@ The user page will be a per-clinic-based user system. It will display the clinic
 ##### Help Page
 
 The help page will list common FAQs on how to use the product, what to do if an error occurs or if the server is down, etc. This makes the product much easier to use.
+
+##### Admin page
+
+The admin page allows any technical or administrative staff to upload new data: the new wait times and new training data, and change any default behaviours i.e. the default prediction length value in the prediction form.
+
+To upload new training data there should be a button to select files from the local file system which sends particular file formats to the backend. There should be a similar layout for uploading new waitlists.
+
+The default behaviours should have a form to update the corresponding values, with the old values pre-populated. There should be a save button to save the latest default configuration values.
 
 
 ### 3.1.2 Hardware interfaces
@@ -1026,7 +1035,7 @@ Store hospital clinic information. Further details on what precisely we will be 
 <strong>Description:</strong></p>
 
    </td>
-   <td>Create a subroutine invoked by the API that returns the number of slots needed (by invoking the simulation model) for urgent patients given X% of urgent patients to be serviced within Y weeks.
+   <td>Create a subroutine invoked by the API that returns the number of slots needed and some other stats by invoking the simulation model (which returns the total number of slots and the triage class distribution). Therefore if there are n triage classes, take as parameters the following: X<sub>1</sub>%, ..., X<sub>n</sub>% of patients (for each triage class) at least should be serviced within Y<sub>1</sub>,..., Y<sub>n</sub> weeks respectively, and the total number of slots available at the clinic. It does so in an optimized way, prioritizing by urgency. i.e. at least X<sub>1</sub> = 99% of urgent patients seen within Y<sub>1</sub> = 2 weeks.
    </td>
   </tr>
   <tr>
@@ -1042,7 +1051,7 @@ Store hospital clinic information. Further details on what precisely we will be 
 <strong>Fit Criterion:</strong></p>
 
    </td>
-   <td>Takes at least 2 parameters: X, Y, passes these along to the simulation model which returns a number. Return the value returned by the simulation model. On error, throw and log error message.
+   <td>Takes at least following parameters: X<sub>1</sub>,...,X<sub>n</sub>; Y<sub>1</sub>,...,Y<sub>n</sub>; the number of appointment slots available at the clinic; and the prediction length. The prediction length is passed to the simulation model which returns the expected influx of patients according to their triage class. On error, throw and log error message. Otherwise, maximize the number of patients seen while meeting the constraints given by the floor constraint X<sub>i</sub> and the exact constraint Y<sub>j</sub>, else implement a greedy algorithm favouring urgent patient criteria satisfaction.
    </td>
   </tr>
   <tr>
