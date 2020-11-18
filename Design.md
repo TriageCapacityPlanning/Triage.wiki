@@ -17,16 +17,14 @@ Nikhail Singh - 400069771
 
 Kristie Tom - 400018028
 
-# **TODO**:
-remove errors
-add links 
-figure out layout 
-clean up
-update Table of contents
 
 # Table of Contents
+- [Design Document](#design-document)
+    - [Project:  Triage Capacity Planning System](#project--triage-capacity-planning-system)
+    - [Version 1.0](#version-10)
+    - [Team Members](#team-members)
+- [Table of Contents](#table-of-contents)
 - [**TODO**:](#todo)
-- [Errors](#errors)
 - [Modules and Module Interfaces:](#modules-and-module-interfaces)
   - [UI Modules](#ui-modules)
     - [Prediction Module](#prediction-module)
@@ -104,37 +102,27 @@ update Table of contents
     - [Triage Controller / Simulation Module](#triage-controller--simulation-module)
     - [ML Module](#ml-module)
   - [Hardware Specifics](#hardware-specifics)
-  - [Security Requirements](#security-requirements) 
+  - [Security Requirements](#security-requirements)
+- [Unlikely Changes](#unlikely-changes)
+  - [Data](#data-1)
+  - [Behaviour](#behaviour-1)
+    - [UI](#ui-1)
+    - [API](#api-1)
+    - [Triage Controller / Simulation Module](#triage-controller--simulation-module-1)
+    - [ML Module](#ml-module-1)
+  - [Hardware Specifics](#hardware-specifics-1)
+  - [Security Requirements](#security-requirements-1)
+    - [UI Authentication](#ui-authentication)
+    - [API Authentication](#api-authentication)
+    - [Data Usage Security](#data-usage-security)
+    - [Data Storage Security](#data-storage-security)
+- [Problems Related to Problem Domain](#problems-related-to-problem-domain)
+- [List of Changes to SRS](#list-of-changes-to-srs)
 
-# Errors
-
-there are links to errors as in this section
-ERROR:
-undefined internal link to this URL: "#heading=h.nwune7wtv6us".link text: above
-?Did you generate a TOC?
-
-
-ERROR:
-undefined internal link to this URL: "#heading=h.vsz4k78nyvib".link text: Secrets (Implementation Details) section
-?Did you generate a TOC?
-
-* Tables are currently converted to HTML tables.
-
-ERROR:
-undefined internal link to this URL: "#heading=h.3cn6cu69jfpf".link text: Prediction models
-?Did you generate a TOC?
-
------>
-
-
-<p style="color: red; font-weight: bold">>>>>>  gd2md-html alert:  ERRORs: 3; WARNINGs: 0; ALERTS: 3.</p>
-<ul style="color: red; font-weight: bold"><li>See top comment block for details on ERRORs and WARNINGs. <li>In the converted Markdown or HTML, search for inline alerts that start with >>>>>  gd2md-html alert:  for specific instances that need correction.</ul>
-
-<p style="color: red; font-weight: bold">Links to alert messages:</p><a href="#gdcalert1">alert1</a>
-<a href="#gdcalert2">alert2</a>
-<a href="#gdcalert3">alert3</a>
-
-<p style="color: red; font-weight: bold">>>>>> PLEASE check and correct alert issues and delete this message and the inline alerts.<hr></p>
+# **TODO**:
+layout
+clean up
+tables of same length(I think you need to turn the html tables into pure md tables)
 
 # Modules and Module Interfaces: 
 
@@ -240,11 +228,7 @@ Changing any default values can be done via a form that intake the following par
 
 
 
-*   The default prediction constraint values (mentioned 
-
-<p id="gdcalert1" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: undefined internal link (link text: "above"). Did you generate a TOC? </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert2">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-[above](#heading=h.nwune7wtv6us))
+*   The default prediction constraint values (mentioned [above](#interface))
 
 
 ##### function updateCurrentWaitlist(): void
@@ -293,11 +277,7 @@ The flask API interface can be defined via a REST schema
 
 ##### GET v1/predict
 
-Given the following prediction constraint parameters, fetch the current wait list, get the patient arrival distribution, and then calculate the number of slots to allocate per triage class that maximizes the number of patients seen while satisfying the prediction/query parameters constraints. See the 
-
-<p id="gdcalert2" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: undefined internal link (link text: "Secrets (Implementation Details) section"). Did you generate a TOC? </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert3">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-[Secrets (Implementation Details) section](#heading=h.vsz4k78nyvib) for details.
+Given the following prediction constraint parameters, fetch the current wait list, get the patient arrival distribution, and then calculate the number of slots to allocate per triage class that maximizes the number of patients seen while satisfying the prediction/query parameters constraints. See the [Secrets (Implementation Details) section](#interface-2) for details.
 
 
 ###### Query Parameters
@@ -834,11 +814,7 @@ Update a clinic’s prediction simulator to use a particular model. Restricted t
 
 
 
-*   
-
-<p id="gdcalert3" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: undefined internal link (link text: "Prediction models"). Did you generate a TOC? </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert4">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-[Prediction models](#heading=h.3cn6cu69jfpf) have a creation date. Using this date, a cron job removes models that exceed a configurable retention time. This way, the list of models does not grow infinitely.
+* [Prediction models](#models) have a creation date. Using this date, a cron job removes models that exceed a configurable retention time. This way, the list of models does not grow infinitely.
 
 
 ### Database Module
@@ -1334,7 +1310,7 @@ Construct a new Simulation
 
 
 
-| **LC-DATA-2: Clinic Data Collection / Format / Delivery Changes** |
+| **LC-DATA-2: Clinic Data Collection / Format / Delivery Changes** |<a name="LC-DATA-2"></a>
 | :--- |
 | **Current Design:** Currently the patient referral data used for training/validation of the model is manually collected, anonymized, and stored in a CSV format. This data is then manually sent to the team to be used for improving the model’s accuracy. (See [Datastore Module](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#322-datastore-module) and [Data Constraints](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#231-data-constraints)) |
 | **Possible Change:** It is possible that the schema of this data may change in order to add values that can be used to ensure the prediction of accurate schedules. It is also possible that the collection/delivery method may be altered to remove manual work done by hospital staff.|
@@ -1530,3 +1506,376 @@ Construct a new Simulation
 | :--- |
 | **Current Design:** The application will restrict data access to designated authenticated users. See [Security](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#332-security) |
 | **Rationale:** Data is user-specific and should be protected while it is stored. No user that does not have the authorization of the uploading user or is an administrator should be able to access this data. |
+
+# Problems Related to Problem Domain
+
+
+**Data Processing**
+
+
+<table>
+  <tr>
+   <td><strong>Definition: </strong>The process of collecting raw data, transforming this data into a usable form and then storing this data. This process occurs in six stages: 1. <strong>Data collection</strong>: the pulling or generating raw data from relevant sources. 2. <strong>Data preprocessing:</strong> Cleaning and organizing the data. 3. <strong>Data Input: </strong>cleaned data is entered into its destination system. 4. <strong>Processing: </strong>the inputted data is analyzed using statistical models or machine learning algorithms. 5. <strong>Data output: </strong>The results of the data processing are outputted in a usable form. 6. <strong>Data storage: </strong>the data is stored for future use.
+   </td>
+  </tr>
+  <tr>
+   <td><strong>Rationale:  </strong>This is the central concept of our entire application. Every other concept listed is either one of the phases of or is related to one of the phases of data processing.
+   </td>
+  </tr>
+  <tr>
+   <td><strong>Design/Run Time Concept: </strong>Both. Currently, data collection does not appear in any module and is done manually so it only appears in our design and not in our code. Data preprocessing appears in the ML Training module. Data input appears in the ML Training and Simulation modules. Data output appears in the Prediction module. Data storage appears in the Database module.
+   </td>
+  </tr>
+</table>
+
+
+**Data Collection:**
+
+
+<table>
+  <tr>
+   <td><strong>Definition: </strong>The pulling or generating of raw data (uncleaned and unedited data) from relevant sources.
+   </td>
+  </tr>
+  <tr>
+   <td><strong>Rationale:  </strong>In order to generate accurate and reliable predictions, our application needs relevant up-to-date data. Collecting this data in a timely fashion so that it is still up-to-date is therefore a very important step.
+   </td>
+  </tr>
+  <tr>
+   <td><strong>Design/Run Time Concept: </strong>Design time. Current data collection is done manually where one of the doctors pulls data from the hospital systems and preprocesses and anonymizes it before sending the massaged data to us. So data collection does not appear in any module. However, this may change.See [LC-DATA-2](LC-DATA-2)
+   </td>
+  </tr>
+</table>
+
+
+
+**Machine Learning**
+
+
+<table>
+  <tr>
+   <td><strong>Definition: </strong>Machine learning is the use of computer systems that are able to learn and adapt without explicit human intervention by using algorithms and statistical models to analyze and draw inferences from patterns in data provided to the system.
+   </td>
+  </tr>
+  <tr>
+   <td><strong>Rationale: </strong>Machine learning is central to our application. If the system needs frequent human instructions to provide accurate modelling that both costs time and money and makes the system not much better than their current solution. Machine learning is also related to other concepts in our domain such as time series analysis.
+   </td>
+  </tr>
+  <tr>
+   <td><strong>Design/Run Time Concept: </strong>Run time. The data that we feed the model, which algorithms we use to train the model, how we use the model to generate predictions are all concepts that are present in both the ML Training module and the Simulation module
+   </td>
+  </tr>
+</table>
+
+
+
+**Time Series Analysis**
+
+
+<table>
+  <tr>
+   <td><strong>Definition: </strong>Time series analysis is the examination of time series in order to be able to create a forecast for the future. Time series analysis looks at several aspects of time series such as seasonality (trends in the series that follow time periods) and autocorrelation (how similar events are as a function of the time difference between the events). Time series are a series of data points ordered by time. Typically for time series time is the independent variable.
+   </td>
+  </tr>
+  <tr>
+   <td><strong>Rationale: </strong>Time series analysis is the main type of analysis that our machine learning model will have to perform. This is because our goal is to be able to create a forecast based on historical data and because our early data indicates that there are seasonal trends in the number of patient arrivals.
+   </td>
+  </tr>
+  <tr>
+   <td><strong>Design/Run Time Concept: </strong>Run time. The aspects of time series we look at, our approach to modelling time series and the functions we use to model the time series, and how we generate our forecast based on the time series will all be present in our code in both the ML Training module and the simulation module. We’ll also be allowing the user (doctors and hospital administrators) to specify the amount of time they want to forecast for in the Prediction module.
+   </td>
+  </tr>
+</table>
+
+
+
+**Data Output**
+
+
+<table>
+  <tr>
+   <td><strong>Definition:  </strong>Data output is the translation of processed data into a usable form that is readable by the user, typically in the form of graphs, or images.
+   </td>
+  </tr>
+  <tr>
+   <td><strong>Rationale: </strong>Users being able to visualize the results of the data analysis is key to them being able to understand why they are using the system and why it gave them the predictions or results that it did. Good data output increases the trust our users will have in our system.
+   </td>
+  </tr>
+  <tr>
+   <td><strong>Design/Run Time Concept: </strong>Run time. How we display data and what we will display appear in the Prediction module.
+   </td>
+  </tr>
+</table>
+
+
+ 
+
+
+**Interface usability**
+
+
+<table>
+  <tr>
+   <td><strong>Definition: </strong>The interface is the part of the application that a user would directly interact with. The usability of an interface measures a variety of factors such as learnability (how easy it is to learn to use the system), functionality (the range of functions the interface can support), retention (how easy is it to remember how to use a system if a user has not used the system in a while), error rates (how often the user makes an error and how easily are these errors caught and corrected), trustability (how much users trust the system) and subjective satisfaction (how pleasing is the interface to use).
+   </td>
+  </tr>
+  <tr>
+   <td><strong>Rationale: </strong>Designing a highly usable interface is a key aspect of our project. No matter how good our model or how accurate our predictions, if the doctors, and hospital administrators cannot use our interface that reduces the impact of all of our other work. Our interface needs to be easily learnable and give them good functionality. (in this case the ability to customize prediction parameters)This concept is highly related to data output as the main thing users will be viewing will be the data output.
+   </td>
+  </tr>
+  <tr>
+   <td><strong>Design/Run Time Concept: </strong>Design time. The user and how they will use the system is a very important factor in our design affecting not only which specific design goals we’ll target for the front-end but also the features and how they are implemented in the back-end. However, the user will never appear in our code.
+   </td>
+  </tr>
+</table>
+
+
+ 
+
+
+**Data Storage**
+
+
+<table>
+  <tr>
+   <td><strong>Definition:  </strong>Data storage is the process of storing data for future use. This includes both determining the schema for how the data is stored and the actual storing of data. Data is typically stored in some type of database but can also be stored in files or using other methods.
+   </td>
+  </tr>
+  <tr>
+   <td><strong>Rationale:  </strong>Our application needs to store data in order for us to easily retrieve and use this data later. This allows us to retrain the model with recent data while also taking historical trends into account.
+   </td>
+  </tr>
+  <tr>
+   <td><strong>Design/Run Time Concept: </strong>Run time. The exact schema we use for storing the data needed for our system will explicitly show up in the Database module
+   </td>
+  </tr>
+</table>
+
+
+
+**Data Protection**
+
+
+<table>
+  <tr>
+   <td><strong>Definition:  </strong>Data protection is the process of safeguarding data from corruption (the data is changed or modified unintentionally), compromise (an unauthorized person/persons gain access to the data), or loss (the data becomes irretrievable).
+   </td>
+  </tr>
+  <tr>
+   <td><strong>Rationale: </strong>Because we are storing data and especially because we are working with patient data which even when anonymized can be highly sensitive, it is necessary to protect the data that we store to ensure that it is not compromised. Almost as important, because the system uses this data to make predictions, data loss or corruption make the entire system less accurate and reliable, so we need to minimize the possibility of this happening.
+   </td>
+  </tr>
+  <tr>
+   <td><strong>Design/Run Time Concept: </strong>Run time. How we plan to protect data such as data verification, user verification, and data encryption all appear in the Interface module and the Database module.
+   </td>
+  </tr>
+</table>
+
+
+ 
+
+
+**Data Privacy and Anonymization**
+
+
+<table>
+  <tr>
+   <td><strong>Definition:  </strong>data privacy
+   </td>
+  </tr>
+  <tr>
+   <td><strong>Rationale:  </strong>Because our application is working with patient data which is highly sensitive and heavily regulated by PIPEDA (link to SRS) it is very important that all data we use and store is anonymized and that patient privacy is protected.
+   </td>
+  </tr>
+  <tr>
+   <td><strong>Design/Run Time Concept: </strong>Design time. Exactly what data we need and if we could get that data in an anonymized form is a very important to design considerations for us. The data we do request has all been anonymized and we ensured in our design not to request any non-anonymized data. Because currently our data collection is done manually, and all the data we receive is already anonymized there is no reference to anonymization in our modules. However, this may change. See [LC-DATA-2](LC-DATA-2)
+   </td>
+  </tr>
+</table>
+
+# List of Changes to SRS
+
+
+<table>
+  <tr>
+   <td><strong>Change: </strong>Adding Dr. Carette and 4ZP6 TAs as stakeholders in the stakeholders section(link to stakeholders in SRS)
+   </td>
+  </tr>
+  <tr>
+   <td><strong>Rationale: </strong>They are stakeholders in this project as administrators of the course.
+   </td>
+  </tr>
+  <tr>
+   <td><strong>Commit: </strong>Added new stakeholders
+   </td>
+  </tr>
+</table>
+
+
+
+<table>
+  <tr>
+   <td><strong>Change: </strong>Adding patients as stakeholders in the stakeholders section (link to stakeholders in SRS)
+   </td>
+  </tr>
+  <tr>
+   <td><strong>Rationale: </strong>They are stakeholders in this because they will be affected by its outcome.
+   </td>
+  </tr>
+  <tr>
+   <td><strong>Commit: </strong>Added new stakeholders
+   </td>
+  </tr>
+</table>
+
+
+
+<table>
+  <tr>
+   <td><strong>Change: </strong>Expanded explanation of why triage is important. (link to project scope)
+   </td>
+  </tr>
+  <tr>
+   <td><strong>Rationale: </strong>Feedback from TAs indicated that they would like a more detailed description of why this problem is important
+   </td>
+  </tr>
+  <tr>
+   <td><strong>Commit: </strong>Added more detail on the importance of triage
+   </td>
+  </tr>
+</table>
+
+
+
+<table>
+  <tr>
+   <td><strong>Change: </strong>Clarified and expanded on Product Constraints (link to product constraints)
+   </td>
+  </tr>
+  <tr>
+   <td><strong>Rationale: </strong>Some constraints were not clear or detailed enough and did not show the true complexity and importance of the constraint.
+   </td>
+  </tr>
+  <tr>
+   <td><strong>Commit: </strong>clarified product constraints
+   </td>
+  </tr>
+</table>
+
+
+
+<table>
+  <tr>
+   <td><strong>Change: </strong>Added new assumptions and dependencies (link to assumptions)
+   </td>
+  </tr>
+  <tr>
+   <td><strong>Rationale: </strong>The initial SRS was missing assumptions about data validity and dependencies on the software we are using to develop this project.
+   </td>
+  </tr>
+  <tr>
+   <td><strong>Commit: </strong>Added new assumptions and dependencies
+   </td>
+  </tr>
+</table>
+
+
+
+<table>
+  <tr>
+   <td><strong>Change: </strong>Added course compliance to the Compliance section (link to compliance in section 3)
+   </td>
+  </tr>
+  <tr>
+   <td><strong>Rationale: </strong>The initial SRS was missing the fact that our project must comply with all course expectations and requirements
+   </td>
+  </tr>
+  <tr>
+   <td><strong>Commit: </strong>Added course compliance to the Compliance section
+   </td>
+  </tr>
+</table>
+
+
+<table>
+  <tr>
+   <td><strong>Change: </strong>Combined the simulation and prediction modules
+   </td>
+  </tr>
+  <tr>
+   <td><strong>Rationale: </strong>Both modules had tightly coupled responsibilities, making it more sensible to include them both in a single module
+   </td>
+  </tr>
+  <tr>
+   <td><strong>Commit: </strong>Combine the Simulation and Prediction modules
+   </td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+   <td><strong>Change: </strong>Fleshed out utility service into Triage Controller
+   </td>
+  </tr>
+  <tr>
+   <td><strong>Rationale: </strong>The Triage Controller now handles the responsibilities of the utility service as well as the scheduling of ML training sessions
+   </td>
+  </tr>
+  <tr>
+   <td><strong>Commit: </strong>Add functionality to the Triage Controller (previously Utility Service)
+   </td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+   <td><strong>Change: </strong>Added a transient ML Training module
+   </td>
+  </tr>
+  <tr>
+   <td><strong>Rationale: </strong>The ML Training module is spun up periodically by the Triage Controller to train new ML models
+   </td>
+  </tr>
+  <tr>
+   <td><strong>Commit: </strong>Add ML Training module
+   </td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+   <td><strong>Change: </strong>Added an admin panel
+   </td>
+  </tr>
+  <tr>
+   <td><strong>Rationale:</strong> it is ideal to have a graphical user interface to upload new training data, and a more recent wait list to the backend/database, and also a place to update default configurations
+   </td>
+  </tr>
+  <tr>
+   <td><strong>Commit: </strong>backend and UI: added optimization requirement to the backend. Added admin panel
+   </td>
+  </tr>
+</table>
+
+
+<table>
+  <tr>
+   <td><strong>Change: </strong>Specified optimization algorithm for the backend
+   </td>
+  </tr>
+  <tr>
+   <td><strong>Rationale:</strong> the number of slots returned and their distribution should favour the urgent patients over the standard patients. Also it should try to maximize the number of patients seen under the number of slots available and the minimum % of patients seen for each triage class.
+   </td>
+  </tr>
+  <tr>
+   <td><strong>Commit:</strong>
+<ol>
+
+<li>backend and UI: added optimization requirement to the backend. Added admin panel
+
+<li>3.2.1.1: added optimization constraint to the backend API
+</li>
+</ol>
+   </td>
+  </tr>
+</table>
