@@ -2,7 +2,7 @@
 
 ### Project:  Triage Capacity Planning System
 
-### Version 1.0
+### Version 1.1
 
 
 **Last revised:** October 18, 2020
@@ -373,7 +373,7 @@ The overall system design must meet the requirements set by the McMaster Childre
 
 ## 2.4 User Characteristics/Stakeholders
 
-There are two types of users who will interact with the system; doctors and hospital administrators, and hospital IT staff and developers. These two groups will interact with the system in very different ways discussed below.
+There are two types of users who will interact with the system directly; doctors and hospital administrators, and hospital IT staff and developers. Hospital patients are also a stakeholder because even though they will not directly interact with the system they will be affected by the outcome. Lastly, because this project is being developed for the CS 4ZP6 course, the course administrators, Dr. Carette and the 4ZP6 teaching Assistants (TAs) are also stakeholders. These groups will interact with the system and the project in very different ways discussed below.
 
 
 ### 2.4.1 Doctors and Hospital Administrators
@@ -385,6 +385,15 @@ Doctors and hospital administrators will primarily be handling the input of new 
 
 The hospital IT staff and/or developers will be doing maintenance and modifications to the system. This includes editing or removing data from the data module, adjusting the model to change how it generates its result, and fixing any errors or issues that might occur. They have technical expertise and thus would have full access to every component including the source code. They will use the system on an ad-hoc basis depending on how often changes are needed or requested by the doctors and hospital administrators. 
 
+### 2.4.3 Hospital Patients
+
+While hospital patients will never interact with the system or even be aware of the system it will affect them. Better scheduling will reduce patient wait-times and make it more likely that patients are seen on time. This will lead to better health outcomes for the patients.
+
+### 2.4.4 Dr. Jacques Carette 
+Dr. Carette is the professor for and chief administrator of the Computer Science 4ZP6: Capstone Project course. All project deliverables required by the course have deadlines designated by him. He will also be doing the grading of the final deliverable. 
+
+### 2.4.5 4ZP6 Teaching Assistants
+The two teaching assistants for this course, Ethan Chan and Brendan Fallon will both assist Dr. Carette in administering the course. They will provide feedback and guidance on the project as well as mark many of the deliverables.
 
 ## 2.5 Assumptions and Dependencies
 
