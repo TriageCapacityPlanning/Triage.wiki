@@ -1,21 +1,13 @@
-<p style="color: red; font-weight: bold">>>>>>  gd2md-html alert:  ERRORs: 1; WARNINGs: 1; ALERTS: 2.</p>
-<ul style="color: red; font-weight: bold"><li>See top comment block for details on ERRORs and WARNINGs. <li>In the converted Markdown or HTML, search for inline alerts that start with >>>>>  gd2md-html alert:  for specific instances that need correction.</ul>
+# Software Requirements Document
 
-<p style="color: red; font-weight: bold">Links to alert messages:</p><a href="#gdcalert1">alert1</a>
-<a href="#gdcalert2">alert2</a>
+### Project:  Triage Capacity Planning System
 
-<p style="color: red; font-weight: bold">>>>>> PLEASE check and correct alert issues and delete this message and the inline alerts.<hr></p>
+### Version 1.0
 
 
-<h1>Software Requirement Specification</h1>
+**Last revised:** October 18, 2020
 
-<h2>Triage Capacity Planning System </h2>
-
-<h3>Version 1.0</h3>
-
-<h3>Last Modified: October 18, 2020 </h1>
-
-<h3>Team Members</h3>
+### Team Members
 
 Sam Cymbaluk - 400138646
 
@@ -27,35 +19,106 @@ Nikhail Singh - 400069771
 
 Kristie Tom - 400018028
 
-**Table of Contents:**
-1. [Introduction](#introduction)
-   1. [Document Purpose](#documentPurpose)
-   2. [Product Scope](#ProductScope)
-   3. [Definitions, Acronyms and Abbreviations](#DefinitionsAcronymsAbbreviations)
-   4. [References](#References)
-   5. [Document Overview](#DocumentOverview)
+
+# Table of Contents:
+- [Table of Contents:](#table-of-contents)
+- [1. Introduction](#1-introduction)
+  - [1.1 Document Purpose](#11-document-purpose)
+  - [1.2 Product Scope](#12-product-scope)
+  - [1.3 Definitions, Acronyms and Abbreviations](#13-definitions-acronyms-and-abbreviations)
+  - [1.4 References](#14-references)
+  - [1.5 Document Overview](#15-document-overview)
+- [2. Product Overview](#2-product-overview)
+  - [2.1 Product Perspective](#21-product-perspective)
+  - [2.2 Product Functions](#22-product-functions)
+    - [2.2.1 Context Diagram](#221-context-diagram)
+    - [2.2.2 UI](#222-ui)
+    - [2.2.3 Interface API](#223-interface-api)
+    - [2.2.4 Utility Service](#224-utility-service)
+    - [2.2.5 Prediction Model](#225-prediction-model)
+    - [2.2.6 Simulation Module](#226-simulation-module)
+    - [2.2.7 Data Module](#227-data-module)
+  - [2.3 Product Constraints](#23-product-constraints)
+    - [2.3.1 Data constraints:](#231-data-constraints)
+    - [2.3.2 Standards compliance constraints:](#232-standards-compliance-constraints)
+  - [2.4 User Characteristics/Stakeholders](#24-user-characteristicsstakeholders)
+    - [2.4.1 Doctors and Hospital Administrators](#241-doctors-and-hospital-administrators)
+    - [2.4.2 Hospital IT Staff and Developers](#242-hospital-it-staff-and-developers)
+  - [2.5 Assumptions and Dependencies](#25-assumptions-and-dependencies)
+  - [2.6 User Documentation](#26-user-documentation)
+  - [2.7 Apportioning of Requirements](#27-apportioning-of-requirements)
+- [3. Requirements](#3-requirements)
+  - [3.1 External Interfaces](#31-external-interfaces)
+    - [3.1.1 User interfaces](#311-user-interfaces)
+      - [3.1.1.1 Software Components](#3111-software-components)
+        - [Universal Layout](#universal-layout)
+        - [Prediction Page](#prediction-page)
+        - [Settings page](#settings-page)
+        - [User page](#user-page)
+        - [Help Page](#help-page)
+    - [3.1.2 Hardware interfaces](#312-hardware-interfaces)
+    - [3.1.3 Software interfaces](#313-software-interfaces)
+      - [3.1.3.1 HTTP Server Host (Flask, latest version)](#3131-http-server-host-flask-latest-version)
+      - [3.1.3.2 Predictive Model Training](#3132-predictive-model-training)
+      - [3.1.3.3 Web client host (Angular, latest version)](#3133-web-client-host-angular-latest-version)
+      - [3.1.3.4 Database host (PostgreSQL, latest version)](#3134-database-host-postgresql-latest-version)
+  - [3.2 Functional](#32-functional)
+    - [3.2.1 Interface Module](#321-interface-module)
+      - [3.2.1.1 Web Application Module](#3211-web-application-module)
+      - [3.2.1.1 HTTP Backend API Module](#3211-http-backend-api-module)
+    - [3.2.2 Datastore Module](#322-datastore-module)
+      - [3.2.2.1 Data Acquisition](#3221-data-acquisition)
+      - [3.2.2.2 Data Injection](#3222-data-injection)
+      - [](#)
+    - [3.2.3 Prediction Module](#323-prediction-module)
+      - [3.2.3.1 Model Training](#3231-model-training)
+      - [3.2.3.2 Model Validation](#3232-model-validation)
+      - [3.2.3.3 Model Prediction](#3233-model-prediction)
+    - [3.2.4 Simulation Module](#324-simulation-module)
+  - [3.3 Quality of Service](#33-quality-of-service)
+    - [3.3.1 Performance](#331-performance)
+    - [3.3.2 Security](#332-security)
+    - [3.3.3 Reliability](#333-reliability)
+    - [3.3.4 Availability](#334-availability)
+  - [3.4 Compliance](#34-compliance)
+  - [3.5 Design and Implementation](#35-design-and-implementation)
+    - [3.5.1 Installation](#351-installation)
+    - [3.5.2 Distribution](#352-distribution)
+    - [3.5.3 Maintainability](#353-maintainability)
+    - [3.5.4 Reusability](#354-reusability)
+    - [3.5.5 Portability](#355-portability)
+    - [3.5.6 Cost](#356-cost)
+      - [3.5.6.1 Software Development Costs:](#3561-software-development-costs)
+      - [3.5.6.2 Software Maintenance Costs:](#3562-software-maintenance-costs)
+      - [3.5.6.2 IT Infrastructure and Services Costs:](#3562-it-infrastructure-and-services-costs)
+    - [3.5.7 Deadlines](#357-deadlines)
+- [4. Verification](#4-verification)
+  - [4.1 Code Verification](#41-code-verification)
+    - [4.1.1 Hospital Audit](#411-hospital-audit)
+    - [4.1.2 Automated Testing](#412-automated-testing)
+    - [4.1.3 Manual Testing](#413-manual-testing)
+  - [4.2 Model Verification](#42-model-verification)
+    - [4.2.1 Triage Result Proportions](#421-triage-result-proportions)
+    - [4.2.2 Patient Volume Predictions](#422-patient-volume-predictions)
+    - [4.2.3 Reserved Slot Predictions](#423-reserved-slot-predictions)
+- [5. Appendixes](#5-appendixes)
+
+# 1. Introduction
 
 
-<h1>1. Introduction</h1> <a name="Introduction">
-
-
-<h2>
-1.1 Document Purpose</h2><a name="DocumentPurpose">
-
+## 1.1 Document Purpose
 
 The purpose of this document is to provide a detailed description of the **Triage Capacity Planning System**. It will explain: the motivation behind the system, the features and interface of the system, how the system will work, the constraints on the system and its design, and the verification methods that will be used to test the system. This document is intended both as a proposal to be approved by the McMaster Children’s Hospital and as a reference to the development team when they are developing the first version of this system.
 
-<h2>
-1.2 Product Scope</h2><a name="ProductScope">
 
+## 1.2 Product Scope
 
 The “Triage Capacity Planning System” (“Triage”) will be a data-driven application for the McMaster Children’s Hospital. The system is designed to eliminate the guesswork involved in scheduling patients by estimating the need for urgent time slots based on past trends which will decrease the backlog of urgent patients. Currently wait times for urgent patients are longer than target wait times, potentially causing increased health risks in patients. Long-term, the system will also help track the hospital’s progress in satisfying the new guidelines set by the CPSO[1] which outline the amount of time specialists have to accept referrals and provide a waiting time estimate, and decrease the overall backlog of patients.
 
 The system will use historical data on the triage class and wait times of patients in order to predict the number of time slots that need to be reserved each week for urgent and semi-urgent patients. The system is designed to be able to dynamically adjust the number of required slots based on new data while still remaining flexible and easy to use. The system will facilitate the input of data  by users, the setting of parameters for the output, and the visualization of the recommended number of slots. It also contains a relational database for storing the data. These system functionalities are discussed wholly in the subsequent sections.
 
-<h2>
-1.3 Definitions, Acronyms and Abbreviations</h2> <a name="DefinitionsAcronymsAbbreviations">
 
+## 1.3 Definitions, Acronyms and Abbreviations
 
 
 <table>
@@ -151,9 +214,8 @@ The system will use historical data on the triage class and wait times of patien
 </table>
 
 
-<h2>
-1.4 References</h2> <a name="References">
 
+## 1.4 References
 
 [1][https://www.cpso.on.ca/Physicians/Policies-Guidance/Policies/Transitions-in-Care#:~:text=Consultant%20physicians%20must%20acknowledge%20referrals,able%20to%20accept%20the%20referral](https://www.cpso.on.ca/Physicians/Policies-Guidance/Policies/Transitions-in-Care#:~:text=Consultant%20physicians%20must%20acknowledge%20referrals,able%20to%20accept%20the%20referral). 
 
@@ -163,9 +225,8 @@ The system will use historical data on the triage class and wait times of patien
 
 [4][https://machinelearningmastery.com/k-fold-cross-validation/](https://machinelearningmastery.com/k-fold-cross-validation/)
 
-<h2>
-1.5 Document Overview</h2> <a name="DocumentOverview">
 
+## 1.5 Document Overview
 
 The remainder of this document contains three chapters and appendices. Chapter two, Product Overview provides an overview of the system and its functionality, describing the system’s origin, functionality, constraints, and users. It also lays the groundwork for the technical requirements that will be detailed later on.
 
@@ -175,17 +236,12 @@ Chapter four, Verification provides the verification approaches and methods plan
 
 It should be noted that we are working with an external client to derive the requirements and so there are significant delays between emails and meetings due to their schedule. Therefore in some cases we are awaiting confirmation on some emails.
 
-<h1>
-</h1>
 
 
-<h1>
-2. Product Overview</h1> <a name="ProductOverview"/>
+# 2. Product Overview
 
 
-<h2>
-2.1 Product Perspective</h2> <a name="ProductPerspective"/>
-
+## 2.1 Product Perspective
 
 The system is a standalone application which will replace the existing method of determining time slot reservations.The system is standalone in the sense that it will not be integrating with any pre-existing hospital software. It will also replace the existing method of manually guessing the number of slots needed so our system is not going to be replacing any software or hardware currently in use by the hospital.
 
@@ -195,14 +251,13 @@ The external system can be described in the following example: suppose a user wa
 
 Secondly, the internal division of the system can be described as follows: the model takes the data from the datastore module and analyzes it to come up with aggregate information which is then used by the simulation module to create a final prediction for the number of time slots needed which it sends to the user interface via the API. Lastly, the data module is used to store the data inputted by the user so that it can later be used by the model to self-train.
 
-<h2>
-2.2 Product Functions</h2> <a name="ProductFunctions"/>
 
+## 2.2 Product Functions
 
 This section will outline the functions the system will perform, organized by component. 
 
-<h3>2.2.1 Context Diagram</h3> <a name="Context Diagram"/>
 
+### 2.2.1 Context Diagram
 
 
 
@@ -212,12 +267,12 @@ This section will outline the functions the system will perform, organized by co
 ![alt_text](images/image1.png "image_tooltip")
 
 
-Figure 1: Context Diagram 
-
-<h3>2.2.2 UI</h3> <a name="UI"/>
+Figure 1: Context Diagram
 
 
-**Brief description: **the user interface allows users to interact with the system, handling input and output.
+### 2.2.2 UI
+
+**Brief description:** the user interface allows users to interact with the system, handling input and output.
 
 **List of functions:**
 
@@ -230,14 +285,12 @@ Figure 1: Context Diagram
 *   Ask for a result based on the inputted data
 *   View the final prediction
 
-<h3>2.2.3 Interface API</h3> <a name="InterfaceAPI"/>
 
+### 2.2.3 Interface API
 
-**Brief description: **the Interface API accepts the input from the user, and sends it to the data module. It also accepts the final result from the model and transforms it so that it can be presented to the user via the UI.
+**Brief description:** the Interface API accepts the input from the user, and sends it to the data module. It also accepts the final result from the model and transforms it so that it can be presented to the user via the UI.
 
 **List of functions:**
-
-
 
 *   Transform user input into a format usable by the utility service
 *   Send the parameters the user selected to the utility service
@@ -245,27 +298,23 @@ Figure 1: Context Diagram
 *   Transform the final result into a method that can be displayed by the UI
 *   Send the transformed result to the UI
 
-<h3>2.2.4 Utility Service</h3> <a name="UtilityService"/>
 
+### 2.2.4 Utility Service
 
-**Brief description: **allows various parts of the system to communicate with each other.
+**Brief description:** allows various parts of the system to communicate with each other.
 
 **List of functions:**
-
-
 
 *   Verify the data sent by the API is correct
 *   Transform the user input into a form that can be stored by the data module
 *   Send the transformed data to the data module.
 
-<h3>2.2.5 Prediction Model</h3><a name="PredictionModel"/>
 
+### 2.2.5 Prediction Model
 
-**Brief description: **the Model receives data and uses it to perform calculations and analyses to get a final prediction that satisfies the parameters set by the user.
+**Brief description:** the Model receives data and uses it to perform calculations and analyses to get a final prediction that satisfies the parameters set by the user.
 
 **List of functions:**
-
-
 
 *   Receive data from the data module
 *   Analyze the data 
@@ -273,10 +322,10 @@ Figure 1: Context Diagram
 *   Generate aggregate scores for data. For example, % of urgent patients out of total patients
 *   Send prediction to simulation module
 
-<h3>2.2.6 Simulation Module</h3> <a name="SimulationModule"/>
 
+### 2.2.6 Simulation Module
 
-**Brief description: **This module runs a simulation based on the data from the prediction model in order to generate a final result which it then sends to the API
+**Brief description:** This module runs a simulation based on the data from the prediction model in order to generate a final result which it then sends to the API
 
 **List of functions: **
 
@@ -286,21 +335,18 @@ Figure 1: Context Diagram
 *   Run a simulation based on result provided by the prediction module in order to get a final result
 *   Send the final prediction to the API
 
-<h3>2.2.7 Data Module</h3> <a name="DataModule"/>
 
+### 2.2.7 Data Module
 
-**Brief description: **the Data Module stores all of the data both inputted by the user and historical data for use by the prediction model.
+**Brief description:** the Data Module stores all of the data both inputted by the user and historical data for use by the prediction model.
 
 **List of functions:**
-
-
 
 *   Insert new data
 *   Delete outdated/improper data
 *   Store hundreds/thousands of rows of data
-<h2>
-2.3 Product Constraints</h2> <a name="Product Constraints"/>
 
+## 2.3 Product Constraints
 
 
 This subsection should provide a general description of any other items that will limit the developer’s options. These may include:
@@ -312,35 +358,35 @@ This subsection should provide a general description of any other items that wil
 *   Standards compliance.
 *   Constraints around design or implementation.
 
-<h3>2.3.1 Data constraints: </h3> <a name="DataConstraints"/>
 
+### 2.3.1 Data constraints: 
 
 The accuracy and certainty of the final prediction generated by the model is limited by the amount of data we can give the model. The more data we can give the system the better, however there is a minimum threshold of data required for the model to generate a result that the McMaster Children’s Hospital could comfortably trust.
 
 The amount of data that can be given to the model is constrained by how much access to data McMaster Children’s Hospital and the associated clinics can provide. This is limited by how well they have been tracking this data on their own as well as how much access they can legally provide which is limited by The Personal Information Protection and Electronic Document Act.(PIPEDA [2]) PIPEDA protects the privacy of patient information including limiting access to patient data which is needed for the system to work. 
 
-<h3>2.3.2 Standards compliance constraints:</h3> <a name="StandardsCompliance"/>
+
+### 2.3.2 Standards compliance constraints:
 
 The overall system design must meet the requirements set by the McMaster Children’s Hospital’s IT team in order for it to be deployed to the hospital and maintained by their staff. 
 
-<h2>
-2.4 User Characteristics/Stakeholders</h2> <a name="Stakeholders"/>
+
+## 2.4 User Characteristics/Stakeholders
 
 There are two types of users who will interact with the system; doctors and hospital administrators, and hospital IT staff and developers. These two groups will interact with the system in very different ways discussed below.
 
-<h3>2.4.1 Doctors and Hospital Administrators</h3> <a name="Doctors"/>
 
+### 2.4.1 Doctors and Hospital Administrators
 
 Doctors and hospital administrators will primarily be handling the input of new data into the system and will be the ones requesting predictions from it. They do not have technical expertise with respect to the system so they would not be expected or required to access the API, model or data module directly. Rather they would only be interacting with the web app’s UI to perform data entry, modify parameters, and request time slot predictions. We estimate that they will use the system weekly to generate a prediction and weekly/monthly to do data input depending on who is doing the entry and their schedule.
 
-<h3>2.4.2 Hospital IT Staff and Developers</h3> <<a name="developers"/>
 
+### 2.4.2 Hospital IT Staff and Developers
 
 The hospital IT staff and/or developers will be doing maintenance and modifications to the system. This includes editing or removing data from the data module, adjusting the model to change how it generates its result, and fixing any errors or issues that might occur. They have technical expertise and thus would have full access to every component including the source code. They will use the system on an ad-hoc basis depending on how often changes are needed or requested by the doctors and hospital administrators. 
 
-<h2>
-2.5 Assumptions and Dependencies</h2> <a name="Assumptions"/>
 
+## 2.5 Assumptions and Dependencies
 
 Our first assumption is that the hospital servers will be able to run the application. This includes the servers having enough capacity to store the necessary data and host the user interface, and the server having enough processing capacity so that our model can process all of the data.
 
@@ -350,11 +396,11 @@ Another assumption is that the system will be supplied with enough data so that 
 
 [4.2.3 Reserved Slot Predictions](#heading=h.4fn31cv3lucq) for more detail). While the system is constrained by the amount of data it can access and all of the data we need is subject to PIPEDA we assume that there will still be enough anonymized data so that we can generate a trustworthy prediction.
 
-<h2>
-2.6 User Documentation</h2> <a name="User Documentation"/>
 
+## 2.6 User Documentation
 
 For deployment of the system to be successful we will need to prepare a user instruction manual, a demo on how to use the system, and maintenance notes on how to modify and upkeep the model and data module. This will be done via github READMEs.
+
 
 The user instruction manual will provide a detailed walkthrough of how the user interface works. It will detail how to do proper data input, how to select parameters and what those parameters might affect, and how to obtain and understand the result generated by the model. 
 
@@ -362,33 +408,30 @@ To go along with the instruction manual we will also prepare a video demonstrati
 
 Lastly, maintenance notes will be essential for the hospital IT team so that they modify the system, fix any issues or make any updates. These notes will help them understand how to access error logs, make changes to the source code, and understand how the model works.
 
-<h2>
-2.7 Apportioning of Requirements</h2> <a name="Apportioning of Requirements"/>
 
+
+## 2.7 Apportioning of Requirements
 
 Each requirement is apportioned according to what component it belongs to in the specific requirements detailed in the next section.
 
 Automating data entry and integration with other hospital systems may be apportioned to future versions. Future versions may also increase the scope of the system to cover other departments in the hospital or other hospitals outside of the McMaster Children’s Hospital.
 
-<h1>3. Requirements</h1> <a name="Requirements"/>
+
+# 3. Requirements
 
 
-<h2>
-3.1 External Interfaces</h2> <a name="ExternalInterfaces"/>
+## 3.1 External Interfaces
 
 
-<h3>
-3.1.1 User interfaces</h3> <a name="UserInterfaces"/>
+### 3.1.1 User interfaces
 
 
-<h4>
-3.1.1.1 Software Components</h4> <a name="SoftwareComponents"/>
-
+#### 3.1.1.1 Software Components
 
 The users of the externally-facing UI are hospital medical staff excluding IT. We will have the following pages defined by the following UI components:
 
-<h5>Universal Layout</h5> <a name="UniversalLayout"/>
 
+##### Universal Layout
 
 All pages will have the following features
 
@@ -435,10 +478,11 @@ All pages will have the following features
 
 With this navbar and collapsible hamburger menu, and the fact that there will not be any nested routes it should be really easy to navigate backwards. Using these common UI elements will add to the ease-of-use and ease-of-learning. Any further questions can be seen in the Help section of the hamburger menu.
 
-<h5>Prediction Page</h5> <a name="PredictionPage"/>
 
+##### Prediction Page
 
 The prediction page will be the default load page and will be used to display to the user the number of appointments needed over the next specified amount of time. It will be composed of 4 sub-components:
+
 
 
 1. A collapsible form which contains configurable options: X% service threshold; Y weeks that the prediction is made over. The form will by default be open and have a button to create predictions. When the make prediction button is clicked, an asynchronous request to the backend to make a prediction given the user configurations will be made. The backends response will be sent to the front-end and it will be loaded component (2)
@@ -447,33 +491,31 @@ The prediction page will be the default load page and will be used to display to
 
 Alternatively, if the server is down then the form should not be loaded and instead an error page should be displayed. Therefore, when clicking the prediction page, a non-blocking asynchronous call should be made to check if the server is alive. If it is down, the prediction page should be replaced with an error screen instructing the user to contact the Hospital IT staff, and a hyperlink to the FAQ page. This will help the ease-of-use in the event of the asynchronous requests not working.
 
-<h5>Settings page</h5> <a name="Settings Page"/>
 
+##### Settings page
 
 This would be to enable colour modes, font adjustments for readability, and user administration.
 
-<h5>User page</h5> <a name="UserPage"/>
 
+##### User page
 
 The user page will be a per-clinic-based user system. It will display the clinic name and address by fetching the clinic name and address fields from the Profile table.
 
-<h5>Help Page</h5> <a name="HelpPage"/>
 
+##### Help Page
 
 The help page will list common FAQs on how to use the product, what to do if an error occurs or if the server is down, etc. This makes the product much easier to use.
 
-<h3>
-3.1.2 Hardware interfaces</h3> <a name="HardwareInterfaces"/>
 
+### 3.1.2 Hardware interfaces
 
 Describe the logical and physical characteristics of each interface between the software product and the hardware components of the system. This may include the supported device types, the nature of the data and control interactions between the software and the hardware, and communication protocols to be used.
 
 
 
 *   GPUs will be used for model training, but not a part of the deployed product
-<h3>
-3.1.3 Software interfaces</h3>
 
+### 3.1.3 Software interfaces
 
 
 Components:
@@ -485,8 +527,8 @@ Components:
 *   Web client host
 *   Database host
 
-<h4>3.1.3.1 HTTP Server Host (Flask, latest version)</h4>
 
+#### 3.1.3.1 HTTP Server Host (Flask, latest version)
 
 Encapsulates the predictive model with a REST API via flask. It communicates with both the web client and the database server
 
@@ -556,8 +598,8 @@ Libraries used:
 *   Psycopg2 - latest
 *   Swagger.io - latest
 
-<h4>3.1.3.2 Predictive Model Training</h4>
 
+#### 3.1.3.2 Predictive Model Training
 
 Used to train a predictive model it will use the following libraries:
 
@@ -569,8 +611,8 @@ Used to train a predictive model it will use the following libraries:
 *   Pandas - latest
 *   Matplotlib - latest
 
-<h4>3.1.3.3 Web client host (Angular, latest version)</h4> <a name="WebClientHost"/>
 
+#### 3.1.3.3 Web client host (Angular, latest version)
 
 Displays appointment slot predictions to hospital medical staff.
 
@@ -612,8 +654,8 @@ Libraries
 *   Angular - latest
 *   Node - latest
 
-<h4>3.1.3.4 Database host (PostgreSQL, latest version)</h4> <a name="DatabaseHost"/>
 
+#### 3.1.3.4 Database host (PostgreSQL, latest version)
 
 Store hospital clinic information. Further details on what precisely we will be storing needs to be provided by Dr. Belostotsky. It communicates with:
 
@@ -646,17 +688,14 @@ Store hospital clinic information. Further details on what precisely we will be 
 </table>
 
 
-<h2>
-3.2 Functional</h2> <a name="Functional"/>
+
+## 3.2 Functional
 
 
-<h3>
-3.2.1 Interface Module</h3> <a name="Interface"/>
+### 3.2.1 Interface Module
 
 
-<h4>
-3.2.1.1 Web Application Module</h4> <a name="WebApp"/>
-
+#### 3.2.1.1 Web Application Module
 
 
 <table>
@@ -805,9 +844,8 @@ Store hospital clinic information. Further details on what precisely we will be 
 </table>
 
 
-<h4>
-3.2.1.1 HTTP Backend API Module</h4> <a name="HTTPBackend"/>
 
+#### 3.2.1.1 HTTP Backend API Module
 
 
 <table>
@@ -1054,13 +1092,11 @@ Store hospital clinic information. Further details on what precisely we will be 
 </table>
 
 
-<h3>
-3.2.2 Datastore Module</h3> <a name="DataStore"/>
+
+### 3.2.2 Datastore Module
 
 
-<h4>
-3.2.2.1 Data Acquisition</h4> <a name="DataAcquisition"/>
-
+#### 3.2.2.1 Data Acquisition
 
 
 <table>
@@ -1111,9 +1147,8 @@ Store hospital clinic information. Further details on what precisely we will be 
 </table>
 
 
-<h4>
-3.2.2.2 Data Injection</h4> <a name="DataInjection"/>
 
+#### 3.2.2.2 Data Injection
 
 
 <table>
@@ -1213,9 +1248,9 @@ Store hospital clinic information. Further details on what precisely we will be 
 </table>
 
 
-<h4>
-3.2.2.3 Data Storing</h4> <a name="DataStoring"/>
 
+#### 
+3.2.2.3 Data Storing
 
 
 <table>
@@ -1413,13 +1448,11 @@ Store hospital clinic information. Further details on what precisely we will be 
 </table>
 
 
-<h3>
-3.2.3 Prediction Module</h3> <a name="PredictionModule"/>
+
+### 3.2.3 Prediction Module
 
 
-<h4>
-3.2.3.1 Model Training</h4> <a name="Model Training"/>
-
+#### 3.2.3.1 Model Training
 
 
 <table>
@@ -1568,9 +1601,8 @@ Store hospital clinic information. Further details on what precisely we will be 
 </table>
 
 
-<h4>
-3.2.3.2 Model Validation</h4> <a name="ModelValidation"/>
 
+#### 3.2.3.2 Model Validation
 
 
 <table>
@@ -1670,9 +1702,8 @@ Store hospital clinic information. Further details on what precisely we will be 
 </table>
 
 
-<h4>
-3.2.3.3 Model Prediction</h4> <a name="ModelPrediction"/>
 
+#### 3.2.3.3 Model Prediction
 
 
 <table>
@@ -1723,9 +1754,8 @@ Store hospital clinic information. Further details on what precisely we will be 
 </table>
 
 
-<h3>
-3.2.4 Simulation Module</h3> <a name="SimulationModule"/>
 
+### 3.2.4 Simulation Module
 
 
 <table>
@@ -1825,13 +1855,11 @@ Store hospital clinic information. Further details on what precisely we will be 
 </table>
 
 
-<h2>
-3.3 Quality of Service</h2> <a name="QualityService"/>
+
+## 3.3 Quality of Service
 
 
-<h3>
-3.3.1 Performance</h3> <a name="Performance"/>
-
+### 3.3.1 Performance
 
 
 <table>
@@ -1931,9 +1959,8 @@ Store hospital clinic information. Further details on what precisely we will be 
 </table>
 
 
-<h3>
-3.3.2 Security</h3> <a name="Security"/>
 
+### 3.3.2 Security
 
 
 <table>
@@ -2131,9 +2158,8 @@ Store hospital clinic information. Further details on what precisely we will be 
 </table>
 
 
-<h3>
-3.3.3 Reliability</h3> <a name="Reliability"/>
 
+### 3.3.3 Reliability
 
 
 <table>
@@ -2184,9 +2210,8 @@ Store hospital clinic information. Further details on what precisely we will be 
 </table>
 
 
-<h3>
-3.3.4 Availability</h3> <a name="Availability"/>
 
+### 3.3.4 Availability
 
 
 <table>
@@ -2335,9 +2360,8 @@ Store hospital clinic information. Further details on what precisely we will be 
 </table>
 
 
-<h2>
-3.4 Compliance</h2> <a name="Compliance"/>
 
+## 3.4 Compliance
 
 
 <table>
@@ -2388,13 +2412,11 @@ Store hospital clinic information. Further details on what precisely we will be 
 </table>
 
 
-<h2>
-3.5 Design and Implementation</h2>
+
+## 3.5 Design and Implementation
 
 
-<h3>
-3.5.1 Installation</h3> <a name="Installation"/>
-
+### 3.5.1 Installation
 
 Installation of the client application will be a fairly streamlined process given that users will access services through a web interface. This web application must be hosted on hospital servers along with the API that allows it to communicate with the simulation model module to make predictions given the users input data. Once these two sub-modules are successfully installed, trusted users, such as doctors and hospital staff, within the network will be able to access the web application through their computer browsers.
 
@@ -2404,15 +2426,13 @@ All data and data manipulation services will be hosted on hospital owned servers
 
 We therefore will have every repository manually creating a Dockerfile which can be installed on the corresponding servers. Therefore it is expected of users to have Docker installed on their environment. The entire setup will be documented in GitHub README.md files.
 
-<h3>
-3.5.2 Distribution</h3> <a name="Distribution"/>
 
+### 3.5.2 Distribution
 
 Given that users access the services of this project through a web application, distribution of the product will be accomplished through sharing the various user interface endpoints with doctors after the software has been installed and deployed on the hospital network. We will guarantee support for the latest Google Chrome.
 
-<h3>
-3.5.3 Maintainability</h3> <a name="Maintainability"/>
 
+### 3.5.3 Maintainability
 
 Specify attributes of software that relate to the ease of maintenance of the software itself. These may include requirements for certain modularity, interfaces, or complexity limitation. Requirements should not be placed here just because they are thought to be good design practices.
 
@@ -2422,9 +2442,8 @@ Utilizing CI/CD tools to build automated testing (unit and integration) and depl
 
 Lastly, by developing clear and concise documentation outlining not only features of the project but also best practices and code standards (ex. Code review practices, testing requirements, etc.) the team should ensure that development methods are formally established to promote efficient modification and maintenance of the codebase.
 
-<h3>
-3.5.4 Reusability</h3> <a name="Reusability"/>
 
+### 3.5.4 Reusability
 
 By ensuring clear modularity, we ensure that various aspects of the project are reusable for similar use cases.
 
@@ -2434,18 +2453,16 @@ The data and model modules will communicate to provide the model with data for t
 
 Given that the schema of data used for training the model and as inputs for the web application will be formalized, the application will be reusable for any clinic that is able to provide this information.
 
-<h3>
-3.5.5 Portability</h3> <a name="Portability/>
 
+### 3.5.5 Portability
 
 Portability of the application can be broken down into two categories, front end portability and back end portability. For front end portability, the application should be portable to any machine with a modern compatible web browser and appropriate security permissions by default. This will ensure the application is portable to any hospital staff using the application. This web application should also be easily deployable to any server that is ready to accept a modern front end framework such as angular.  The backend of the application may require specific computing resources such as computing power not easily portable to other platforms other than the selected deployment service. However, the application will be OS-agnostic since it will run on Docker.
 
-<h3>
-3.5.6 Cost</h3> <a name="Cost"/>
+
+### 3.5.6 Cost
 
 
-<h4>3.5.6.1 Software Development Costs:</h4> <a name="DevCosts"/>
-
+#### 3.5.6.1 Software Development Costs:
 
 
 <table>
@@ -2478,8 +2495,8 @@ $0
 </table>
 
 
-<h4>3.5.6.2 Software Maintenance Costs:</h4>
 
+#### 3.5.6.2 Software Maintenance Costs:
 
 
 <table>
@@ -2518,8 +2535,8 @@ $0
 </table>
 
 
-<h4>3.5.6.2 IT Infrastructure and Services Costs:</h4> <a name="InfraCosts"/>
 
+#### 3.5.6.2 IT Infrastructure and Services Costs:
 
 
 <table>
@@ -2550,9 +2567,8 @@ $0
 </table>
 
 
-<h3>
-3.5.7 Deadlines</h3>
 
+### 3.5.7 Deadlines
 
 
 <table>
@@ -2621,46 +2637,44 @@ $0
 
 *Subject to 4ZP6 schedule changes
 
-<h1>
-4. Verification</h1> <a name="Verification"/>
+
+# 4. Verification
 
 
-<h2>4.1 Code Verification</h2> <a name="CodeVerification"/>
+## 4.1 Code Verification
 
 
-<h3>4.1.1 Hospital Audit</h3> <a name="Audit"/>
-
+### 4.1.1 Hospital Audit
 
 As a health care application, Triage may be subject to a verification process by the McMaster Children’s Hospital to ensure correct behaviour and handling of patient data. The exact scope of a hospital audit still remains to be determined and is tentative on the Hospital’s confirmation. We are actively working with an IT specialist at Hamilton Health Sciences to ensure we are meeting their guidelines and requirements. As part of our planning process to meet deadlines, this overhead is considered.
 
-<h3>4.1.2 Automated Testing</h3> <a name="autoTesting"/>
- 
+
+### 4.1.2 Automated Testing
 
 Automated testing automatically ensures the correctness of software in defined situations. Triage will include “smoke tests” to quickly ensure the software is functioning normally after code changes. It will also include unit and integration testing in areas of high complexity or where bugs are uncovered during development. These tests will be focused primarily on our backend API, models, and simulations.
 
-<h3>4.1.3 Manual Testing</h3> <a name="manTesting"/>
 
+### 4.1.3 Manual Testing
 
 Manual testing is an important part of development and will be the main method used to verify the Triage web interface. Part of the manual testing process involves the end user. While developers can take steps to ensure the product matches the agreed upon requirements, it is impossible to specify requirements perfectly, making the solicitation of feedback from clients an important part of the development process. By letting clients run through the Triage critical user journeys, we can gauge the usability of the product and take steps to adapt it to work best for them.
 
-<h2>4.2 Model Verification</h2> <a name="ModelVerification"/>
+
+## 4.2 Model Verification
 
 
-<h3>4.2.1 Triage Result Proportions</h3> <a name="Results"/>
-
+### 4.2.1 Triage Result Proportions
 
 The proportion of patients being triaged into each category for a given clinic is critical in determining the number of slots to reserve for the high priority categories. For this reason, we will produce a value with a 95% confidence interval. This interval will be determined statistically. 
 
-<h3>4.2.2 Patient Volume Predictions</h3> <a name="VolumePrediction"/>
 
+### 4.2.2 Patient Volume Predictions
 
 The expected volume of patients in the future will be predicted using historical volumes. To verify the results, we will use k-fold cross validation [4] to estimate the accuracy of the predictions on new data. The results of this verification do not provide an absolute measure of accuracy; they provide a relative accuracy we can use to compare different instances of our predicted models.
 
-<h3>4.2.3 Reserved Slot Predictions</h3> <a name="Slot Predictions"/>
 
+### 4.2.3 Reserved Slot Predictions
 
 The reserved slot predictions are created by using the triage result and patient volume predictions. These will be combined with the current wait list in a simulation that can be used to backtest the predictions on historical data. This produces an exact proportion of time the predicted reversed slots are sufficient for the actual patients.
 
-<h1>
-5. Appendixes</h1> <a name="Appendices"/>
 
+# 5. Appendixes
