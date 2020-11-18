@@ -1319,6 +1319,7 @@ Construct a new Simulation
 *   Uses a ML model loaded from the database to predict future patient volumes
 *   Loads historical data from the database
 
+
 # Likely Changes
 
 
@@ -1327,29 +1328,29 @@ Construct a new Simulation
 
 | **LC-DATA-1: Additional Patient Referral Data** |
 | :--- |
-| **Current Design:** Currently the data used for training / validation of the model contains the following values for each individual patient referral (See [Prediction Module](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#323-prediction-module)): Referral Date, Triage Classification, Date Seen (if available) |
+| **Current Design:** Currently the data used for training/validation of the model contains the following values for each individual patient referral (See [Prediction Module](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#323-prediction-module)): Referral Date, Triage Classification, Date Seen (if available) |
 | **Possible Change:** It is possible that the schema of this data may change in order to add values that can be used to ensure the prediction of accurate schedules. |
-| **Rationale:**  This data largely focuses on a singular patients referral without taking into account the state of the clinic at the given time. For example it may be helpful to understand the wait queue at the time the patient was triaged in order to compare how the predicted schedules perform under varying circumstances compared to the hospital’s current solution. (Also see [Data Constraints](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#231-data-constraints)) |
+| **Rationale:**  This data largely focuses on a singular patients referral without taking into account the state of the clinic at the given time. For example, it may be helpful to understand the wait queue at the time the patient was triaged in order to compare how the predicted schedules perform under varying circumstances compared to the hospital’s current solution. (Also see [Data Constraints](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#231-data-constraints)) |
 
 
 
 | **LC-DATA-2: Clinic Data Collection / Format / Delivery Changes** |
 | :--- |
-| **Current Design:** </strong>Currently the patient referral data used for training / validation of the model is manually collected, anonymized, and stored in a CSV format. This data is then manually sent to the team to be used for improving the model’s accuracy. (See [Datastore Module](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#322-datastore-module and [Data Constraints](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#231-data-constraints)) |
-| **Possible Change:** It is possible that the schema of this data may change in order to add values that can be used to ensure the prediction of accurate schedules. It is also possible that the collection / delivery method may be altered to remove manual work done by hospital staff.|
-| **Rationale:**  It is likely that the project will be utilized by numerous clinics (and possibly hospitals). Manual data collection and delivery is simply not a scalable process. Given that patient referral data is already logged within ERB systems, it is possible that with the permission of the hospital, the application may be able to query data directly from a database (in non CSV format), removing the need for members of a clinic to manually collect, anonymize, and deliver the data to the team. The goal is to ultimately automate the process found within the [Prediction Module](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#323-prediction-module). (See [Datastore Module](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#322-datastore-module) and [Data Constraints](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#231-data-constraints)) |
+| **Current Design:** Currently the patient referral data used for training/validation of the model is manually collected, anonymized, and stored in a CSV format. This data is then manually sent to the team to be used for improving the model’s accuracy. (See [Datastore Module](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#322-datastore-module) and [Data Constraints](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#231-data-constraints)) |
+| **Possible Change:** It is possible that the schema of this data may change in order to add values that can be used to ensure the prediction of accurate schedules. It is also possible that the collection/delivery method may be altered to remove manual work done by hospital staff.|
+| **Rationale:**  It is likely that the project will be utilized by numerous clinics (and possibly hospitals). Manual data collection and delivery is simply not a scalable process. Given that patient referral data is already logged within ERB systems, it is possible that with the permission of the hospital, the application may be able to query data directly from a database (in non-CSV format), removing the need for members of a clinic to manually collect, anonymize, and deliver the data to the team. The goal is to ultimately automate the process found within the [Prediction Module](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#323-prediction-module). (See [Datastore Module](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#322-datastore-module) and [Data Constraints](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#231-data-constraints)) |
 
 | **LC-DATA-3: Multiple Clinic Data** |
 | :--- |
-| **Current Design:** </strong>Currently the patient referral data used for training / validation is solely provided by the nephrology clinic at the McMaster Children’s Hospital. (See [Datastore Module](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#322-datastore-module) and [Data Constraints](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#231-data-constraints)) |
+| **Current Design:** Currently the patient referral data used for training/validation is solely provided by the nephrology clinic at the McMaster Children’s Hospital. (See [Datastore Module](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#322-datastore-module) and [Data Constraints](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#231-data-constraints)) |
 | **Possible Change:** It is possible that the application will be utilized by multiple clinics and hospitals. |
 | **Rationale:**  The McMaster Children’s Hospital (and possibly other hospitals in the Hamilton area) are currently standardizing the triage process across all clinics. This includes developing consistent definitions for triage classifications across clinics as well as formalizing the data collection process and standards. As such, there has been interest in this application from McMaster Children’s Hospital specialists outside of the nephrology clinic. Ultimately this will require the [Datastore Module](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#322-datastore-module) to provide enough flexibility to handle acquiring, storing, and delivering data from multiple clinics to other modules of the project. |
 
 | **LC-DATA-4: Hospital / Region Wide Data** |
 | :--- |
-| **Current Design:** </strong>Currently the patient referral data used for training / validation is solely provided by the nephrology clinic at the McMaster Children’s Hospital. (See [Datastore Module](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#322-datastore-module) and [Data Constraints](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#231-data-constraints))) |
+| **Current Design:** Currently the patient referral data used for training / validation is solely provided by the nephrology clinic at the McMaster Children’s Hospital. (See [Datastore Module](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#322-datastore-module) and [Data Constraints](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#231-data-constraints))) |
 | **Possible Change:** It is possible that utilizing hospital and region data may aid in the overall goal of providing shorter wait times to patients. |
-| **Rationale:**  The McMaster Children’s Hospital conducted an audit, the results of which suggest a series of data points that may have an effect on patient waiting times. Some of these proposed data points can only be found in hospital or region wide datasets. For example, it may be beneficial to understand for any given patient referral to a clinic whether there exists a number of alternative clinics that may be able to provide a shorter wait time. (See information about the [Hospital Audit](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#411-hospital-audit), as well as the need for more data in [Data Constraints](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#231-data-constraints)) |
+| **Rationale:**  The McMaster Children’s Hospital conducted an audit, the results of which suggest a series of data points that may have an effect on patient waiting times. Some of these proposed data points can only be found in a hospital or region-wide datasets. For example, it may be beneficial to understand for any given patient referral to a clinic whether there exists a number of alternative clinics that may be able to provide a shorter wait time. (See information about the [Hospital Audit](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#411-hospital-audit), as well as the need for more data in [Data Constraints](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#231-data-constraints)) |
 
 ## Behaviour
 
@@ -1358,40 +1359,40 @@ Construct a new Simulation
 
 | **LC-UI-1: User Experience** |
 | :--- |
-| **Current Design:** </strong>Currently the design uses a series of tables and charts to display scheduling predictions to the user. (See [Prediction Interface](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#prediction-page)) |
+| **Current Design:** Currently the design uses a series of tables and charts to display scheduling predictions to the user. (See [Prediction Interface](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#prediction-page)) |
 | **Possible Change:** It is likely that the format of these tables and charts will change over the course of development. |
 | **Rationale:**  Ideally the application provides similar user experiences to that of other applications used by hospital staff. Given this goal, the team will work with various customers to develop a clear understanding of their technical capabilities and preferences. (See [Stakeholders - Doctors and Hospital Administrators](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#241-doctors-and-hospital-administrators) for more information about the customers) |
 
 
 | **LC-UI-2: Additional Functionality** |
 | :--- |
-| **Current Design:** </strong>Currently the UI offers pages for predicting a schedule, altering settings / user profiles, and reading help documentation. (See all pages in [External Interfaces - Software Components](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#3111-software-components)) |
-| **Possible Change:** It is likely that with the addition of new customers (link), data formats / content / visualization formats (link), that users will require new pages to interact with the various features of the project. |
-| **Rationale:** Rationale: It’s not unlikely to believe that different customers may desire slightly different interface functionalities. Given that different clinics / hospitals may find importance in varying pieces of information, it's not unlikely that the project will need to provide various interfaces with flexibility that will evolve over time in order to fit the needs of the user. |
+| **Current Design:** Currently the UI offers pages for predicting a schedule, altering settings/user profiles, and reading help documentation. (See all pages in [External Interfaces - Software Components](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#3111-software-components)) |
+| **Possible Change:** It is likely that with the addition of new customers (See [LC-DATA-3](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#data)), data formats/content / visualization formats (See [LC-UI-1](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#ui)), that users will require new pages to interact with the various features of the project. |
+| **Rationale:** Rationale: It’s not unlikely to believe that different customers may desire slightly different interface functionalities. Given that different clinics/hospitals may find importance in varying pieces of information, it's not unlikely that the project will need to provide various interfaces with flexibility that will evolve over time in order to fit the needs of the user. |
 
 ### API
 
 
 | **LC-API-1: New API Endpoints** |
 | :--- |
-| **Current Design:** </strong>Currently the design offers a series of endpoints for managing the data used to predict scheduling as well as a single prediction endpoint. (See [HTTP API Backend Module](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#3211-http-backend-api-module)) |
-| **Possible Change:** It is possible that given the future expectations of providing the product to new clinics and hospitals (link), along with changes to data (link), as well as the need for new UI functionality (link), may result in a need for new API endpoints. |
+| **Current Design:** Currently the design offers a series of endpoints for managing the data used to predict scheduling as well as a single prediction endpoint. (See [HTTP API Backend Module](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#3211-http-backend-api-module)) |
+| **Possible Change:** It is possible that given the future expectations of providing the product to new clinics and hospitals (See [LC-DATA-3](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#data)), along with changes to data (See [LC-DATA-1 and LC-DATA-2](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#data)), as well as the need for new UI functionality (See [LC-UI-2](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#ui)), may result in a need for new API endpoints. |
 | **Rationale:**  It’s not unlikely to believe that different customers may find varying pieces of information useful to them. There may also be various methodologies and rulesets by which clinics prefer to schedule patients which may require varying approaches to the prediction of patient scheduling. In order to satisfy the needs of all customers, it is likely that we will require multiple similar endpoints, each tailored towards the goals of a given group of users. (Note that these changes may also come up due to [Standards Compliance Constraints](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#232-standards-compliance-constraints)) |
 
 | **LC-API-2: API Endpoint Inputs / Outputs** |
 | :--- |
-| **Current Design:** </strong>Currently the input and output structure and typing is defined as seen in this design documentation (link). |
-| **Possible Change:** It is possible that with possible data changes (link), new functionality requirements (link), and new customers storing information in unique ways (link), that the application will be required to handle / return different inputs and outputs (both in structure and type). |
-| **Rationale:**  It is understandable that if the functionality changes, there is a high likelihood that new or different datapoints will be required from the user to predict schedules. Similarly, if the process of data collection / retrieval is automated (link), it is highly likely that varying clinics / hospitals will store information in unique ways and the project will require some form of adapter to remain usable in all customer use cases. (Note that these changes may also come up due to [Standards Compliance Constraints](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#232-standards-compliance-constraints)) |
+| **Current Design:** Currently the input and output structure and typing is defined as seen in this design documentation (See [Rest API Spec Version 1](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#rest-api-spec-version-v1)). |
+| **Possible Change:** It is possible that with possible data changes (See [LC-DATA-1 and LC-DATA-2](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#data)), new functionality requirements (See [LC-UI-2](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#ui)), and new customers storing information in unique ways (See [LC-DATA-3](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#data)), that the application will be required to handle / return different inputs and outputs (both in structure and type). |
+| **Rationale:**  It is understandable that if the functionality changes, there is a high likelihood that new or different datapoints will be required from the user to predict schedules. Similarly, if the process of data collection / retrieval is automated (See [LC-DATA-2](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#data)), it is highly likely that varying clinics / hospitals will store information in unique ways and the project will require some form of adapter to remain usable in all customer use cases. (Note that these changes may also come up due to [Standards Compliance Constraints](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#232-standards-compliance-constraints)) |
 
 ### Triage Controller / Simulation Module
 
 
 | **LC-TCSM-1: API / Data Changes affecting Triage Controller / Simulation** |
 | :--- |
-| **Current Design:** </strong>Currently the triage controller works with the [simulation module](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#226-simulation-module) (and the [ML / Prediction module](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#225-prediction-model)) to create a prediction given a set of parameters. |
+| **Current Design:** Currently the triage controller works with the [simulation module](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#226-simulation-module) (and the [ML / Prediction module](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#225-prediction-model)) to create a prediction given a set of parameters. |
 | **Possible Change:** As described above, the parameters may change (See [Likely API Changes](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#api)) thus altering the behaviour of the triage controller and simulation module. |
-| **Rationale:**  Changes in input and output data would require the triage controller / simulation module to handle inputs and format outputs in new ways (See currenty data type expectations link). Further, changes in requirements that alter the contents of the inputs / outputs will require the triage controller and simulation module to operate under new assumptions and generate different data. |
+| **Rationale:**  Changes in input and output data would require the triage controller / simulation module to handle inputs and format outputs in new ways (See [Rest API Spec Version 1](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#rest-api-spec-version-v1)). Further, changes in requirements that alter the contents of the inputs / outputs will require the triage controller and simulation module to operate under new assumptions and generate different data. |
 
 ### ML Module
 
@@ -1399,7 +1400,7 @@ Construct a new Simulation
 | **LC-ML-1: ML Module Structure Changes** |
 | :--- |
 | **Current Design:** Currently the ML module is a neural network operating under the assumptions that it is provided a very specific schema of data for training / validation / prediction. (See [Prediction Module](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#323-prediction-module) |
-| **Possible Change:** It is possible that the data used for training and validation may change in order to improve the accuracy of predicted schedules. (See LC-DATA-1) |
+| **Possible Change:** It is possible that the data used for training and validation may change in order to improve the accuracy of predicted schedules. (See [LC-DATA-1](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#data)) |
 | **Rationale:**  Changes in this data would have to be reflected in the training / validation / prediction functionalities offered by the ML Module. (See more about the importance of having [formalized data formats / content](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#354-reusability))
 
 ## Hardware Specifics
@@ -1408,7 +1409,7 @@ Construct a new Simulation
 | **LC-HS-1: Hosting Hardware Changes** |
 | :--- |
 | **Current Design:** Currently the project is planned to be hosted on McMaster Children’s Hospital servers. (See [Project Assumptions - Hosting](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#251-assumptions)) |
-| **Possible Change:** It is possible that this project may expand to servicing customers from other hospitals (See: LC-DATA-3) and will therefore be hosted on multiple different types of hardware. |
+| **Possible Change:** It is possible that this project may expand to servicing customers from other hospitals (See [LC-DATA-3](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#data)) and will therefore be hosted on multiple different types of hardware. |
 | **Rationale:**  Given that the team is unaware of the hardware architecture that is utilized by possible future customers, it is possible that different hospitals may have different hardware architectures available. With this fact in mind, the technologies used by the project must be easily portable to a variety of different types of hardware (See [Portability](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#355-portability)). |
 
 ## Security Requirements
@@ -1417,13 +1418,13 @@ Construct a new Simulation
 | **LC-SR-1: Hosting Hardware Security Changes** |
 | :--- |
 | **Current Design:** Currently the project is planned to be hosted on McMaster Children’s Hospital servers and will conform to their current security standards. (See [Product Constraints - Standards Compliance Constraints](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#232-standards-compliance-constraints)) |
-| **Possible Change:** It is possible that this project may expand to servicing customers from other hospitals (See: LC-DATA-3) and will therefore be hosted on multiple networks at different locations with varying security standards. Similarly, it is possible that the McMaster Children’s Hospital IT staff will release new standards for hosting software on their networks. |
+| **Possible Change:** It is possible that this project may expand to servicing customers from other hospitals (See [LC-DATA-3](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#data)) and will therefore be hosted on multiple networks at different locations with varying security standards. Similarly, it is possible that the McMaster Children’s Hospital IT staff will release new standards for hosting software on their networks. |
 | **Rationale:**  It is essential that the software conforms to the security standards of the systems it is being hosted on in order to continue running. Modifications to these standards will naturally result in a change to the security requirements of the project. (See [Security Requirements](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#332-security)) |
 
 | **LC-SR-2: Data Usage / Storage Security** |
 | :--- |
 | **Current Design:** Currently the project must conform to the patient data usage guidelines set forth by the government of Canada as well as the McMaster Children’s Hospital. (See [Data Constraints](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#231-data-constraints) and [Product Constraints - Standards Compliance Constraints](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#232-standards-compliance-constraints)) |
-| **Possible Change:** It is possible that this project may expand to servicing customers from other hospitals (See: LC-DATA-3) and will therefore need to conform to the data usage / storage specifications of these establishments. Further, the government of Canada may revise the guidelines it currently has in place over time. |
+| **Possible Change:** It is possible that this project may expand to servicing customers from other hospitals (See [LC-DATA-3](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#data)) and will therefore need to conform to the data usage / storage specifications of these establishments. Further, the government of Canada may revise the guidelines it currently has in place over time. |
 | **Rationale:** Given the complexity of legal challenges related to utilizing patient data, it is likely that different hospitals with varying types of patient data may have different rules that the project must follow in order to receive the necessary data to predict schedules. Further, it is not uncommon for the government of Canada to reevaluate and revise their legislation with regards to utilizing medical records in software projects. (See [Security Requirements](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS#332-security)) |
 
 # Unlikely Changes
