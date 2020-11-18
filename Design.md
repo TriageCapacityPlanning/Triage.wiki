@@ -419,7 +419,7 @@ A corresponding valid query value is: "{\"high\": 2,\"medium\": 4,\"low-priority
 Below is some JS pseudocode for type defining
 
 
-```
+```javascript
 type Number_By_Triage_Class = {
 	urgent: number
 	'semi-urgent': number
