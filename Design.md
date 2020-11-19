@@ -56,10 +56,6 @@ Kristie Tom - 400018028
 - [Problems Related to Problem Domain](#problems-related-to-problem-domain)
 - [List of Changes to SRS](#list-of-changes-to-srs)
 
-# **TODO**:
-layout
-clean up
-tables of same length(I think you need to turn the html tables into pure md tables)
 
 # Modules and Module Interfaces: 
 
@@ -1450,7 +1446,7 @@ Construct a new Simulation
 # Problems Related to Problem Domain
 
 
-**Data Processing**
+### Data Processing
 
 
 <table>
@@ -1469,7 +1465,7 @@ Construct a new Simulation
 </table>
 
 
-**Data Collection:**
+ ### Data Collection:
 
 
 <table>
@@ -1489,7 +1485,7 @@ Construct a new Simulation
 
 
 
-**Machine Learning**
+### Machine Learning
 
 
 <table>
@@ -1509,7 +1505,7 @@ Construct a new Simulation
 
 
 
-**Time Series Analysis**
+### Time Series Analysis
 
 
 <table>
@@ -1529,7 +1525,7 @@ Construct a new Simulation
 
 
 
-**Data Output**
+### Data Output
 
 
 <table>
@@ -1549,9 +1545,7 @@ Construct a new Simulation
 
 
  
-
-
-**Interface usability**
+### Interface usability
 
 
 <table>
@@ -1573,7 +1567,7 @@ Construct a new Simulation
  
 
 
-**Data Storage**
+### Data Storage
 
 
 <table>
@@ -1593,7 +1587,7 @@ Construct a new Simulation
 
 
 
-**Data Protection**
+### Data Protection
 
 
 <table>
@@ -1615,7 +1609,7 @@ Construct a new Simulation
  
 
 
-**Data Privacy and Anonymization**
+### Data Privacy and Anonymization
 
 
 <table>
