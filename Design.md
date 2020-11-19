@@ -19,7 +19,6 @@ Kristie Tom - 400018028
 
 
 # Table of Contents
-- [**TODO**:](#todo)
 - [Modules and Module Interfaces:](#modules-and-module-interfaces)
   - [UI Modules](#ui-modules)
     - [Prediction Module](#prediction-module)
