@@ -2,10 +2,10 @@
 
 ### Project:  Triage Capacity Planning System
 
-### Version 2.0
+### Version 3.0
 
 
-**Last revised:** November 18th, 2020
+**Last revised:** January 12th, 2021
 
 ### Team Members
 
@@ -23,7 +23,7 @@ Kristie Tom - 400018028
 # Table of Contents:
 - [Software Requirements Document](#software-requirements-document)
     - [Project:  Triage Capacity Planning System](#project--triage-capacity-planning-system)
-    - [Version 2.0](#version-20)
+    - [Version 3.0](#version-30)
     - [Team Members](#team-members)
 - [Table of Contents:](#table-of-contents)
 - [1. Introduction](#1-introduction)
@@ -45,6 +45,7 @@ Kristie Tom - 400018028
   - [2.3 Product Constraints](#23-product-constraints)
     - [2.3.1 Data constraints:](#231-data-constraints)
     - [2.3.2 Standards compliance constraints:](#232-standards-compliance-constraints)
+    - [2.3.3 Hamilton integrated Research Ethics Board Constraints:](#233-hamilton-integrated-research-ethics-board-constraints)
   - [2.4 User Characteristics/Stakeholders](#24-user-characteristicsstakeholders)
     - [2.4.1 Doctors and Hospital Administrators](#241-doctors-and-hospital-administrators)
     - [2.4.2 Hospital IT Staff and Developers](#242-hospital-it-staff-and-developers)
@@ -381,6 +382,10 @@ The amount of data that can be given to the model is constrained by how much acc
 ### 2.3.2 Standards compliance constraints:
 
 The overall system design must meet the requirements set by the McMaster Children’s Hospital’s IT team in order for it to be deployed to the hospital and maintained by their staff. The project and its development will also need to comply with all of the requirements set by the 4ZP6 course.
+
+### 2.3.3 Hamilton integrated Research Ethics Board Constraints:
+
+As a part of this project we will be receiving patient data from the Hamilton Integraged Research Ethics Board (HIREB) and so we must comply with their rules and guidelines in order to ensure continued acess to the data.
 
 
 ## 2.4 User Characteristics/Stakeholders
