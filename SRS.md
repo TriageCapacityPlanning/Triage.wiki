@@ -21,6 +21,11 @@ Kristie Tom - 400018028
 
 
 # Table of Contents:
+- [Software Requirements Document](#software-requirements-document)
+    - [Project:  Triage Capacity Planning System](#project--triage-capacity-planning-system)
+    - [Version 2.0](#version-20)
+    - [Team Members](#team-members)
+- [Table of Contents:](#table-of-contents)
 - [1. Introduction](#1-introduction)
   - [1.1 Document Purpose](#11-document-purpose)
   - [1.2 Product Scope](#12-product-scope)
@@ -289,8 +294,12 @@ Figure 1: Context Diagram
 
 *   Input necessary data
 *   Select parameters for the final result
-    *   % of urgent patients
-    *   Numbers of weeks to forecast for
+    *   required confidence level
+    *   time interval boundary (days vs weeks vs months)
+    *   number of intervals
+    *   service percent for each type of patient (urgent, semi-urgent, standard)
+    *   how soon each type of patient needs to be seen
+    *   starting queue of patients (optional)
 *   Ask for a result based on the inputted data
 *   View the final prediction
 
