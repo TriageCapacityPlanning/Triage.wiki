@@ -544,9 +544,6 @@ The default behaviours should have a form to update the corresponding values, wi
 
 ### 3.1.2 Hardware interfaces
 
-Describe the logical and physical characteristics of each interface between the software product and the hardware components of the system. This may include the supported device types, the nature of the data and control interactions between the software and the hardware, and communication protocols to be used.
-
-
 
 *   GPUs will be used for model training, but not a part of the deployed product
 
@@ -668,13 +665,13 @@ Displays appointment slot predictions to hospital medical staff.
   <tr>
    <td>Requests
    </td>
-   <td>Prediction given X% service level of critical patients within Y time frame
+   <td>Prediction given X% service level of urgent patients within A time frame, Y% service level of semi-urgent patients within B time frame, Z% of standard patients within C timeline
    </td>
   </tr>
   <tr>
    <td>Receives
    </td>
-   <td>Number of slots for urgent patients, or an error.
+   <td> Total number of slots for all patients, or an error.
    </td>
   </tr>
 </table>
