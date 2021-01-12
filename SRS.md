@@ -587,7 +587,7 @@ Encapsulates the predictive model with a REST API via flask. It communicates wit
   <tr>
    <td>Responds with (/calculate)
    </td>
-   <td>Number of slots for urgent patients needed given X% service level of critical patients within Y time frame
+   <td>Number of slots for patients needed given X% service level of urgent patients within A time frame Y% service level of semi-urgent patients within B time frame, Z% of standard patients within C time frame
    </td>
   </tr>
 </table>
@@ -665,7 +665,7 @@ Displays appointment slot predictions to hospital medical staff.
   <tr>
    <td>Requests
    </td>
-   <td>Prediction given X% service level of urgent patients within A time frame, Y% service level of semi-urgent patients within B time frame, Z% of standard patients within C timeline
+   <td>Prediction given X% service level of urgent patients within A time frame, Y% service level of semi-urgent patients within B time frame, Z% of standard patients within C time frame
    </td>
   </tr>
   <tr>
@@ -748,7 +748,7 @@ Store hospital clinic information. Further details on what precisely we will be 
 <strong>Description:</strong></p>
 
    </td>
-   <td>A form for user inputs taking in a configurable X% of critical patients seen within the needed Y time interval.
+   <td>A form for user inputs taking in a configurable X% service level of urgent patients within A time frame, Y% service level of semi-urgent patients within B time frame, Z% of standard patients within C time frame
    </td>
   </tr>
   <tr>
@@ -756,7 +756,7 @@ Store hospital clinic information. Further details on what precisely we will be 
 <strong>Rationale:</strong></p>
 
    </td>
-   <td>According to the client, ideally over 95% of critical patients should be seen within 2 weeks, but it should be configurable if the healthcare worker wants an alternative deadline.
+   <td>According to the client, ideally over 95% of urgent patients should be seen within 2 weeks, but it should be configurable if the healthcare worker wants an alternative deadline.
    </td>
   </tr>
   <tr>
@@ -805,7 +805,7 @@ Store hospital clinic information. Further details on what precisely we will be 
 <strong>Rationale:</strong></p>
 
    </td>
-   <td>This is needed so that the front-end can call a black-box oracle which will suggest the number of urgent slots. (The rationale as to why the call is needed can also be answered by the benefits of microservicing.)
+   <td>This is needed so that the front-end can call a black-box oracle which will suggest the number of totalslots. (The rationale as to why the call is needed can also be answered by the benefits of microservicing.)
    </td>
   </tr>
   <tr>
@@ -813,7 +813,7 @@ Store hospital clinic information. Further details on what precisely we will be 
 <strong>Fit Criterion:</strong></p>
 
    </td>
-   <td>It returns the number of urgent patients needed, and the confidence interval in a JSON-able format. On error return 500 server error.
+   <td>It returns the number of slots needed, and the confidence interval in a JSON-able format. On error return 500 server error.
    </td>
   </tr>
   <tr>
@@ -996,7 +996,7 @@ Store hospital clinic information. Further details on what precisely we will be 
 <strong>Description:</strong></p>
 
    </td>
-   <td>Create a path that when called as a HTTP GET and passed the following parameters: X% of urgent patients to be serviced within Y weeks, the API invokes a subroutine that returns the number of slots needed for the urgent patients
+   <td>Create a path that when called as a HTTP GET and passed the following parameters: X% service level of urgent patients within A time frame, Y% service level of semi-urgent patients within B time frame, Z% of standard patients within C timeline the API invokes a subroutine that returns the number of slots needed for the urgent patients
    </td>
   </tr>
   <tr>
