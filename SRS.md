@@ -5,7 +5,9 @@
 ### Version 3.0
 
 
-**Last revised:** January 12th, 2021
+**Last revised:** January 13th, 2021
+
+**[Revision History:](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS/_history)**
 
 ### Team Members
 
@@ -274,15 +276,8 @@ This section will outline the functions the system will perform, organized by co
 ### 2.2.1 Context Diagram
 
 
-
-<p id="gdcalert1" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image1.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert2">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image1.png "image_tooltip")
-
-
+![alt text](https://github.com/TriageCapacityPlanning/Triage/blob/main/docs/images/context_diagram.png "context diagram")
 Figure 1: Context Diagram
-
 
 ### 2.2.2 UI
 
@@ -339,6 +334,7 @@ The controller module should invoke the simulation and thus set up all the param
 *   Receive data from the controller
 *   Generate minimum expected slot allocation schedules for a given type of triage class.
 *   Send the expected of slots needed schedule, the level of confidence, and the CI margin of error
+
 
 ### 2.2.6 Data Module
 
@@ -516,7 +512,6 @@ The prediction page will be the default load page and will be used to display to
 
 Alternatively, if the server is down then the form should not be loaded and instead an error page should be displayed. Therefore, when clicking the prediction page, a non-blocking asynchronous call should be made to check if the server is alive. If it is down, the prediction page should be replaced with an error screen instructing the user to contact the Hospital IT staff, and a hyperlink to the FAQ page. This will help the ease-of-use in the event of the asynchronous requests not working.
 
-
 ##### Settings page
 
 This would be to enable colour modes, font adjustments for readability, and user administration.
@@ -538,7 +533,6 @@ The admin page allows any technical or administrative staff to upload new data: 
 To upload new training data there should be a button to select files from the local file system which sends particular file formats to the backend. There should be a similar layout for uploading new waitlists.
 
 The default behaviours should have a form to update the corresponding values, with the old values pre-populated. There should be a save button to save the latest default configuration values.
-
 
 ### 3.1.2 Hardware interfaces
 
@@ -629,6 +623,7 @@ Libraries used:
 *   Swagger.io - latest
 
 
+
 #### 3.1.3.2 Predictive Model Training
 
 Used to train a predictive model it will use the following libraries:
@@ -687,7 +682,7 @@ Libraries
 
 #### 3.1.3.4 Database host (PostgreSQL, latest version)
 
-Store hospital clinic information. Further details on what precisely we will be storing needs to be provided by Dr. Belostotsky. It communicates with:
+Store hospital clinic information including arrivals, triage classes for those arrivals and dates for when patients arrived. It communicates with:
 
 
 <table>
@@ -775,6 +770,10 @@ Store hospital clinic information. Further details on what precisely we will be 
   </tr>
 </table>
 
+| **Prototype 2 Progress** |
+| :--- |
+| **Design:** [Prediction Module](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#prediction-module)|
+| **Code** [Triage-UI/get-prediction](https://github.com/TriageCapacityPlanning/Triage-UI/tree/prediction-and-main-layout/src/app/get-prediction)|
 
 
 <table>
@@ -824,6 +823,10 @@ Store hospital clinic information. Further details on what precisely we will be 
   </tr>
 </table>
 
+| **Prototype 2 Progress** |
+| :--- |
+| **Design:** see [get prediction results](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#prediction-module) under the Prediction Module Interface|
+| **Code** [https://github.com/TriageCapacityPlanning/Triage-UI/tree/prediction-and-main-layout/src/app/get-prediction]|
 
 
 <table>
@@ -873,7 +876,10 @@ Store hospital clinic information. Further details on what precisely we will be 
   </tr>
 </table>
 
-
+| **Prototype 2 Progress** |
+| :--- |
+| **Design:** [Prediction Module](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#prediction-module)|
+| **Code** []|
 
 #### 3.2.1.1 HTTP Backend API Module
 
@@ -925,7 +931,10 @@ Store hospital clinic information. Further details on what precisely we will be 
   </tr>
 </table>
 
-
+| **Prototype 2 Progress** |
+| :--- |
+| **Design:** [Rest API Spec Version 1](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#rest-api-spec-version-v1)|
+| **Code** []|
 
 <table>
   <tr>
@@ -974,7 +983,10 @@ Store hospital clinic information. Further details on what precisely we will be 
   </tr>
 </table>
 
-
+| **Prototype 2 Progress** |
+| :--- |
+| **Design:** [REST API Spec Version v1](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#rest-api-spec-version-v1)|
+| **Code** []|
 
 <table> <a name="INT-6"></a>
   <tr>
@@ -1023,7 +1035,10 @@ Store hospital clinic information. Further details on what precisely we will be 
   </tr>
 </table>
 
-
+| **Prototype 2 Progress** |
+| :--- |
+| **Design:** see **get v1/models** under [REST API SPEC Version v1](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#rest-api-spec-version-v1)|
+| **Code** []|
 
 <table>
   <tr>
@@ -1072,7 +1087,10 @@ Store hospital clinic information. Further details on what precisely we will be 
   </tr>
 </table>
 
-
+| **Prototype 2 Progress** |
+| :--- |
+| **Design:** see [GET v1/predict](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#rest-api-spec-version-v1) under REST API Spec version v1|
+| **Code** []|
 
 <table>
   <tr>
@@ -1121,7 +1139,10 @@ Store hospital clinic information. Further details on what precisely we will be 
   </tr>
 </table>
 
-
+| **Prototype 2 Progress** |
+| :--- |
+| **Design:** see [???]|
+| **Code** []|
 
 ### 3.2.2 Datastore Module
 
@@ -1176,7 +1197,10 @@ Store hospital clinic information. Further details on what precisely we will be 
   </tr>
 </table>
 
-
+| **Prototype 2 Progress** |
+| :--- |
+| **Design:** see **PUT v1/upload/past-appointments** Under [REST API Version v1](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#rest-api-spec-version-v1)|
+| **Code** []|
 
 #### 3.2.2.2 Data Injection
 
@@ -1228,7 +1252,10 @@ Store hospital clinic information. Further details on what precisely we will be 
   </tr>
 </table>
 
-
+| **Prototype 2 Progress** |
+| :--- |
+| **Design:** []|
+| **Code** []|
 
 <table>
   <tr>
@@ -1277,7 +1304,10 @@ Store hospital clinic information. Further details on what precisely we will be 
   </tr>
 </table>
 
-
+| **Prototype 2 Progress** |
+| :--- |
+| **Design:** []|
+| **Code** []|
 
 #### 3.2.2.3 Data Storing
 
@@ -1329,7 +1359,10 @@ Store hospital clinic information. Further details on what precisely we will be 
   </tr>
 </table>
 
-
+| **Prototype 2 Progress** |
+| :--- |
+| **Design:** see [Database Module](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#database-module)|
+| **Code** []|
 
 <table>
   <tr>
@@ -1378,7 +1411,10 @@ Store hospital clinic information. Further details on what precisely we will be 
   </tr>
 </table>
 
-
+| **Prototype 2 Progress** |
+| :--- |
+| **Design:** see **Models** under [Database Module](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#database-module)|
+| **Code** []|
 
 <table>
   <tr>
@@ -1427,7 +1463,10 @@ Store hospital clinic information. Further details on what precisely we will be 
   </tr>
 </table>
 
-
+| **Prototype 2 Progress** |
+| :--- |
+| **Design:** []|
+| **Code** []|
 
 <table>
   <tr>
@@ -1477,7 +1516,10 @@ Store hospital clinic information. Further details on what precisely we will be 
 </table>
 
 
-
+| **Prototype 2 Progress** |
+| :--- |
+| **Design:** see **Clinic** under [Database Module]((https://github.com/TriageCapacityPlanning/Triage/wiki/Design#database-module))|
+| **Code** []|
 ### 3.2.3 Prediction Module
 
 
@@ -1531,7 +1573,10 @@ Store hospital clinic information. Further details on what precisely we will be 
   </tr>
 </table>
 
-
+| **Prototype 2 Progress** |
+| :--- |
+| **Design:** see Secrets under [ML Training Module](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#ml-training-module)|
+| **Code** []|
 
 <table>
   <tr>
@@ -1580,7 +1625,10 @@ Store hospital clinic information. Further details on what precisely we will be 
   </tr>
 </table>
 
-
+| **Prototype 2 Progress** |
+| :--- |
+| **Design:** [ML Training Module](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#ml-training-module)|
+| **Code** []|
 
 <table>
   <tr>
@@ -1629,7 +1677,10 @@ Store hospital clinic information. Further details on what precisely we will be 
   </tr>
 </table>
 
-
+| **Prototype 2 Progress** |
+| :--- |
+| **Design:** see [database module](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#database-module) and [ML Training Module](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#simulation-module)|
+| **Code** []|
 
 #### 3.2.3.2 Model Validation
 
@@ -1681,7 +1732,10 @@ Store hospital clinic information. Further details on what precisely we will be 
   </tr>
 </table>
 
-
+| **Prototype 2 Progress** |
+| :--- |
+| **Design:** [???]|
+| **Code** []|
 
 <table>
   <tr>
@@ -1731,7 +1785,10 @@ Store hospital clinic information. Further details on what precisely we will be 
 </table>
 
 
-
+| **Prototype 2 Progress** |
+| :--- |
+| **Design:** [???]|
+| **Code** []|
 #### 3.2.3.3 Model Prediction
 
 
@@ -1782,7 +1839,10 @@ Store hospital clinic information. Further details on what precisely we will be 
   </tr>
 </table>
 
-
+| **Prototype 2 Progress** |
+| :--- |
+| **Design:** see [database module](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#database-module) and [ML Training Module](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#simulation-module)|
+| **Code** []|
 
 ### 3.2.4 Simulation Module
 
@@ -1834,7 +1894,10 @@ Store hospital clinic information. Further details on what precisely we will be 
   </tr>
 </table>
 
-
+| **Prototype 2 Progress** |
+| :--- |
+| **Design:** [Simulation Module](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#simulation-module)|
+| **Code** []|
 
 <table>
   <tr>
@@ -1883,7 +1946,10 @@ Store hospital clinic information. Further details on what precisely we will be 
   </tr>
 </table>
 
-
+| **Prototype 2 Progress** |
+| :--- |
+| **Design:** included as confidence in [https://github.com/TriageCapacityPlanning/Triage/wiki/Design#simulation-module](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#simulation-module)|
+| **Code** []|
 
 ## 3.3 Quality of Service
 
@@ -1938,7 +2004,10 @@ Store hospital clinic information. Further details on what precisely we will be 
   </tr>
 </table>
 
-
+| **Prototype 2 Progress** |
+| :--- |
+| **Design:** N/A|
+| **Code** []|
 
 <table>
   <tr>
@@ -1988,7 +2057,10 @@ Store hospital clinic information. Further details on what precisely we will be 
 </table>
 
 
-
+| **Prototype 2 Progress** |
+| :--- |
+| **Design:** N/A|
+| **Code** []|
 ### 3.3.2 Security
 
 
@@ -2039,7 +2111,9 @@ Store hospital clinic information. Further details on what precisely we will be 
   </tr>
 </table>
 
-
+| **Prototype 2 Progress** |
+| :--- |
+| **Design:** The database schema shown under [Database Module](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#database-module) has been confirmed by the hospital to be PIPEDA compliant|
 
 <table>
   <tr>
@@ -2089,7 +2163,6 @@ Store hospital clinic information. Further details on what precisely we will be 
 </table>
 
 
-
 <table>
   <tr>
    <td><strong>ID: SEC-3</strong>
@@ -2137,7 +2210,10 @@ Store hospital clinic information. Further details on what precisely we will be 
   </tr>
 </table>
 
-
+| **Prototype 2 Progress** |
+| :--- |
+| **Design:** []|
+| **Code** []|
 
 <table>
   <tr>
@@ -2186,7 +2262,10 @@ Store hospital clinic information. Further details on what precisely we will be 
   </tr>
 </table>
 
-
+| **Prototype 2 Progress** |
+| :--- |
+| **Design:** []|
+| **Code** []|
 
 ### 3.3.3 Reliability
 
@@ -2238,7 +2317,10 @@ Store hospital clinic information. Further details on what precisely we will be 
   </tr>
 </table>
 
-
+| **Prototype 2 Progress** |
+| :--- |
+| **Design:** []|
+| **Code** []|
 
 ### 3.3.4 Availability
 
@@ -2439,6 +2521,12 @@ Store hospital clinic information. Further details on what precisely we will be 
    </td>
   </tr>
 </table>
+
+| **Prototype 2 Progress** |
+| :--- |
+| **Design:** []|
+| **Code** []|
+
 <table>
   <tr>
    <td><strong>ID: CMP-1</strong>
@@ -2486,6 +2574,10 @@ Store hospital clinic information. Further details on what precisely we will be 
   </tr>
 </table>
 
+| **Prototype 2 Progress** |
+| :--- |
+| **Design:** N/A|
+| **Code** N/A|
 
 
 ## 3.5 Design and Implementation
