@@ -219,33 +219,27 @@ Given the following prediction constraint parameters, fetch the current wait lis
 ###### Query Parameters
 <table>
   <tr>
-   <td>key
+   <td><strong>Parameter</strong>
    </td>
-   <td>type
+   <td> <strong>Type </strong>
    </td>
-   <td>description
-   </td>
-   <td>Required
+   <td> <strong> Description </strong>
    </td>
   </tr>
   <tr>
-   <td>start-date
+   <td> <strong> start-date </strong>
    </td>
    <td>string
    </td>
-   <td>ISO date of the start of the user’s prediction results
-   </td>
-   <td>Y
+   <td>ISO date of the start of the user’s prediction results <strong>Required</strong>
    </td>
   </tr>
   <tr>
-   <td>end-date
+   <td><strong> end-date </strong>
    </td>
    <td>string
    </td>
-   <td>ISO date of the end of the user’s prediction results
-   </td>
-   <td>Y
+   <td>ISO date of the end of the user’s prediction results <strong>Required</strong>
    </td>
   </tr>
    <td>intervals
@@ -262,31 +256,26 @@ Therefore make predictions for each of the three intervals.
 <p>
 Default is (start-date, end-date)
    </td>
-   <td>N
-   </td>
   </tr>
   <tr>
-   <td>confidence
+   <td><strong>confidence </strong>
    </td>
    <td>float
    </td>
    <td> (1-α) of the overall prediction. Number [0,1]. Default is 0.95. Admin adjustable
    </td>
-   <td>N
-   </td>
   </tr>
   <tr>
-   <td>num-sim-runs
+   <td><strong>num-sim-runs </strong>
    </td>
    <td>int
    </td>
    <td>The number of times to run the simulation. Default is 1000
    </td>
-   <td>N
    </td>
   </tr>
   <tr>
-   <td>waitlist.csv
+   <td><strong>waitlist.csv</strong>
    </td>
    <td>csv file
    </td>
@@ -294,107 +283,16 @@ Default is (start-date, end-date)
 <p>
 (triage_class, arrival_date). Default: empty wait list
    </td>
-   <td>N
-   </td>
   </tr>
     <tr>
    <td><strong>clinic-id</strong>
    </td>
    <td><em>int</em>
    </td>
-   <td>The ID of a clinic. <strong>Required.</strong>
+   <td>The ID of a clinic. <strong>Required</strong>
    </td>
   </tr>
 </table>
-
-<table>
-  <tr>
-   <td>Parameter
-   </td>
-   <td>Type
-   </td>
-   <td>Description
-   </td>
-  </tr>
-  <tr>
-   <td><strong>prediction-length-days</strong>
-   </td>
-   <td><em>int</em>
-   </td>
-   <td>The time period of the prediction. The prediction window is <em>the current date</em> + <em>predictionLengthDays</em>. <strong>Required.</strong>
-   </td>
-  </tr>
-  <tr>
-   <td><strong>daily-slots-available</strong>
-   </td>
-   <td><em>int</em>
-   </td>
-   <td>The clinic’s daily clinic slots. <strong>Required.</strong>
-   </td>
-  </tr>
-  <tr>
-   <td><strong>min-rate-by-patients-class</strong>
-   </td>
-   <td><em>str</em>
-   </td>
-   <td>A stringified JSON of the minimum rate (percentage as an float or positive int) of patients seen within a deadline per triage class (provided in <em>deadlineInWeeksByPatientClass</em>). <strong>Required.</strong>
-<p>
-For example consider the following triage classes:
-<ul>
-
-<li>high - at least 95.1% of patients must be seen within x<sub>1</sub> weeks
-
-<li>medium - at least 90% of patients must be seen within x<sub>2</sub> weeks
-
-<li>low-priority - at least 0% of patients must be seen within x<sub>3</sub> weeks
-
-<p>
-Some corresponding valid query values are:
-<ul>
-
-<li>"{\n  \"high\": 95.1,\n  \"medium\": 90,\n  \"low-priority\": 0\n}"
-
-<li>"{\"urgent\": 95,\"semi-urgent\": 90,\"standard\": 0}"
-</li>
-</ul>
-</li>
-</ul>
-   </td>
-  </tr>
-  <tr>
-   <td><strong>deadline-in-weeks-by-triage-class</strong>
-   </td>
-   <td><em>str</em>
-   </td>
-   <td>A stringified JSON of seen-patient deadlines for each triage class (in weeks) as strictly positive numbers. <strong>Required.</strong>
-<p>
-For example consider the following triage classes:
-<ul>
-
-<li>high - at least y<sub>1</sub>% patients must be seen within 2 weeks
-
-<li>medium - at least y<sub>2</sub>% patients must be seen within 4 weeks
-
-<li>low-priority - at least y<sub>3</sub>% patients must be seen within 3.5 weeks
-
-<p>
-A corresponding valid query value is: "{\"high\": 2,\"medium\": 4,\"low-priority\": 3.5}"
-</li>
-</ul>
-   </td>
-  </tr>
-  <tr>
-   <td><strong>clinic-id</strong>
-   </td>
-   <td><em>int</em>
-   </td>
-   <td>The ID of a clinic. <strong>Required.</strong>
-   </td>
-  </tr>
-</table>
-
-
-
 ###### Response
 
 
@@ -445,7 +343,7 @@ type Prediction: = {
 
 
 
-*   When the endpoint is invoked, `load_and_predict_patient_total `is invoked as a subroutine and returns the total number of patients predicted. From this, scipy linear optimization is used to find the maximum number of patients that can be seen within the rate of each patient seen given as a lower bound (>=) or exact bound (=) and within the appointment deadlines. If no solution is found, a greedy algorithm for the number of slots is implemented, favouring patients by triage class priority. The slot distribution result is returned.
+*   When the endpoint is invoked, `load_and_predict_patient_total `is invoked as a subroutine and returns the total number of patients predicted. From this, scipy linear optimization is used to find the minimum number of slots needed so that patients can be seen within the appointment deadlines. If no solution is found, a greedy algorithm for the number of slots is implemented, favouring patients by triage class priority. The slot distribution result is returned.
 
 
 ##### PUT v1/upload/waitlist
