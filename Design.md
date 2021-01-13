@@ -217,7 +217,95 @@ Given the following prediction constraint parameters, fetch the current wait lis
 
 
 ###### Query Parameters
-
+<table>
+  <tr>
+   <td>key
+   </td>
+   <td>type
+   </td>
+   <td>description
+   </td>
+   <td>Required
+   </td>
+  </tr>
+  <tr>
+   <td>start-date
+   </td>
+   <td>string
+   </td>
+   <td>ISO date of the start of the user’s prediction results
+   </td>
+   <td>Y
+   </td>
+  </tr>
+  <tr>
+   <td>end-date
+   </td>
+   <td>string
+   </td>
+   <td>ISO date of the end of the user’s prediction results
+   </td>
+   <td>Y
+   </td>
+  </tr>
+   <td>intervals
+   </td>
+   <td>list&lt;string>
+   </td>
+   <td>A list of iso dates on how to partition the prediction. This way some seasonality may be captured. I.e. (<code>2020-10-01T04:00:00.000,2020-11-01T04:00:00.000Z)</code>
+<p>
+Which translates to
+<p>
+(start-date - Oct 2020, Oct 2020 - Nov 2020, Nov-2020 - end-date).
+<p>
+Therefore make predictions for each of the three intervals.
+<p>
+Default is (start-date, end-date)
+   </td>
+   <td>N
+   </td>
+  </tr>
+  <tr>
+   <td>confidence
+   </td>
+   <td>float
+   </td>
+   <td> (1-α) of the overall prediction. Number [0,1]. Default is 0.95. Admin adjustable
+   </td>
+   <td>N
+   </td>
+  </tr>
+  <tr>
+   <td>num-sim-runs
+   </td>
+   <td>int
+   </td>
+   <td>The number of times to run the simulation. Default is 1000
+   </td>
+   <td>N
+   </td>
+  </tr>
+  <tr>
+   <td>waitlist.csv
+   </td>
+   <td>csv file
+   </td>
+   <td>The current patients that have yet to be seen
+<p>
+(triage_class, arrival_date). Default: empty wait list
+   </td>
+   <td>N
+   </td>
+  </tr>
+    <tr>
+   <td><strong>clinic-id</strong>
+   </td>
+   <td><em>int</em>
+   </td>
+   <td>The ID of a clinic. <strong>Required.</strong>
+   </td>
+  </tr>
+</table>
 
 <table>
   <tr>
