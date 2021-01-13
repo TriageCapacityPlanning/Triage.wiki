@@ -377,7 +377,6 @@ Send the most current clinic waitlist to base predictions off of. Restricted to 
 
 ###### Body Parameters
 
-
 <table>
   <tr>
    <td>Parameter
@@ -1094,20 +1093,20 @@ Construct a new Triage Controller
 
 ##### function predict(clinic_id, parameters): Schedule
 
-Construct a new Simulation
+Construct a new Series of simulations
 
 **Parameters**
 
 
 
 *   clinic_id &lt;int> - The clinic to run the prediction on 
-*   parameters &lt;Dict> - The prediction parameters (all the triage class durations and proportions)
+*   parameters &lt;Dict> - The prediction parameters (all the triage class durations and proportions, and the number of runs)
 
 **Returns**
 
 
 
-*   A Schedule object that contains the recommended number of slots for each triage class
+*   A Schedule object that contains the required number of slots for each triage class
 
 
 ##### function getDataManager(clinic_id): DataManager
