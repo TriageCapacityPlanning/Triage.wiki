@@ -737,6 +737,205 @@ Update a clinic’s prediction simulator to use a particular model. Restricted t
 
 * [Prediction models](#models) have a creation date. Using this date, a cron job removes models that exceed a configurable retention time. This way, the list of models does not grow infinitely.
 
+##### GET v1/classes
+
+Display triage classes for a given clinic.
+
+
+###### Query Parameters
+
+
+<table>
+  <tr>
+   <td>Parameter
+   </td>
+   <td>Type
+   </td>
+   <td>Description
+   </td>
+  </tr>
+ <tr>
+   <td><strong>clinic-id</strong>
+   </td>
+   <td><em>int</em>
+   </td>
+   <td>ID of the clinic. <strong>Required.</strong>
+   </td>
+  </tr>
+
+</table>
+
+
+
+###### Body Parameters
+
+<table>
+  <tr>
+   <td>Parameter
+   </td>
+   <td>Description
+   </td>
+  </tr>
+</table>
+
+
+
+###### Headers
+
+
+<table>
+  <tr>
+   <td>Parameter
+   </td>
+   <td>Description
+   </td>
+  </tr>
+  <tr>
+   <td><strong>user-pass</strong>
+   </td>
+   <td>The hashed user’s password. <strong>Required</strong>
+   </td>
+  </tr>
+</table>
+
+
+
+###### Response
+
+
+<table>
+  <tr>
+   <td>Code
+   </td>
+   <td>Description
+   </td>
+  </tr>
+  <tr>
+   <td><strong>200</strong>
+   </td>
+   <td>Request is successful. Returns a JSON object containing list of triage classes.
+   </td>
+  </tr>
+  <tr>
+   <td><strong>400</strong>
+   </td>
+   <td>Bad request. Could not update triage class.
+   </td>
+  </tr>
+  <tr>
+   <td><strong>401</strong>
+   </td>
+   <td>Unauthorized
+   </td>
+  </tr>
+</table>
+
+
+
+###### Secrets (Implementation Details)
+
+*   DataBase module used to access data.
+
+##### PUT v1/classes
+
+Update a triage class for a given clinic.
+
+
+###### Query Parameters
+
+
+<table>
+  <tr>
+   <td>Parameter
+   </td>
+   <td>Type
+   </td>
+   <td>Description
+   </td>
+  </tr>
+ <tr>
+   <td><strong>triage-class</strong>
+   </td>
+   <td><em>dict (keys: str, values: int / str)</em>
+   </td>
+   <td>Class information to update. Requires triage class severity (int), name (str), duration (int), and proportion (float). <strong>Required.</strong>
+   </td>
+  </tr>
+
+</table>
+
+
+
+###### Body Parameters
+
+<table>
+  <tr>
+   <td>Parameter
+   </td>
+   <td>Description
+   </td>
+  </tr>
+</table>
+
+
+
+###### Headers
+
+
+<table>
+  <tr>
+   <td>Parameter
+   </td>
+   <td>Description
+   </td>
+  </tr>
+  <tr>
+   <td><strong>user-pass</strong>
+   </td>
+   <td>The hashed user’s password. <strong>Required</strong>
+   </td>
+  </tr>
+</table>
+
+
+
+###### Response
+
+
+<table>
+  <tr>
+   <td>Code
+   </td>
+   <td>Description
+   </td>
+  </tr>
+  <tr>
+   <td><strong>200</strong>
+   </td>
+   <td>Request succeeded
+   </td>
+  </tr>
+  <tr>
+   <td><strong>400</strong>
+   </td>
+   <td>Bad request. Could not update triage class.
+   </td>
+  </tr>
+  <tr>
+   <td><strong>401</strong>
+   </td>
+   <td>Unauthorized
+   </td>
+  </tr>
+</table>
+
+
+
+###### Secrets (Implementation Details)
+
+
+*   DataBase module used to access data.
+*   Triage class changes are validated.
 
 ### Database Module
 
