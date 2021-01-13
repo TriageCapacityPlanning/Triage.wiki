@@ -81,11 +81,14 @@ The UI interface for the prediction module is defined graphically as a form that
 
 
 
-*   _Prediction duration: int_
-*   _Daily slots available: int_
+*   _Prediction range: int_
+*   _confidence level_
+*   _interval date ranges (intervals within prediction can be of different length)_
 *   _Target service % for patient **α<sub>i</sub>**_: _int, for each triage category denoted as **α<sub>i</sub>**_
+*   _target time window for patient **α<sub>i</sub>**:int for each triage category denoted as **α<sub>i</sub>**_
+*   _(optionally) a file with the initial patient backlog_
 
-It returns the number of expected patients for each triage category (i.e. urgent patient, semi-urgent patient, etc.); the number of slots needed for each respective patient category; and the percentage of patients that are able to be seen within the respective prediction duration.
+It returns the minimum number of required slots for all triage categories (i.e. urgent patient, semi-urgent patient, etc.) needed to see the expected number of patients in each category within their category's respective timeframe; the confidence interval around that number; and a breakdown of the expected slots per class; 
 
 Below are the major UI methods used to get the predictions:
 
