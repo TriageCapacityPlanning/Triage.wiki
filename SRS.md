@@ -1102,7 +1102,7 @@ Store hospital clinic information. Further details on what precisely we will be 
 <strong>Rationale:</strong></p>
 
    </td>
-   <td>Customer requirement
+   <td>User requirement
    </td>
   </tr>
   <tr>
@@ -1807,7 +1807,7 @@ Store hospital clinic information. Further details on what precisely we will be 
 <strong>Description:</strong></p>
 
    </td>
-   <td>Predictions from the prediction model module is used to predict the number of reserved slots per triage class
+   <td>Predictions from the prediction model module is used to predict the total number of reserved slots per triage class
    </td>
   </tr>
   <tr>
@@ -2510,8 +2510,6 @@ Given that users access the services of this project through a web application, 
 
 
 ### 3.5.3 Maintainability
-
-Specify attributes of software that relate to the ease of maintenance of the software itself. These may include requirements for certain modularity, interfaces, or complexity limitation. Requirements should not be placed here just because they are thought to be good design practices.
 
 By ensuring separation of concerns through modularity (see the description of our 3 major modules and their sub-modules above), the project should have a clear structure allowing for easier maintainability.
 
