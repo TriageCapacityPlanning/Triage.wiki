@@ -1093,14 +1093,14 @@ Construct a new Triage Controller
 
 ##### function predict(clinic_id, parameters): Schedule
 
-Construct a new Series of simulations
+Construct a Simulation
 
 **Parameters**
 
 
 
 *   clinic_id &lt;int> - The clinic to run the prediction on 
-*   parameters &lt;Dict> - The prediction parameters (all the triage class durations and proportions, and the number of runs)
+*   parameters &lt;Dict> - The prediction parameters (all the triage class durations and proportions, and the number of times to run the simulation)
 
 **Returns**
 
