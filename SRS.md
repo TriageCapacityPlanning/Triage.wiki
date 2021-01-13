@@ -325,7 +325,7 @@ Figure 1: Context Diagram
 **List of functions:**
 
 *   Automatically schedule ML Training sessions
-*   Call the simulation module to produce schedules given user parameters
+*   Call the simulation module to produce schedules given the parameters provided from the API /prediction. Return the results of the simulation back to the API.
 *   Provide access to managers for clinic patient data
 *   Provide access to managers for clinic ML models
 
@@ -334,13 +334,11 @@ Figure 1: Context Diagram
 **Brief description:** the module receives data and uses it to perform calculations and analyses to produce a final schedule that satisfies the parameters set by the user.
 
 **List of functions:**
+The controller module should invoke the simulation and thus set up all the parameters, and pre-massage the data.
 
-*   Receive data from the data module
-*   Analyze the data 
-*   Perform calculations 
-*   Generate aggregate scores for data. For example, % of urgent patients out of total patients
-*   Run a simulation based on result provided by the ML model in order to get a final result
-*   Send the final prediction to the API
+*   Receive data from the controller
+*   Generate minimum expected slot allocation schedules for a given type of triage class.
+*   Send the expected of slots needed schedule, the level of confidence, and the CI margin of error
 
 ### 2.2.6 Data Module
 
@@ -1045,7 +1043,7 @@ Store hospital clinic information. Further details on what precisely we will be 
 <strong>Description:</strong></p>
 
    </td>
-   <td>Create a subroutine invoked by the API that returns the number of slots needed and some other stats by invoking the simulation model (which returns the total number of slots and the triage class distribution). Therefore if there are n triage classes, take as parameters the following: X<sub>1</sub>%, ..., X<sub>n</sub>% of patients (for each triage class) at least should be serviced within Y<sub>1</sub>,..., Y<sub>n</sub> weeks respectively, and the total number of slots available at the clinic. It does so in an optimized way, prioritizing by urgency. i.e. at least X<sub>1</sub> = 99% of urgent patients seen within Y<sub>1</sub> = 2 weeks.
+   <td>Create a subroutine invoked by the API that returns the number of slots needed and some other stats by invoking the simulation model for each triage classs to return the minimum total number of slots for the coresponding triage class. Therefore if there are n triage classes, take as parameters the following: X<sub>1</sub>%, ..., X<sub>n</sub>% of patients (for each triage class) at least should be serviced within Y<sub>1</sub>,..., Y<sub>n</sub> time units respectively, a confidence level, the arrival schedule. Calculate n slot allocation schedules each satisfying at least X<sub>i</sub>% patients are seen within Y<sub>i</sub> time units.
    </td>
   </tr>
   <tr>
@@ -1807,7 +1805,7 @@ Store hospital clinic information. Further details on what precisely we will be 
 <strong>Description:</strong></p>
 
    </td>
-   <td>Predictions from the prediction model module is used to predict the total number of reserved slots per triage class
+   <td>Predicted arrivals from the prediction model module is used to predict the total number of expected slots needed slots needed to address those arrivals per triage class
    </td>
   </tr>
   <tr>
