@@ -93,18 +93,17 @@ It returns the minimum number of required slots for all triage categories (i.e. 
 Below are the major UI methods used to get the predictions:
 
 
-##### function getPrediction(): void
+##### function setPredictionResults(predictionResults: <API response body format>): void
 
-Gets the user input which are stored as private state variables and generates a URL and invokes the _getPredictionService_ method.
+From the HTTP response, store the data in a "global" service to allow inter-component communication.
 
 **Returns**
-
 
 
 *   void
 
 
-##### function getPredictionService(url: string): Object
+##### function getPredictionService(url: string, body: Object): Object
 
 Makes an http request to the REST API to get the prediction given the url.
 
@@ -113,6 +112,8 @@ Makes an http request to the REST API to get the prediction given the url.
 
 
 *   url &lt;string> - the request url
+
+*   body &lt;string> - the POST request body
 
 **Returns**
 
