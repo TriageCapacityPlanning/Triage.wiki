@@ -811,14 +811,6 @@ The database interface consists of the tables and views.
    </td>
   </tr>
   <tr>
-   <td><span style="text-decoration:underline;">id</span>
-   </td>
-   <td>int
-   </td>
-   <td>Unique user identifier 
-   </td>
-  </tr>
-  <tr>
    <td>clinic_id
    </td>
    <td>int
@@ -875,14 +867,6 @@ The database interface consists of the tables and views.
    </td>
   </tr>
   <tr>
-   <td><span style="text-decoration:underline;">id</span>
-   </td>
-   <td>int
-   </td>
-   <td>Unique triage class identifier 
-   </td>
-  </tr>
-  <tr>
    <td>clinic_id
    </td>
    <td>int
@@ -924,7 +908,57 @@ The database interface consists of the tables and views.
   </tr>
 </table>
 
+#### HistoricData
 
+<table>
+  <tr>
+   <td><strong>Name</strong>
+   </td>
+   <td><strong>Type</strong>
+   </td>
+   <td><strong>Description</strong>
+   </td>
+  </tr>
+  <tr>
+   <td><span style="text-decoration:underline;">id</span></td>
+   <td>int
+   </td>
+   <td>Unique clinic identifier 
+   </td>
+   </tr>
+  <tr>
+   <td>clinic_id
+   </td>
+   <td>int
+   </td>
+   <td>Clinic the triage class is associated with
+   </td>
+  </tr>
+  <tr>
+   <td>severity
+   </td>
+   <td>int
+   </td>
+   <td>Used to order clinic triage classes. Lower is more severe
+   </td>
+  </tr>
+  <tr>
+   <td>date_received
+   </td>
+   <td>date
+   </td>
+   <td>The date the referral arrived at the hospital
+   </td>
+  </tr>
+  <tr>
+   <td>date seen
+   </td>
+   <td>date
+   </td>
+   <td>The date the patient was seen
+   </td>
+  </tr>
+</table>
 
 ##### Models
 
