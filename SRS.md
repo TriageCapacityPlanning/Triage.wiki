@@ -1362,7 +1362,7 @@ Store hospital clinic information including arrivals, triage classes for those a
 | **Prototype 2 Progress** |
 | :--- |
 | **Design:** see [Database Module](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#database-module)|
-| **Code** []|
+| **Code** [Triage-Backend/data/build_tables.sql](https://github.com/TriageCapacityPlanning/Triage-Backend/blob/main/data/build_tables.sql)|
 
 <table>
   <tr>
@@ -1519,7 +1519,7 @@ Store hospital clinic information including arrivals, triage classes for those a
 | **Prototype 2 Progress** |
 | :--- |
 | **Design:** see **Clinic** under [Database Module]((https://github.com/TriageCapacityPlanning/Triage/wiki/Design#database-module))|
-| **Code** []|
+| **Code** [Triage-Backend/data/build_tables.sql](https://github.com/TriageCapacityPlanning/Triage-Backend/blob/main/data/build_tables.sql)|
 ### 3.2.3 Prediction Module
 
 
