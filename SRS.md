@@ -826,7 +826,7 @@ Store hospital clinic information including arrivals, triage classes for those a
 | **Prototype 2 Progress** |
 | :--- |
 | **Design:** see [get prediction results](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#prediction-module) under the Prediction Module Interface|
-| **Code** [https://github.com/TriageCapacityPlanning/Triage-UI/tree/prediction-and-main-layout/src/app/get-prediction]|
+| **Code** [Triage-UI/get-prediction](https://github.com/TriageCapacityPlanning/Triage-UI/tree/prediction-and-main-layout/src/app/get-prediction)|
 
 
 <table>
