@@ -1897,7 +1897,7 @@ Store hospital clinic information including arrivals, triage classes for those a
 | **Prototype 2 Progress** |
 | :--- |
 | **Design:** [Simulation Module](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#simulation-module)|
-| **Code** []|
+| **Code** [Prediction Module](https://github.com/TriageCapacityPlanning/Triage-Predictions/blob/kristie-simulate-min-slots-needed/triage_predictions/simulate_arrivals.py)|
 
 <table>
   <tr>
