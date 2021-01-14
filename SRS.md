@@ -1200,7 +1200,7 @@ Store hospital clinic information including arrivals, triage classes for those a
 | **Prototype 2 Progress** |
 | :--- |
 | **Design:** see **PUT v1/upload/past-appointments** Under [REST API Version v1](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#rest-api-spec-version-v1)|
-| **Code** []|
+| **Code** [Triage-Backend/api/resources/upload.py](https://github.com/TriageCapacityPlanning/Triage-Backend/blob/main/api/resources/upload.py)|
 
 #### 3.2.2.2 Data Injection
 
