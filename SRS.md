@@ -1255,7 +1255,7 @@ Store hospital clinic information including arrivals, triage classes for those a
 | **Prototype 2 Progress** |
 | :--- |
 | **Design:** []|
-| **Code** []|
+| **Code** [Triage-ML-Training/data](https://github.com/TriageCapacityPlanning/Triage-ML-Training/blob/31f6a79e70e573954d6f8a1937bc07f9322b0bd0/triage_ml/models/radius_variance.py#L48)|
 
 <table>
   <tr>
@@ -1307,7 +1307,7 @@ Store hospital clinic information including arrivals, triage classes for those a
 | **Prototype 2 Progress** |
 | :--- |
 | **Design:** []|
-| **Code** []|
+| **Code** [Triage-ML-Training/data](https://github.com/TriageCapacityPlanning/Triage-ML-Training/blob/master/triage_ml/data/database.py)|
 
 #### 3.2.2.3 Data Storing
 
@@ -1414,7 +1414,7 @@ Store hospital clinic information including arrivals, triage classes for those a
 | **Prototype 2 Progress** |
 | :--- |
 | **Design:** see **Models** under [Database Module](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#database-module)|
-| **Code** []|
+| **Code** [Triage-ML-Training/triage_ml/train_radius_variance.py](https://github.com/TriageCapacityPlanning/Triage-ML-Training/blob/b47dc9fc938ab00c73cfaa5a4847bccd357eb527/triage_ml/train_radius_variance.py#L23)|
 
 <table>
   <tr>
@@ -1576,7 +1576,7 @@ Store hospital clinic information including arrivals, triage classes for those a
 | **Prototype 2 Progress** |
 | :--- |
 | **Design:** see Secrets under [ML Training Module](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#ml-training-module)|
-| **Code** []|
+| **Code** [Triage-ML-Training/data](https://github.com/TriageCapacityPlanning/Triage-ML-Training/blob/31f6a79e70e573954d6f8a1937bc07f9322b0bd0/triage_ml/models/radius_variance.py#L48)|
 
 <table>
   <tr>
@@ -1628,7 +1628,7 @@ Store hospital clinic information including arrivals, triage classes for those a
 | **Prototype 2 Progress** |
 | :--- |
 | **Design:** [ML Training Module](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#ml-training-module)|
-| **Code** []|
+| **Code** [Triage-ML-Training/triage_ml/train_radius_variance.py](https://github.com/TriageCapacityPlanning/Triage-ML-Training/blob/b47dc9fc938ab00c73cfaa5a4847bccd357eb527/triage_ml/train_radius_variance.py#L7)|
 
 <table>
   <tr>
@@ -1680,7 +1680,7 @@ Store hospital clinic information including arrivals, triage classes for those a
 | **Prototype 2 Progress** |
 | :--- |
 | **Design:** see [database module](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#database-module) and [ML Training Module](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#simulation-module)|
-| **Code** []|
+| **Code** [Triage-ML-Training/triage_ml/train_radius_variance.py](https://github.com/TriageCapacityPlanning/Triage-ML-Training/blob/b47dc9fc938ab00c73cfaa5a4847bccd357eb527/triage_ml/train_radius_variance.py#L23)|
 
 #### 3.2.3.2 Model Validation
 
