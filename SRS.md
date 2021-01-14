@@ -934,7 +934,7 @@ Store hospital clinic information including arrivals, triage classes for those a
 | **Prototype 2 Progress** |
 | :--- |
 | **Design:** [Rest API Spec Version 1](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#rest-api-spec-version-v1)|
-| **Code** []|
+| **Code** [Triage-Backend/api/triage_api.py](https://github.com/TriageCapacityPlanning/Triage-Backend/blob/main/api/triage_api.py)|
 
 <table>
   <tr>
@@ -986,7 +986,7 @@ Store hospital clinic information including arrivals, triage classes for those a
 | **Prototype 2 Progress** |
 | :--- |
 | **Design:** [REST API Spec Version v1](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#rest-api-spec-version-v1)|
-| **Code** []|
+| **Code** [Triage-Backend/api/triage_api.py](https://github.com/TriageCapacityPlanning/Triage-Backend/blob/main/api/triage_api.py)|
 
 <table> <a name="INT-6"></a>
   <tr>
