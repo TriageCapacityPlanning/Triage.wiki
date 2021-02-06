@@ -879,7 +879,7 @@ Store hospital clinic information including arrivals, triage classes for those a
 | **Prototype 2 Progress** |
 | :--- |
 | **Design:** [Prediction Module](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#prediction-module)|
-| **Code** []|
+| **Code** [Triage-UI/get-prediction](https://github.com/TriageCapacityPlanning/Triage-UI/tree/prediction-and-main-layout/src/app/get-prediction)|
 
 #### 3.2.1.1 HTTP Backend API Module
 
@@ -1090,7 +1090,7 @@ Store hospital clinic information including arrivals, triage classes for those a
 | **Prototype 2 Progress** |
 | :--- |
 | **Design:** see [GET v1/predict](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#rest-api-spec-version-v1) under REST API Spec version v1|
-| **Code** [Triage-Backend/api/resources/predict.py](https://github.com/TriageCapacityPlanning/Triage-Backend/blob/main/api/resources/predict.py)
+| **Code** [Triage-Backend/api/resources/predict.py](https://github.com/TriageCapacityPlanning/Triage-Backend/blob/main/api/resources/predict.py)|
 
 <table>
   <tr>
@@ -1139,10 +1139,6 @@ Store hospital clinic information including arrivals, triage classes for those a
   </tr>
 </table>
 
-| **Prototype 2 Progress** |
-| :--- |
-| **Design:** see [???]|
-| **Code** []|
 
 ### 3.2.2 Datastore Module
 
@@ -1254,7 +1250,7 @@ Store hospital clinic information including arrivals, triage classes for those a
 
 | **Prototype 2 Progress** |
 | :--- |
-| **Design:** []|
+| **Design:** [ML Training Module](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#ml-training-module)|
 | **Code** [Triage-ML-Training/data](https://github.com/TriageCapacityPlanning/Triage-ML-Training/blob/31f6a79e70e573954d6f8a1937bc07f9322b0bd0/triage_ml/models/radius_variance.py#L48)|
 
 <table>
@@ -1306,7 +1302,7 @@ Store hospital clinic information including arrivals, triage classes for those a
 
 | **Prototype 2 Progress** |
 | :--- |
-| **Design:** []|
+| **Design:** See [ML Training Module](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#ml-training-module) and [Database Module](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#database-module)|
 | **Code** [Triage-ML-Training/data](https://github.com/TriageCapacityPlanning/Triage-ML-Training/blob/master/triage_ml/data/database.py)|
 
 #### 3.2.2.3 Data Storing
@@ -1463,10 +1459,6 @@ Store hospital clinic information including arrivals, triage classes for those a
   </tr>
 </table>
 
-| **Prototype 2 Progress** |
-| :--- |
-| **Design:** []|
-| **Code** []|
 
 <table>
   <tr>
@@ -1518,7 +1510,7 @@ Store hospital clinic information including arrivals, triage classes for those a
 
 | **Prototype 2 Progress** |
 | :--- |
-| **Design:** see **Clinic** under [Database Module]((https://github.com/TriageCapacityPlanning/Triage/wiki/Design#database-module))|
+| **Design:** see **Clinic** under [Database Module](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#database-module)|
 | **Code** [Triage-Backend/data/build_tables.sql](https://github.com/TriageCapacityPlanning/Triage-Backend/blob/main/data/build_tables.sql)|
 ### 3.2.3 Prediction Module
 
@@ -1732,11 +1724,6 @@ Store hospital clinic information including arrivals, triage classes for those a
   </tr>
 </table>
 
-| **Prototype 2 Progress** |
-| :--- |
-| **Design:** [???]|
-| **Code** []|
-
 <table>
   <tr>
    <td><strong>ID: MOD-5</strong>
@@ -1785,10 +1772,6 @@ Store hospital clinic information including arrivals, triage classes for those a
 </table>
 
 
-| **Prototype 2 Progress** |
-| :--- |
-| **Design:** [???]|
-| **Code** []|
 #### 3.2.3.3 Model Prediction
 
 
@@ -1842,7 +1825,7 @@ Store hospital clinic information including arrivals, triage classes for those a
 | **Prototype 2 Progress** |
 | :--- |
 | **Design:** see [database module](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#database-module) and [ML Training Module](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#simulation-module)|
-| **Code** []|
+| **Code** [Triage-ML-Training/train.py](https://github.com/TriageCapacityPlanning/Triage-ML-Training/blob/master/triage_ml/train.py)|
 
 ### 3.2.4 Simulation Module
 
@@ -1946,10 +1929,6 @@ Store hospital clinic information including arrivals, triage classes for those a
   </tr>
 </table>
 
-| **Prototype 2 Progress** |
-| :--- |
-| **Design:** included as confidence in [https://github.com/TriageCapacityPlanning/Triage/wiki/Design#simulation-module](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#simulation-module)|
-| **Code** []|
 
 ## 3.3 Quality of Service
 
@@ -2007,7 +1986,7 @@ Store hospital clinic information including arrivals, triage classes for those a
 | **Prototype 2 Progress** |
 | :--- |
 | **Design:** N/A|
-| **Code** []|
+| **Code** using our current [front end](https://github.com/TriageCapacityPlanning/Triage-UI/tree/prediction-and-main-layout) we can get a prediction in under 10 seconds|
 
 <table>
   <tr>
@@ -2057,10 +2036,6 @@ Store hospital clinic information including arrivals, triage classes for those a
 </table>
 
 
-| **Prototype 2 Progress** |
-| :--- |
-| **Design:** N/A|
-| **Code** []|
 ### 3.3.2 Security
 
 
@@ -2210,11 +2185,6 @@ Store hospital clinic information including arrivals, triage classes for those a
   </tr>
 </table>
 
-| **Prototype 2 Progress** |
-| :--- |
-| **Design:** []|
-| **Code** []|
-
 <table>
   <tr>
    <td><strong>ID: SEC-4</strong>
@@ -2261,11 +2231,6 @@ Store hospital clinic information including arrivals, triage classes for those a
    </td>
   </tr>
 </table>
-
-| **Prototype 2 Progress** |
-| :--- |
-| **Design:** []|
-| **Code** []|
 
 ### 3.3.3 Reliability
 
@@ -2319,8 +2284,8 @@ Store hospital clinic information including arrivals, triage classes for those a
 
 | **Prototype 2 Progress** |
 | :--- |
-| **Design:** []|
-| **Code** []|
+| **Design:** [Prediction Module](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#prediction-module)|
+| **Code** [Triage-UI/prediction-results](https://github.com/TriageCapacityPlanning/Triage-UI/tree/prediction-and-main-layout/src/app/get-prediction/prediction-results)|
 
 ### 3.3.4 Availability
 
@@ -2522,10 +2487,6 @@ Store hospital clinic information including arrivals, triage classes for those a
   </tr>
 </table>
 
-| **Prototype 2 Progress** |
-| :--- |
-| **Design:** []|
-| **Code** []|
 
 <table>
   <tr>
@@ -2573,11 +2534,6 @@ Store hospital clinic information including arrivals, triage classes for those a
    </td>
   </tr>
 </table>
-
-| **Prototype 2 Progress** |
-| :--- |
-| **Design:** N/A|
-| **Code** N/A|
 
 
 ## 3.5 Design and Implementation
