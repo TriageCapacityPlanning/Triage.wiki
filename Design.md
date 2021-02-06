@@ -642,7 +642,7 @@ Get a list of all the prediction models for a particular clinic. Restricted to p
 
 
 
-##### PATCH v1/models/use
+##### PATCH v1/models
 
 Update a clinic’s prediction simulator to use a particular model. Restricted to privileged users.
 
