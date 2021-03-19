@@ -3,7 +3,7 @@
 
 ### Version 2.0
 
-**Last revised:** January 13, 2021
+**Last revised:** March 18, 2021
 
 **[Revision History:](https://github.com/TriageCapacityPlanning/Triage/wiki/Design/_history)**
 
@@ -346,113 +346,6 @@ type Prediction: = {
 
 
 *   When the endpoint is invoked, `load_and_predict_patient_total `is invoked as a subroutine and returns the total number of patients predicted. From this, scipy linear optimization is used to find the minimum number of slots needed so that patients can be seen within the appointment deadlines. If no solution is found, a greedy algorithm for the number of slots is implemented, favouring patients by triage class priority. The slot distribution result is returned.
-
-
-##### PUT v1/upload/waitlist
-
-Send the most current clinic waitlist to base predictions off of. Restricted to privileged users.
-
-
-###### Query Parameters
-
-
-<table>
-  <tr>
-   <td>Parameter
-   </td>
-   <td>Type
-   </td>
-   <td>Description
-   </td>
-  </tr>
-  <tr>
-   <td><strong>clinic-id</strong>
-   </td>
-   <td><em>int</em>
-   </td>
-   <td>The ID of the clinic. <strong>Required.</strong>
-   </td>
-  </tr>
-</table>
-
-
-
-###### Body Parameters
-
-<table>
-  <tr>
-   <td>Parameter
-   </td>
-   <td>Description
-   </td>
-  </tr>
-  <tr>
-   <td><strong>files</strong>
-   </td>
-   <td>File containing the current waitlist. .txt, .docx, and .csv are accepted. <strong>Required.</strong>
-   </td>
-  </tr>
-</table>
-
-
-
-###### Headers
-
-
-<table>
-  <tr>
-   <td>Parameter
-   </td>
-   <td>Description
-   </td>
-  </tr>
-  <tr>
-   <td><strong>user-pass</strong>
-   </td>
-   <td>The hashed user’s password. <strong>Required</strong>
-   </td>
-  </tr>
-</table>
-
-
-
-###### Response
-
-
-<table>
-  <tr>
-   <td>Code
-   </td>
-   <td>Description
-   </td>
-  </tr>
-  <tr>
-   <td><strong>200</strong>
-   </td>
-   <td>Request succeeded
-   </td>
-  </tr>
-  <tr>
-   <td><strong>400</strong>
-   </td>
-   <td>Bad request. Invalid file type, or no file was given.
-   </td>
-  </tr>
-  <tr>
-   <td><strong>401</strong>
-   </td>
-   <td>Unauthorized
-   </td>
-  </tr>
-</table>
-
-
-
-###### Secrets (Implementation Details)
-
-
-
-*   Contents of the file are validated
 
 
 ##### PUT v1/upload/past-appointments
@@ -2032,3 +1925,117 @@ The results of the simulation
    </td>
   </tr>
 </table>
+
+# Removed Requirements
+
+## Backend Modules
+
+##### PUT v1/upload/waitlist
+
+Send the most current clinic waitlist to base predictions off of. Restricted to privileged users.
+
+###### Reason for Removal
+
+Originally determined that the client could upload a waitlist but the client has chosen not to give us a waitlist and to base predictions off of only seen patients.
+
+###### Query Parameters
+
+
+<table>
+  <tr>
+   <td>Parameter
+   </td>
+   <td>Type
+   </td>
+   <td>Description
+   </td>
+  </tr>
+  <tr>
+   <td><strong>clinic-id</strong>
+   </td>
+   <td><em>int</em>
+   </td>
+   <td>The ID of the clinic. <strong>Required.</strong>
+   </td>
+  </tr>
+</table>
+
+
+
+###### Body Parameters
+
+<table>
+  <tr>
+   <td>Parameter
+   </td>
+   <td>Description
+   </td>
+  </tr>
+  <tr>
+   <td><strong>files</strong>
+   </td>
+   <td>File containing the current waitlist. .txt, .docx, and .csv are accepted. <strong>Required.</strong>
+   </td>
+  </tr>
+</table>
+
+
+
+###### Headers
+
+
+<table>
+  <tr>
+   <td>Parameter
+   </td>
+   <td>Description
+   </td>
+  </tr>
+  <tr>
+   <td><strong>user-pass</strong>
+   </td>
+   <td>The hashed user’s password. <strong>Required</strong>
+   </td>
+  </tr>
+</table>
+
+
+
+###### Response
+
+
+<table>
+  <tr>
+   <td>Code
+   </td>
+   <td>Description
+   </td>
+  </tr>
+  <tr>
+   <td><strong>200</strong>
+   </td>
+   <td>Request succeeded
+   </td>
+  </tr>
+  <tr>
+   <td><strong>400</strong>
+   </td>
+   <td>Bad request. Invalid file type, or no file was given.
+   </td>
+  </tr>
+  <tr>
+   <td><strong>401</strong>
+   </td>
+   <td>Unauthorized
+   </td>
+  </tr>
+</table>
+
+
+
+###### Secrets (Implementation Details)
+
+
+
+*   Contents of the file are validated
+
