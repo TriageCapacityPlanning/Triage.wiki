@@ -56,7 +56,7 @@ Kristie Tom - 400018028
     - [Data Storage Security](#data-storage-security)
 - [Problems Related to Problem Domain](#problems-related-to-problem-domain)
 - [List of Changes to SRS](#list-of-changes-to-srs)
-
+- [Removed Requirements](#removed-requirements)
 
 # Modules and Module Interfaces: 
 
