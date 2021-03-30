@@ -114,7 +114,9 @@ Kristie Tom - 400018028
     - [4.2.1 Triage Result Proportions](#421-triage-result-proportions)
     - [4.2.2 Patient Volume Predictions](#422-patient-volume-predictions)
     - [4.2.3 Reserved Slot Predictions](#423-reserved-slot-predictions)
-- [5. Appendixes](#5-appendixes)
+- [5. Deprecated Work](#5-deprecated-work)
+- [6. Future Work](#6-future-work)
+- [7. Appendixes](#7-appendixes)
 
 # 1. Introduction
 
@@ -329,9 +331,9 @@ Figure 1: Context Diagram
 **Brief description:** the module receives data and uses it to perform calculations and analyses to produce a final schedule that satisfies the parameters set by the user.
 
 **List of functions:**
-The controller module should invoke the simulation and thus set up all the parameters, and pre-massage the data.
+The API/controller module should invoke the simulation and thus set up all the parameters, and pre-massage the data.
 
-*   Receive data from the controller
+*   Receive data from the API/controller
 *   Generate minimum expected slot allocation schedules for a given type of triage class.
 *   Send the expected of slots needed schedule, the level of confidence, and the CI margin of error
 
@@ -474,16 +476,7 @@ All pages will have the following features
 
 <li>Link to profile on the top right
 
-<li>Question icon which links to the help page
-</li>
-</ul>
-   </td>
-  </tr>
-  <tr>
-   <td>Collapsible hamburger menu
-   </td>
-   <td>Contains the following links to pages:
-<ul>
+<li>Link to the help page
 
 <li>Settings
 
@@ -502,37 +495,26 @@ With this navbar and collapsible hamburger menu, and the fact that there will no
 
 ##### Prediction Page
 
-The prediction page will be the default load page and will be used to display to the user the number of appointments needed over the next specified amount of time. It will be composed of 4 sub-components:
+The prediction and admin page allow users to configure the prediction parameters
 
-
-
-1. A collapsible form which contains configurable options: X% service threshold; Y weeks that the prediction is made over. The form will by default be open and have a button to create predictions. When the make prediction button is clicked, an asynchronous request to the backend to make a prediction given the user configurations will be made. The backends response will be sent to the front-end and it will be loaded component (2)
+1. A form that allows user to enter the number and duration of intervals that they want predictions over.
 2. The results in text of the number of urgent patients seen, the configuration options selected, and the number of appointment slots needed. We will also display the confidence interval to show the range in which we expect the required slots to be within, as well as an info button to describe what it means and how it was calculated. By default this section is hidden, and after filling out the form this section will be populated.
-3. A button to clear the form and the page contents. This will be displayed only when (2) is displayed
 
-Alternatively, if the server is down then the form should not be loaded and instead an error page should be displayed. Therefore, when clicking the prediction page, a non-blocking asynchronous call should be made to check if the server is alive. If it is down, the prediction page should be replaced with an error screen instructing the user to contact the Hospital IT staff, and a hyperlink to the FAQ page. This will help the ease-of-use in the event of the asynchronous requests not working.
+##### Admin Page
+Allows for configuration of more technical parameters
 
-##### Settings page
+1. A form which contains configurable options: X% service threshold; Y weeks that the prediction is made over. It has a button to save these configurations. When the make prediction button is clicked. There is one for each triage class.
+2. An option to upload historical data
 
-This would be to enable colour modes, font adjustments for readability, and user administration.
 
+##### User Info
 
-##### User page
-
-The user page will be a per-clinic-based user system. It will display the clinic name and address by fetching the clinic name and address fields from the Profile table.
+The user info is accessible in the navbar. It displays the clinic name and user name.
 
 
 ##### Help Page
 
 The help page will list common FAQs on how to use the product, what to do if an error occurs or if the server is down, etc. This makes the product much easier to use.
-
-##### Admin page
-
-The admin page allows any technical or administrative staff to upload new data: the new wait times and new training data, and change any default behaviours i.e. the default prediction length value in the prediction form.
-
-To upload new training data there should be a button to select files from the local file system which sends particular file formats to the backend. There should be a similar layout for uploading new waitlists.
-
-The default behaviours should have a form to update the corresponding values, with the old values pre-populated. There should be a save button to save the latest default configuration values.
 
 ### 3.1.2 Hardware interfaces
 
@@ -773,7 +755,7 @@ Store hospital clinic information including arrivals, triage classes for those a
 | **Prototype 2 Progress** |
 | :--- |
 | **Design:** [Prediction Module](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#prediction-module)|
-| **Code** [Triage-UI/get-prediction](https://github.com/TriageCapacityPlanning/Triage-UI/tree/prediction-and-main-layout/src/app/get-prediction)|
+| **Code** [Triage-Frontend](https://github.com/TriageCapacityPlanning/Triage-Frontend/tree/b540300ee1049e7d6526f526f7a83d4cae44c71d/triage-frontend/src/app/components/predict)|
 
 
 <table>
@@ -826,7 +808,7 @@ Store hospital clinic information including arrivals, triage classes for those a
 | **Prototype 2 Progress** |
 | :--- |
 | **Design:** see [get prediction results](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#prediction-module) under the Prediction Module Interface|
-| **Code** [Triage-UI/get-prediction](https://github.com/TriageCapacityPlanning/Triage-UI/tree/prediction-and-main-layout/src/app/get-prediction)|
+| **Code** [Triage-Frontend/get-prediction](https://github.com/TriageCapacityPlanning/Triage-Frontend/tree/b540300ee1049e7d6526f526f7a83d4cae44c71d/triage-frontend/src/app/components/predict)|
 
 
 <table>
@@ -879,7 +861,7 @@ Store hospital clinic information including arrivals, triage classes for those a
 | **Prototype 2 Progress** |
 | :--- |
 | **Design:** [Prediction Module](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#prediction-module)|
-| **Code** [Triage-UI/get-prediction](https://github.com/TriageCapacityPlanning/Triage-UI/tree/prediction-and-main-layout/src/app/get-prediction)|
+| **Code** [Triage-Frontend](https://github.com/TriageCapacityPlanning/Triage-Frontend/tree/b540300ee1049e7d6526f526f7a83d4cae44c71d/triage-frontend/src/app/components/predict)|
 
 #### 3.2.1.1 HTTP Backend API Module
 
@@ -1825,7 +1807,7 @@ Store hospital clinic information including arrivals, triage classes for those a
 | **Prototype 2 Progress** |
 | :--- |
 | **Design:** see [database module](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#database-module) and [ML Training Module](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#simulation-module)|
-| **Code** [Triage-ML-Training/train.py](https://github.com/TriageCapacityPlanning/Triage-ML-Training/blob/master/triage_ml/train.py)|
+| **Code** [Triage-ML-Training/train.py](https://github.com/TriageCapacityPlanning/Triage-Backend/tree/7620cc1a4f2bbe3a3f59493d385336df30794be4/sim/resources)|
 
 ### 3.2.4 Simulation Module
 
@@ -1880,7 +1862,7 @@ Store hospital clinic information including arrivals, triage classes for those a
 | **Prototype 2 Progress** |
 | :--- |
 | **Design:** [Simulation Module](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#simulation-module)|
-| **Code** [Prediction Module](https://github.com/TriageCapacityPlanning/Triage-Predictions/blob/kristie-simulate-min-slots-needed/triage_predictions/simulate_arrivals.py)|
+| **Code** [Prediction Module](https://github.com/TriageCapacityPlanning/Triage-Backend/tree/94eafbcee0e4c342dda8e9ac98102f964eac9bbe/sim)|
 
 <table>
   <tr>
@@ -1929,6 +1911,10 @@ Store hospital clinic information including arrivals, triage classes for those a
   </tr>
 </table>
 
+| **Final Progress** |
+| :--- |
+| **Design:** [Simulation Module](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#simulation-module)|
+| **Code** [Prediction Module](https://github.com/TriageCapacityPlanning/Triage-Backend/tree/94eafbcee0e4c342dda8e9ac98102f964eac9bbe/sim) Note: the design of the sim itself allows for backtesting|
 
 ## 3.3 Quality of Service
 
@@ -1986,7 +1972,7 @@ Store hospital clinic information including arrivals, triage classes for those a
 | **Prototype 2 Progress** |
 | :--- |
 | **Design:** N/A|
-| **Code** using our current [front end](https://github.com/TriageCapacityPlanning/Triage-UI/tree/prediction-and-main-layout) we can get a prediction in under 10 seconds|
+| **Code** using our current [front end](https://github.com/TriageCapacityPlanning/Triage-Frontend/tree/b540300ee1049e7d6526f526f7a83d4cae44c71d/triage-frontend/src/app/components/predict) we can get a prediction in under 10 seconds|
 
 <table>
   <tr>
@@ -2285,7 +2271,7 @@ Store hospital clinic information including arrivals, triage classes for those a
 | **Prototype 2 Progress** |
 | :--- |
 | **Design:** [Prediction Module](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#prediction-module)|
-| **Code** [Triage-UI/prediction-results](https://github.com/TriageCapacityPlanning/Triage-UI/tree/prediction-and-main-layout/src/app/get-prediction/prediction-results)|
+| **Code** [Triage-Frontend](https://github.com/TriageCapacityPlanning/Triage-Frontend/tree/b540300ee1049e7d6526f526f7a83d4cae44c71d/triage-frontend/src/app/components/predict)|
 
 ### 3.3.4 Availability
 
@@ -2797,5 +2783,11 @@ The expected volume of patients in the future will be predicted using historical
 
 The reserved slot predictions are created by using the triage result and patient volume predictions. These will be combined with the current wait list in a simulation that can be used to backtest the predictions on historical data. This produces an exact proportion of time the predicted reversed slots are sufficient for the actual patients.
 
+# 5. Deprecated Work
+- From 3.1.1.1, a user settings page: "This would be to enable colour modes, font adjustments for readability, and user administration." This is covered under the Admin Page. Particular fonts and colours are no longer a requirement from the user.
 
-# 5. Appendixes
+# 6. Future Work
+- Originally from section 3.1.1.1, a button to clear the form and the page contents. This will be displayed only when (2) is displayed
+- Originally from 3.1.1.1, if the server is down then the form should not be loaded and instead an error page should be displayed. Therefore, when clicking the prediction page, a non-blocking asynchronous call should be made to check if the server is alive. If it is down, the prediction page should be replaced with an error screen instructing the user to contact the Hospital IT staff, and a hyperlink to the FAQ page. This will help the ease-of-use in the event of the asynchronous requests not working.
+
+# 7. Appendixes

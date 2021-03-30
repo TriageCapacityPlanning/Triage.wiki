@@ -1301,37 +1301,7 @@ _Performs simulation using predicted data to produce a schedule_
 #### Interface
 
 
-##### simulate(data: DataFrame, ratio: float, window: int, tc: int, intervals: [int], confidence: float, num_sim_runs: int): Simulation_Results
-
-Simulates the expected "minimum" number of slots needed to see the ratio% of patients within their time window.
-
-**Parameters**
-
-*   data &lt;DataFrame> - The data generator that produces a stochastic sample of a series of arrivals.
-*   ratio &lt;float> - The ratio of patients that must be seen within their corresponding time window.
-*   window &lt;float> - The window of time in which a patient must be seen by for its corresponding ratio
-*   tc &lt;int> - The triage class id
-*   intervals &lt;[int]> - The intervals which are relevant. The index defines the interval number, the value defines the interval duration.
-*   confidence &lt;float> - The level of confidence in which to calculate the error bound mean.
-*   num_sim_runs &lt;int> - The number of times to run the simulation. Default is 1000
-
-**Returns**
-
-
-
-*   A Simulation object
-
-
-##### class Simulation_Results
-
-The results of the simulation
-
-**Properties**
-
-*   marginError &lt;float> - The CI range of the expected slots. i.e. CI = (mean - marginError, mean + marginError)
-*   confidence &lt;float> - The 1-**α** value used to create the margin of error
-*   expected_slots &lt;float> - The stochastic expected number of slots
-*   remainder &lt;float> - The number of slots needed that fall outside the prediction range, but are for patients who arrived during the simulation
+[sim/README.md documentation of the interface](https://github.com/TriageCapacityPlanning/Triage-Backend/tree/94eafbcee0e4c342dda8e9ac98102f964eac9bbe/sim#interface)
 
 
 #### Secrets (Implementation Details)
@@ -1339,6 +1309,7 @@ The results of the simulation
 
 
 *   Uses a ML model loaded from the database to predict future patient volumes
+*   [Design decision doc](https://github.com/TriageCapacityPlanning/Triage-Backend/blob/94eafbcee0e4c342dda8e9ac98102f964eac9bbe/docs/sim/minintervalschedule.md)
 
 # Dependency Diagram
 ![alt text](https://github.com/TriageCapacityPlanning/Triage/blob/main/docs/images/Module%20Dependancy%20Diagram.png "Dependency Diagram")
