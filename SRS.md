@@ -25,6 +25,10 @@ Kristie Tom - 400018028
 
 
 # Table of Contents:
+- [Software Requirements Document](#software-requirements-document)
+    - [Project:  Triage Capacity Planning System](#project--triage-capacity-planning-system)
+    - [Version 4.0](#version-40)
+    - [Team Members](#team-members)
 - [Table of Contents:](#table-of-contents)
 - [1. Introduction](#1-introduction)
   - [1.1 Document Purpose](#11-document-purpose)
@@ -1448,7 +1452,7 @@ Store hospital clinic information including arrivals, triage classes for those a
 
 <table>
   <tr>
-   <td><strong>ID: DAT-4</strong>
+   <td><strong>ID: DAT-7</strong>
    </td>
    <td><strong>Type: Functional Requirements (Datastore Module)</strong>
    </td>
@@ -1986,54 +1990,6 @@ Store hospital clinic information including arrivals, triage classes for those a
 | :--- |
 | **Design:** N/A|
 | **Code** using our current [front end](https://github.com/TriageCapacityPlanning/Triage-Frontend/tree/b540300ee1049e7d6526f526f7a83d4cae44c71d/triage-frontend/src/app/components/predict) we can get a prediction in under 10 seconds|
-
-<table>
-  <tr>
-   <td><strong>ID: PRF-2</strong>
-   </td>
-   <td><strong>Type: Non-Functional Requirements (Performance)</strong>
-   </td>
-  </tr>
-  <tr>
-   <td><strong>Related PUC:</strong> N/A
-   </td>
-   <td><strong>Originator:</strong> Daniel/Shawn
-   </td>
-  </tr>
-  <tr>
-   <td><p style="text-align: right">
-<strong>Description:</strong></p>
-
-   </td>
-   <td>The model is able to train on data as it becomes available.
-   </td>
-  </tr>
-  <tr>
-   <td><p style="text-align: right">
-<strong>Rationale:</strong></p>
-
-   </td>
-   <td>Scheduling decisions should be made taking into account recent historical data.
-   </td>
-  </tr>
-  <tr>
-   <td><p style="text-align: right">
-<strong>Fit Criterion:</strong></p>
-
-   </td>
-   <td>Model training should automatically run on new data as it becomes available.
-   </td>
-  </tr>
-  <tr>
-   <td><p style="text-align: right">
-<strong>Priority:</strong></p>
-
-   </td>
-   <td>Medium
-   </td>
-  </tr>
-</table>
-
 
 ### 3.3.2 Security
 
@@ -2827,6 +2783,53 @@ The reserved slot predictions are created by using the triage result and patient
 # 5. Deprecated Work
 - From 3.1.1.1, a user settings page: "This would be to enable colour modes, font adjustments for readability, and user administration." This is covered under the Admin Page. Particular fonts and colours are no longer a requirement from the user.
 
+From  3.3.1: the requirement below is deprecated because the client wanted to be able to control when the model is retrained. 
+<table>
+  <tr>
+   <td><strong>ID: PRF-2</strong>
+   </td>
+   <td><strong>Type: Non-Functional Requirements (Performance)</strong>
+   </td>
+  </tr>
+  <tr>
+   <td><strong>Related PUC:</strong> N/A
+   </td>
+   <td><strong>Originator:</strong> Daniel/Shawn
+   </td>
+  </tr>
+  <tr>
+   <td><p style="text-align: right">
+<strong>Description:</strong></p>
+
+   </td>
+   <td>The model is able to train on data as it becomes available.
+   </td>
+  </tr>
+  <tr>
+   <td><p style="text-align: right">
+<strong>Rationale:</strong></p>
+
+   </td>
+   <td>Scheduling decisions should be made taking into account recent historical data.
+   </td>
+  </tr>
+  <tr>
+   <td><p style="text-align: right">
+<strong>Fit Criterion:</strong></p>
+
+   </td>
+   <td>Model training should automatically run on new data as it becomes available.
+   </td>
+  </tr>
+  <tr>
+   <td><p style="text-align: right">
+<strong>Priority:</strong></p>
+
+   </td>
+   <td>Medium
+   </td>
+  </tr>
+</table>
 # 6. Future Work
 - Originally from section 3.1.1.1, a button to clear the form and the page contents. This will be displayed only when (2) is displayed
 - Originally from 3.1.1.1, if the server is down then the form should not be loaded and instead an error page should be displayed. Therefore, when clicking the prediction page, a non-blocking asynchronous call should be made to check if the server is alive. If it is down, the prediction page should be replaced with an error screen instructing the user to contact the Hospital IT staff, and a hyperlink to the FAQ page. This will help the ease-of-use in the event of the asynchronous requests not working.
