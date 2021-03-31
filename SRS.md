@@ -2230,9 +2230,9 @@ Store hospital clinic information including arrivals, triage classes for those a
   </tr>
 </table>
 
-Prototype 2 Progress
-Design: Deployment through docker containers ensures that only the frontend container can communicate with the API container. (for containerization information see [Triage-Backend/Dockerfile](https://github.com/TriageCapacityPlanning/Triage-Backend/blob/main/Dockerfile))
-### 3.3.3 Reliability
+| **Prototype 2 Progress** |
+| :--- |
+| **Design:** Deployment through docker containers ensures that only the frontend container can communicate with the API container. (for containerization information see [Triage-Backend/Dockerfile](https://github.com/TriageCapacityPlanning/Triage-Backend/blob/main/Dockerfile))|
 
 
 <table>
