@@ -2407,7 +2407,7 @@ Store hospital clinic information including arrivals, triage classes for those a
 
 <table>
   <tr>
-   <td><strong>ID: AVA-2</strong>
+   <td><strong>ID: AVA-3</strong>
    </td>
    <td><strong>Type: Non-Functional Requirements (Availability)</strong>
    </td>
