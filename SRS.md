@@ -1681,7 +1681,7 @@ Store hospital clinic information including arrivals, triage classes for those a
 <strong>Description:</strong></p>
 
    </td>
-   <td>The prediction model can receive validation data from the datastore module
+   <td>The prediction model can be validated using test data
    </td>
   </tr>
   <tr>
@@ -1689,7 +1689,7 @@ Store hospital clinic information including arrivals, triage classes for those a
 <strong>Rationale:</strong></p>
 
    </td>
-   <td>The validation data is used to validate the model
+   <td>The test data is used to validate the model
    </td>
   </tr>
   <tr>
@@ -1709,6 +1709,11 @@ Store hospital clinic information including arrivals, triage classes for those a
    </td>
   </tr>
 </table>
+
+| **Final Code Submission** |
+| :--- |
+| **Code** [Triage-ML-Training/TriageValidation.ipynb](https://github.com/TriageCapacityPlanning/Triage-ML-Training/blob/6f90b208ea51c7c17765e4fc37d3870f24ad947b/TriageValidation.ipynb)|
+
 
 <table>
   <tr>
@@ -1757,9 +1762,11 @@ Store hospital clinic information including arrivals, triage classes for those a
   </tr>
 </table>
 
+| **Final Code Submission** |
+| :--- |
+| **Code** [Triage-ML-Training/TriageValidation.ipynb](https://github.com/TriageCapacityPlanning/Triage-ML-Training/blob/6f90b208ea51c7c17765e4fc37d3870f24ad947b/TriageValidation.ipynb)|
 
 #### 3.2.3.3 Model Prediction
-
 
 <table>
   <tr>
