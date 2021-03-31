@@ -1445,6 +1445,10 @@ Store hospital clinic information including arrivals, triage classes for those a
   </tr>
 </table>
 
+| **Prototype 2 Progress** |
+| :--- |
+| **Design:** Program logs found in docker container used for deployment.|
+| **Code** [Triage-Backend/Dockerfile](https://github.com/TriageCapacityPlanning/Triage-Backend/blob/main/Dockerfile)|
 
 <table>
   <tr>
@@ -2396,7 +2400,10 @@ Store hospital clinic information including arrivals, triage classes for those a
   </tr>
 </table>
 
-
+| **Prototype 2 Progress** |
+| :--- |
+| **Design:** Program logs found in docker container used for deployment.|
+| **Code** [Triage-Backend/Dockerfile](https://github.com/TriageCapacityPlanning/Triage-Backend/blob/main/Dockerfile)|
 
 <table>
   <tr>
