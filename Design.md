@@ -336,7 +336,7 @@ type Prediction: = {
 	'url': string,
         'predictions': [triage-class: {
                          'start': string,
-                         'start': string,
+                         'end': string,
                          'slots': number
         }]
 }
@@ -401,19 +401,20 @@ Send the past appointment history by triage class data to base predictions off t
 
 
 ###### Headers
-
-
 <table>
   <tr>
-   <td>Parameter
+   <td><strong>Parameter</strong>
    </td>
-   <td>Description
+   <td> <strong>Type </strong>
+   </td>
+   <td> <strong> Description </strong>
    </td>
   </tr>
-  <tr>
-   <td><strong>user-pass</strong>
+   <td>token
    </td>
-   <td>The hashed user’s password. <strong>Required</strong>
+   <td>string&lt;string>
+   </td>
+   <td> The JSON web token retrieved from GET V1/auth
    </td>
   </tr>
 </table>
@@ -489,19 +490,20 @@ Get a list of all the prediction models for a particular clinic. Restricted to p
 
 
 ###### Headers
-
-
 <table>
   <tr>
-   <td>Parameter
+   <td><strong>Parameter</strong>
    </td>
-   <td>Description
+   <td> <strong>Type </strong>
+   </td>
+   <td> <strong> Description </strong>
    </td>
   </tr>
-  <tr>
-   <td><strong>user-pass</strong>
+   <td>token
    </td>
-   <td>The hashed user’s password. <strong>Required</strong>
+   <td>string&lt;string>
+   </td>
+   <td> The JSON web token retrieved from GET V1/auth
    </td>
   </tr>
 </table>
@@ -578,19 +580,20 @@ Update a clinic’s prediction simulator to use a particular model. Restricted t
 
 
 ###### Headers
-
-
 <table>
   <tr>
-   <td>Parameter
+   <td><strong>Parameter</strong>
    </td>
-   <td>Description
+   <td> <strong>Type </strong>
+   </td>
+   <td> <strong> Description </strong>
    </td>
   </tr>
-  <tr>
-   <td><strong>user-pass</strong>
+   <td>token
    </td>
-   <td>The hashed user’s password. <strong>Required</strong>
+   <td>string&lt;string>
+   </td>
+   <td> The JSON web token retrieved from GET V1/auth
    </td>
   </tr>
 </table>
@@ -679,19 +682,20 @@ Display triage classes for a given clinic.
 
 
 ###### Headers
-
-
 <table>
   <tr>
-   <td>Parameter
+   <td><strong>Parameter</strong>
    </td>
-   <td>Description
+   <td> <strong>Type </strong>
+   </td>
+   <td> <strong> Description </strong>
    </td>
   </tr>
-  <tr>
-   <td><strong>user-pass</strong>
+   <td>token
    </td>
-   <td>The hashed user’s password. <strong>Required</strong>
+   <td>string&lt;string>
+   </td>
+   <td> The JSON web token retrieved from GET V1/auth
    </td>
   </tr>
 </table>
@@ -778,19 +782,20 @@ Update a triage class for a given clinic.
 
 
 ###### Headers
-
-
 <table>
   <tr>
-   <td>Parameter
+   <td><strong>Parameter</strong>
    </td>
-   <td>Description
+   <td> <strong>Type </strong>
+   </td>
+   <td> <strong> Description </strong>
    </td>
   </tr>
-  <tr>
-   <td><strong>user-pass</strong>
+   <td>token
    </td>
-   <td>The hashed user’s password. <strong>Required</strong>
+   <td>string&lt;string>
+   </td>
+   <td> The JSON web token retrieved from GET V1/auth
    </td>
   </tr>
 </table>
