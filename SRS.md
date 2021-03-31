@@ -25,10 +25,6 @@ Kristie Tom - 400018028
 
 
 # Table of Contents:
-- [Software Requirements Document](#software-requirements-document)
-    - [Project:  Triage Capacity Planning System](#project--triage-capacity-planning-system)
-    - [Version 4.0](#version-40)
-    - [Team Members](#team-members)
 - [Table of Contents:](#table-of-contents)
 - [1. Introduction](#1-introduction)
   - [1.1 Document Purpose](#11-document-purpose)
