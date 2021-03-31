@@ -9,7 +9,7 @@
 
 **[Revision History:](https://github.com/TriageCapacityPlanning/Triage/wiki/SRS/_history)**
 
-** All tables discussing progress refer to the PUC table above them **
+**All tables discussing progress refer to the PUC table above them**
 
 ### Team Members
 
