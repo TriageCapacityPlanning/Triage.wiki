@@ -228,33 +228,17 @@ Given the following prediction constraint parameters, fetch the current wait lis
    <td> <strong> Description </strong>
    </td>
   </tr>
-  <tr>
-   <td> <strong> start-date </strong>
-   </td>
-   <td>string
-   </td>
-   <td>ISO date of the start of the user’s prediction results <strong>Required</strong>
-   </td>
-  </tr>
-  <tr>
-   <td><strong> end-date </strong>
-   </td>
-   <td>string
-   </td>
-   <td>ISO date of the end of the user’s prediction results <strong>Required</strong>
-   </td>
-  </tr>
    <td>intervals
    </td>
    <td>list&lt;string>
    </td>
-   <td>A list of iso dates on how to partition the prediction. This way some seasonality may be captured. I.e. (<code>2020-10-01T04:00:00.000,2020-11-01T04:00:00.000Z)</code>
+   <td>A list of dates (YYYY-MM-DD) on how to partition the prediction. This way some seasonality may be captured. I.e. (<code>2020-10-01,2020-11-01)</code>
 <p>
 Which translates to
 <p>
 (start-date - Oct 2020, Oct 2020 - Nov 2020, Nov-2020 - end-date).
 <p>
-Therefore make predictions for each of the three intervals.
+Therefore make predictions for each of the three intervals. <strong>Required</strong>
 <p>
 Default is (start-date, end-date)
    </td>
@@ -295,9 +279,27 @@ Default is (start-date, end-date)
    </td>
   </tr>
 </table>
+
+###### Headers
+<table>
+  <tr>
+   <td><strong>Parameter</strong>
+   </td>
+   <td> <strong>Type </strong>
+   </td>
+   <td> <strong> Description </strong>
+   </td>
+  </tr>
+   <td>token
+   </td>
+   <td>string&lt;string>
+   </td>
+   <td> The JSON web token retrieved from GET V1/auth
+   </td>
+  </tr>
+</table>
+
 ###### Response
-
-
 <table>
   <tr>
    <td>Code
@@ -331,11 +333,12 @@ type Number_By_Triage_Class = {
 }
 
 type Prediction: = {
-	totalPatients: number;
-	totalSlots: number;
-	expectedPatients: Number_By_Triage_Class;
-	slots: Number_By_Triage_Class;
-	patientsSeenRate: Number_By_Triage_Class;
+	'url': string,
+        'predictions': [triage-class: {
+                         'start': string,
+                         'start': string,
+                         'slots': number
+        }]
 }
 ```
 
