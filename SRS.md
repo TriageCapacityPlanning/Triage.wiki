@@ -1121,6 +1121,10 @@ Store hospital clinic information including arrivals, triage classes for those a
   </tr>
 </table>
 
+| **Prototype 2 Progress** |
+| :--- |
+| **Design:** see [GET v1/upload/past-appointments](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#put-v1uploadpast-appointments) under REST API Spec version v1|
+| **Code** [Triage-Backend/api/resources/upload.py](https://github.com/TriageCapacityPlanning/Triage-Backend/blob/main/api/resources/upload.py)|
 
 ### 3.2.2 Datastore Module
 
@@ -2123,6 +2127,9 @@ Store hospital clinic information including arrivals, triage classes for those a
   </tr>
 </table>
 
+| **Prototype 2 Progress** |
+| :--- |
+| **Design:** The database schema shown under [Database Module](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#database-module) and its usage for prediction has been confirmed by hospital staff to conform to all necessary standards.|
 
 <table>
   <tr>
@@ -2171,6 +2178,11 @@ Store hospital clinic information including arrivals, triage classes for those a
   </tr>
 </table>
 
+| **Prototype 2 Progress** |
+| :--- |
+| **Design:** see [GET v1/auth](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#rest-api-spec-version-v1) under REST API Spec version v1|
+| **Code** [Triage-Backend/api/resources/auth.py](https://github.com/TriageCapacityPlanning/Triage-Backend/blob/main/api/resources/auth.py) and [Triage-Backend/api/resources/AuthResource.py](https://github.com/TriageCapacityPlanning/Triage-Backend/blob/main/api/resources/AuthResource.py)|
+
 <table>
   <tr>
    <td><strong>ID: SEC-4</strong>
@@ -2218,6 +2230,8 @@ Store hospital clinic information including arrivals, triage classes for those a
   </tr>
 </table>
 
+Prototype 2 Progress
+Design: Deployment through docker containers ensures that only the frontend container can communicate with the API container. (for containerization information see [Triage-Backend/Dockerfile](https://github.com/TriageCapacityPlanning/Triage-Backend/blob/main/Dockerfile))
 ### 3.3.3 Reliability
 
 
@@ -2323,7 +2337,10 @@ Store hospital clinic information including arrivals, triage classes for those a
   </tr>
 </table>
 
-
+| **Prototype 2 Progress** |
+| :--- |
+| **Design:** see [GET v1/upload/models](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#rest-api-spec-version-v1) under REST API Spec version v1|
+| **Code** [Triage-Backend/api/resources/auth.py](https://github.com/TriageCapacityPlanning/Triage-Backend/blob/main/api/resources/auth.py)|
 
 <table>
   <tr>
