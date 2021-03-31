@@ -2826,6 +2826,7 @@ From  3.3.1: the requirement below is deprecated because the client wanted to be
    </td>
   </tr>
 </table>
+
 # 6. Future Work
 - Originally from section 3.1.1.1, a button to clear the form and the page contents. This will be displayed only when (2) is displayed
 - Originally from 3.1.1.1, if the server is down then the form should not be loaded and instead an error page should be displayed. Therefore, when clicking the prediction page, a non-blocking asynchronous call should be made to check if the server is alive. If it is down, the prediction page should be replaced with an error screen instructing the user to contact the Hospital IT staff, and a hyperlink to the FAQ page. This will help the ease-of-use in the event of the asynchronous requests not working.
