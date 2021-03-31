@@ -27,7 +27,7 @@ Kristie Tom - 400018028
 # Table of Contents:
 - [Software Requirements Document](#software-requirements-document)
     - [Project:  Triage Capacity Planning System](#project--triage-capacity-planning-system)
-    - [Version 3.0](#version-30)
+    - [Version 4.0](#version-40)
     - [Team Members](#team-members)
 - [Table of Contents:](#table-of-contents)
 - [1. Introduction](#1-introduction)
@@ -67,10 +67,9 @@ Kristie Tom - 400018028
       - [3.1.1.1 Software Components](#3111-software-components)
         - [Universal Layout](#universal-layout)
         - [Prediction Page](#prediction-page)
-        - [Settings page](#settings-page)
-        - [User page](#user-page)
+        - [Admin Page](#admin-page)
+        - [User Info](#user-info)
         - [Help Page](#help-page)
-        - [Admin page](#admin-page)
     - [3.1.2 Hardware interfaces](#312-hardware-interfaces)
     - [3.1.3 Software interfaces](#313-software-interfaces)
       - [3.1.3.1 HTTP Server Host (Flask, latest version)](#3131-http-server-host-flask-latest-version)
@@ -93,7 +92,6 @@ Kristie Tom - 400018028
   - [3.3 Quality of Service](#33-quality-of-service)
     - [3.3.1 Performance](#331-performance)
     - [3.3.2 Security](#332-security)
-    - [3.3.3 Reliability](#333-reliability)
     - [3.3.4 Availability](#334-availability)
   - [3.4 Compliance](#34-compliance)
   - [3.5 Design and Implementation](#35-design-and-implementation)
@@ -602,9 +600,9 @@ Libraries used:
 
 
 
-*   Flask - latest
-*   Psycopg2 - latest
-*   Swagger.io - latest
+*   Flask - 1.1.2
+*   Psycopg2 - 2.8.6
+*   Swagger.io - 2.1.7
 
 
 
@@ -614,11 +612,11 @@ Used to train a predictive model it will use the following libraries:
 
 
 
-*   Tensorflow - latest
-*   Keras - latest
-*   Numpy - latest
-*   Pandas - latest
-*   Matplotlib - latest
+*   Tensorflow - r2.4
+*   Keras - 2.4.0
+*   Numpy - 1.2.0
+*   Pandas - 1.2.3
+*   Matplotlib - 3.4.0
 
 
 #### 3.1.3.3 Web client host (Angular, latest version)
@@ -658,10 +656,10 @@ Libraries
 
 
 
-*   Typescript - latest
-*   TsLint - latest
-*   Angular - latest
-*   Node - latest
+*   Typescript - 4.2.3
+*   TsLint - 6.1.3
+*   Angular - 11.1.3
+*   Node - 15.11.0
 
 
 #### 3.1.3.4 Database host (PostgreSQL, latest version)
@@ -754,7 +752,7 @@ Store hospital clinic information including arrivals, triage classes for those a
   </tr>
 </table>
 
-| **Prototype 2 Progress** |
+| **Final Code Submission** |
 | :--- |
 | **Design:** [Prediction Module](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#prediction-module)|
 | **Code** [Triage-Frontend](https://github.com/TriageCapacityPlanning/Triage-Frontend/tree/b540300ee1049e7d6526f526f7a83d4cae44c71d/triage-frontend/src/app/components/predict)|
@@ -807,7 +805,7 @@ Store hospital clinic information including arrivals, triage classes for those a
   </tr>
 </table>
 
-| **Prototype 2 Progress** |
+| **Final Code Submision** |
 | :--- |
 | **Design:** see [get prediction results](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#prediction-module) under the Prediction Module Interface|
 | **Code** [Triage-Frontend/get-prediction](https://github.com/TriageCapacityPlanning/Triage-Frontend/tree/b540300ee1049e7d6526f526f7a83d4cae44c71d/triage-frontend/src/app/components/predict)|
@@ -860,7 +858,7 @@ Store hospital clinic information including arrivals, triage classes for those a
   </tr>
 </table>
 
-| **Prototype 2 Progress** |
+| **Final Code Submission** |
 | :--- |
 | **Design:** [Prediction Module](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#prediction-module)|
 | **Code** [Triage-Frontend](https://github.com/TriageCapacityPlanning/Triage-Frontend/tree/b540300ee1049e7d6526f526f7a83d4cae44c71d/triage-frontend/src/app/components/predict)|
@@ -915,7 +913,7 @@ Store hospital clinic information including arrivals, triage classes for those a
   </tr>
 </table>
 
-| **Prototype 2 Progress** |
+| **Final Code Submission** |
 | :--- |
 | **Design:** [Rest API Spec Version 1](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#rest-api-spec-version-v1)|
 | **Code** [Triage-Backend/api/triage_api.py](https://github.com/TriageCapacityPlanning/Triage-Backend/blob/main/api/triage_api.py)|
@@ -967,7 +965,7 @@ Store hospital clinic information including arrivals, triage classes for those a
   </tr>
 </table>
 
-| **Prototype 2 Progress** |
+| **Final Code Submission** |
 | :--- |
 | **Design:** [REST API Spec Version v1](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#rest-api-spec-version-v1)|
 | **Code** [Triage-Backend/api/triage_api.py](https://github.com/TriageCapacityPlanning/Triage-Backend/blob/main/api/triage_api.py)|
@@ -1019,7 +1017,7 @@ Store hospital clinic information including arrivals, triage classes for those a
   </tr>
 </table>
 
-| **Prototype 2 Progress** |
+| **Final Code Submission** |
 | :--- |
 | **Design:** see **get v1/classes** under [REST API SPEC Version v1](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#rest-api-spec-version-v1)|
 | **Code** [Triage-Backend/api/resources/update_triage_classes.py](https://github.com/TriageCapacityPlanning/Triage-Backend/blob/main/api/resources/update_triage_classes.py)|
@@ -1071,7 +1069,7 @@ Store hospital clinic information including arrivals, triage classes for those a
   </tr>
 </table>
 
-| **Prototype 2 Progress** |
+| **Final Code Submission** |
 | :--- |
 | **Design:** see [GET v1/predict](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#rest-api-spec-version-v1) under REST API Spec version v1|
 | **Code** [Triage-Backend/api/resources/predict.py](https://github.com/TriageCapacityPlanning/Triage-Backend/blob/main/api/resources/predict.py)|
@@ -1123,7 +1121,7 @@ Store hospital clinic information including arrivals, triage classes for those a
   </tr>
 </table>
 
-| **Prototype 2 Progress** |
+| **Final Code Submission** |
 | :--- |
 | **Design:** see [GET v1/upload/past-appointments](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#put-v1uploadpast-appointments) under REST API Spec version v1|
 | **Code** [Triage-Backend/api/resources/upload.py](https://github.com/TriageCapacityPlanning/Triage-Backend/blob/main/api/resources/upload.py)|
@@ -1181,7 +1179,7 @@ Store hospital clinic information including arrivals, triage classes for those a
   </tr>
 </table>
 
-| **Prototype 2 Progress** |
+| **Final Code Submission** |
 | :--- |
 | **Design:** see **PUT v1/upload/past-appointments** Under [REST API Version v1](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#rest-api-spec-version-v1)|
 | **Code** [Triage-Backend/api/resources/upload.py](https://github.com/TriageCapacityPlanning/Triage-Backend/blob/main/api/resources/upload.py)|
@@ -1236,7 +1234,7 @@ Store hospital clinic information including arrivals, triage classes for those a
   </tr>
 </table>
 
-| **Prototype 2 Progress** |
+| **Final Code Submission** |
 | :--- |
 | **Design:** [ML Training Module](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#ml-training-module)|
 | **Code** [Triage-ML-Training/data](https://github.com/TriageCapacityPlanning/Triage-ML-Training/blob/31f6a79e70e573954d6f8a1937bc07f9322b0bd0/triage_ml/models/radius_variance.py#L48)|
@@ -1288,7 +1286,7 @@ Store hospital clinic information including arrivals, triage classes for those a
   </tr>
 </table>
 
-| **Prototype 2 Progress** |
+| **Final Code Submission** |
 | :--- |
 | **Design:** See [ML Training Module](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#ml-training-module) and [Database Module](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#database-module)|
 | **Code** [Triage-ML-Training/data](https://github.com/TriageCapacityPlanning/Triage-ML-Training/blob/master/triage_ml/data/database.py)|
@@ -1343,7 +1341,7 @@ Store hospital clinic information including arrivals, triage classes for those a
   </tr>
 </table>
 
-| **Prototype 2 Progress** |
+| **Final Code Submission** |
 | :--- |
 | **Design:** see [Database Module](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#database-module)|
 | **Code** [Triage-Backend/data/build_tables.sql](https://github.com/TriageCapacityPlanning/Triage-Backend/blob/main/data/build_tables.sql)|
@@ -1395,7 +1393,7 @@ Store hospital clinic information including arrivals, triage classes for those a
   </tr>
 </table>
 
-| **Prototype 2 Progress** |
+| **Final Code Submission** |
 | :--- |
 | **Design:** see **Models** under [Database Module](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#database-module)|
 | **Code** [Triage-ML-Training/triage_ml/train_radius_variance.py](https://github.com/TriageCapacityPlanning/Triage-ML-Training/blob/b47dc9fc938ab00c73cfaa5a4847bccd357eb527/triage_ml/train_radius_variance.py#L23)|
@@ -1447,7 +1445,7 @@ Store hospital clinic information including arrivals, triage classes for those a
   </tr>
 </table>
 
-| **Prototype 2 Progress** |
+| **Final Code Submission** |
 | :--- |
 | **Design:** Program logs found in docker container used for deployment.|
 | **Code** [Triage-Backend/Dockerfile](https://github.com/TriageCapacityPlanning/Triage-Backend/blob/main/Dockerfile)|
@@ -1500,7 +1498,7 @@ Store hospital clinic information including arrivals, triage classes for those a
 </table>
 
 
-| **Prototype 2 Progress** |
+| **Final Code Submission** |
 | :--- |
 | **Design:** see **Clinic** under [Database Module](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#database-module)|
 | **Code** [Triage-Backend/data/build_tables.sql](https://github.com/TriageCapacityPlanning/Triage-Backend/blob/main/data/build_tables.sql)|
@@ -1557,7 +1555,7 @@ Store hospital clinic information including arrivals, triage classes for those a
   </tr>
 </table>
 
-| **Prototype 2 Progress** |
+| **Final Code Submission** |
 | :--- |
 | **Design:** see Secrets under [ML Training Module](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#ml-training-module)|
 | **Code** [Triage-ML-Training/data](https://github.com/TriageCapacityPlanning/Triage-ML-Training/blob/31f6a79e70e573954d6f8a1937bc07f9322b0bd0/triage_ml/models/radius_variance.py#L48)|
@@ -1609,7 +1607,7 @@ Store hospital clinic information including arrivals, triage classes for those a
   </tr>
 </table>
 
-| **Prototype 2 Progress** |
+| **Final Code Submission** |
 | :--- |
 | **Design:** [ML Training Module](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#ml-training-module)|
 | **Code** [Triage-ML-Training/triage_ml/train_radius_variance.py](https://github.com/TriageCapacityPlanning/Triage-ML-Training/blob/b47dc9fc938ab00c73cfaa5a4847bccd357eb527/triage_ml/train_radius_variance.py#L7)|
@@ -1661,7 +1659,7 @@ Store hospital clinic information including arrivals, triage classes for those a
   </tr>
 </table>
 
-| **Prototype 2 Progress** |
+| **Final Code Submission** |
 | :--- |
 | **Design:** see [database module](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#database-module) and [ML Training Module](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#simulation-module)|
 | **Code** [Triage-ML-Training/triage_ml/train_radius_variance.py](https://github.com/TriageCapacityPlanning/Triage-ML-Training/blob/b47dc9fc938ab00c73cfaa5a4847bccd357eb527/triage_ml/train_radius_variance.py#L23)|
@@ -1718,6 +1716,7 @@ Store hospital clinic information including arrivals, triage classes for those a
 
 | **Final Code Submission** |
 | :--- |
+| **Design:** see [database module](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#database-module) and [ML Training Module](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#simulation-module)|
 | **Code** [Triage-ML-Training/TriageValidation.ipynb](https://github.com/TriageCapacityPlanning/Triage-ML-Training/blob/6f90b208ea51c7c17765e4fc37d3870f24ad947b/TriageValidation.ipynb)|
 
 
@@ -1770,6 +1769,7 @@ Store hospital clinic information including arrivals, triage classes for those a
 
 | **Final Code Submission** |
 | :--- |
+| **Design:** see [ML Training Module](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#simulation-module)|
 | **Code** [Triage-ML-Training/TriageValidation.ipynb](https://github.com/TriageCapacityPlanning/Triage-ML-Training/blob/6f90b208ea51c7c17765e4fc37d3870f24ad947b/TriageValidation.ipynb)|
 
 #### 3.2.3.3 Model Prediction
@@ -1821,7 +1821,7 @@ Store hospital clinic information including arrivals, triage classes for those a
   </tr>
 </table>
 
-| **Prototype 2 Progress** |
+| **Final Code Submission** |
 | :--- |
 | **Design:** see [database module](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#database-module) and [ML Training Module](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#simulation-module)|
 | **Code** [Triage-ML-Training/train.py](https://github.com/TriageCapacityPlanning/Triage-Backend/tree/7620cc1a4f2bbe3a3f59493d385336df30794be4/sim/resources)|
@@ -1876,7 +1876,7 @@ Store hospital clinic information including arrivals, triage classes for those a
   </tr>
 </table>
 
-| **Prototype 2 Progress** |
+| **Final Code Submission** |
 | :--- |
 | **Design:** [Simulation Module](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#simulation-module)|
 | **Code** [Prediction Module](https://github.com/TriageCapacityPlanning/Triage-Backend/tree/94eafbcee0e4c342dda8e9ac98102f964eac9bbe/sim)|
@@ -1928,7 +1928,7 @@ Store hospital clinic information including arrivals, triage classes for those a
   </tr>
 </table>
 
-| **Final Progress** |
+| **Final Code Submission** |
 | :--- |
 | **Design:** [Simulation Module](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#simulation-module)|
 | **Code** [Prediction Module](https://github.com/TriageCapacityPlanning/Triage-Backend/tree/94eafbcee0e4c342dda8e9ac98102f964eac9bbe/sim) Note: the design of the sim itself allows for backtesting|
@@ -1986,7 +1986,7 @@ Store hospital clinic information including arrivals, triage classes for those a
   </tr>
 </table>
 
-| **Prototype 2 Progress** |
+| **Final Code Submission** |
 | :--- |
 | **Design:** N/A|
 | **Code** using our current [front end](https://github.com/TriageCapacityPlanning/Triage-Frontend/tree/b540300ee1049e7d6526f526f7a83d4cae44c71d/triage-frontend/src/app/components/predict) we can get a prediction in under 10 seconds|
@@ -2089,9 +2089,10 @@ Store hospital clinic information including arrivals, triage classes for those a
   </tr>
 </table>
 
-| **Prototype 2 Progress** |
+| **Final Code Submission** |
 | :--- |
 | **Design:** The database schema shown under [Database Module](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#database-module) has been confirmed by the hospital to be PIPEDA compliant|
+|**Code:** [build_tables](https://github.com/TriageCapacityPlanning/Triage-Backend/blob/main/data/build_tables.sql)|
 
 <table>
   <tr>
@@ -2140,9 +2141,10 @@ Store hospital clinic information including arrivals, triage classes for those a
   </tr>
 </table>
 
-| **Prototype 2 Progress** |
+| **Final Code Submission** |
 | :--- |
 | **Design:** The database schema shown under [Database Module](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#database-module) and its usage for prediction has been confirmed by hospital staff to conform to all necessary standards.|
+|**Code**: N/A this requirement is met by the overall design of the project not by any particular piece of code|
 
 <table>
   <tr>
@@ -2191,7 +2193,7 @@ Store hospital clinic information including arrivals, triage classes for those a
   </tr>
 </table>
 
-| **Prototype 2 Progress** |
+| **Final Code Submission** |
 | :--- |
 | **Design:** see [GET v1/auth](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#rest-api-spec-version-v1) under REST API Spec version v1|
 | **Code** [Triage-Backend/api/resources/auth.py](https://github.com/TriageCapacityPlanning/Triage-Backend/blob/main/api/resources/auth.py) and [Triage-Backend/api/resources/AuthResource.py](https://github.com/TriageCapacityPlanning/Triage-Backend/blob/main/api/resources/AuthResource.py)|
@@ -2243,9 +2245,10 @@ Store hospital clinic information including arrivals, triage classes for those a
   </tr>
 </table>
 
-| **Prototype 2 Progress** |
+| **Final Code Submission** |
 | :--- |
 | **Design:** Deployment through docker containers ensures that only the frontend container can communicate with the API container. (for containerization information see [Triage-Backend/Dockerfile](https://github.com/TriageCapacityPlanning/Triage-Backend/blob/main/Dockerfile))|
+| **Code:** see [Triage-Backend/Dockerfile](https://github.com/TriageCapacityPlanning/Triage-Backend/blob/main/Dockerfile)|
 
 
 <table>
@@ -2295,7 +2298,7 @@ Store hospital clinic information including arrivals, triage classes for those a
   </tr>
 </table>
 
-| **Prototype 2 Progress** |
+| **Final Code Submission** |
 | :--- |
 | **Design:** [Prediction Module](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#prediction-module)|
 | **Code** [Triage-Frontend](https://github.com/TriageCapacityPlanning/Triage-Frontend/tree/b540300ee1049e7d6526f526f7a83d4cae44c71d/triage-frontend/src/app/components/predict)|
@@ -2350,7 +2353,7 @@ Store hospital clinic information including arrivals, triage classes for those a
   </tr>
 </table>
 
-| **Prototype 2 Progress** |
+| **Final Code Submission** |
 | :--- |
 | **Design:** see [GET v1/upload/models](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#rest-api-spec-version-v1) under REST API Spec version v1|
 | **Code** [Triage-Backend/api/resources/auth.py](https://github.com/TriageCapacityPlanning/Triage-Backend/blob/main/api/resources/auth.py)|
@@ -2402,7 +2405,7 @@ Store hospital clinic information including arrivals, triage classes for those a
   </tr>
 </table>
 
-| **Prototype 2 Progress** |
+| **Final Code Submission** |
 | :--- |
 | **Design:** Program logs found in docker container used for deployment.|
 | **Code** [Triage-Backend/Dockerfile](https://github.com/TriageCapacityPlanning/Triage-Backend/blob/main/Dockerfile)|
@@ -2454,7 +2457,9 @@ Store hospital clinic information including arrivals, triage classes for those a
   </tr>
 </table>
 
-
+| **Final Code Submission** |
+| :--- |
+|This is based on project deployment not on the code or the design|
 
 ## 3.4 Compliance
 
@@ -2506,6 +2511,10 @@ Store hospital clinic information including arrivals, triage classes for those a
   </tr>
 </table>
 
+| **Final Code Submission** |
+| :--- |
+| **Design:** The database schema shown under [Database Module](https://github.com/TriageCapacityPlanning/Triage/wiki/Design#database-module) and its usage for prediction has been confirmed by hospital staff to conform to all necessary standards.|
+|**Code**: N/A this requirement is met by the overall design of the project not by any particular piece of code|
 
 <table>
   <tr>
@@ -2554,6 +2563,9 @@ Store hospital clinic information including arrivals, triage classes for those a
   </tr>
 </table>
 
+| **Final Code Submission** |
+| :--- |
+|N/A|
 
 ## 3.5 Design and Implementation
 
