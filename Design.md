@@ -1,9 +1,9 @@
 # Design Document
 ### Project:  Triage Capacity Planning System
 
-### Version 2.0
+### Version 3.0
 
-**Last revised:** March 18, 2021
+**Last revised:** March 31st, 2021
 
 **[Revision History:](https://github.com/TriageCapacityPlanning/Triage/wiki/Design/_history)**
 
